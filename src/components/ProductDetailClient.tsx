@@ -167,7 +167,7 @@ export function ProductDetailClient({
 
           <div className="mt-4 grid grid-cols-3 gap-3 border border-[#E5E2DA] bg-white p-4 text-center text-[11px]">
             <div>
-              <p className="font-mono font-semibold text-[#111111]">AI-Verified QC</p>
+              <p className="font-mono font-semibold text-[#111111]">Master-Verified QC</p>
               <p className="mt-0.5 uppercase tracking-[0.12em] text-[#5C5B56]">Pre-Dispatch Photo</p>
             </div>
             <div className="border-x border-[#E5E2DA]">
@@ -407,7 +407,7 @@ export function ProductDetailClient({
               },
               {
                 key: "craft" as const,
-                title: "AI-Regulated Single-Piece Atelier Dispatch",
+                title: "Individual Atelier Allocation & Inspection",
                 body: `Individually allocated with our audited ${product.origin_city} specialist workshop upon your reservation. Passes macro stitch, grain, and weight QC with photographic proof before sealing in a rigid matte-black Paragon Falcon box.`,
               },
               {

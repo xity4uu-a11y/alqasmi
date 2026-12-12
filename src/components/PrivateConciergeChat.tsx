@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Cpu, MessageCircle, Send, Sparkles, X } from "lucide-react";
+import { MessageCircle, Send, Sparkles, X } from "lucide-react";
 import { BRAND, buildWhatsAppUrl } from "@/lib/constants";
 
 interface ChatMessage {
@@ -46,7 +46,7 @@ function generateConciergeReply(input: string): string {
     return "You can place your reservation directly through our Checkout page in under 60 seconds, or leave your mobile number / email right here below and our Private Concierge will reach out personally with pre-dispatch QC photos and styling support.";
   }
 
-  return "Thank you for reaching out to Paragon Falcon Private Concierge. Every piece is individually allocated and AI quality-verified before insured air dispatch across Pakistan. You can ask me about sizing, cashmere-wool coats, suede loafers, calfskin slides, 18K PVD jewelry, or leave your contact below for a personal callback.";
+  return "Thank you for reaching out to Paragon Falcon Private Concierge. Every piece is individually allocated and hand-inspected before insured air dispatch across Pakistan. You can ask about sizing, cashmere-wool coats, suede loafers, calfskin slides, 18K PVD jewelry, or leave your contact below for a personal callback.";
 }
 
 const QUICK_PROMPTS = [
@@ -65,7 +65,7 @@ export function PrivateConciergeChat() {
     {
       id: "welcome",
       sender: "concierge",
-      text: "Welcome to Paragon Falcon Private Concierge — Pakistan's First AI-Regulated Luxury Maison. Ask about sizing, materials, footwear, 18K PVD jewelry, or insured nationwide delivery.",
+      text: "Welcome to Paragon Falcon Private Concierge. Ask our Client Advisor about sizing, materials, footwear, 18K PVD jewelry, or insured nationwide delivery.",
       time: "Now",
     },
   ]);
@@ -144,7 +144,7 @@ export function PrivateConciergeChat() {
 
   return (
     <>
-      {/* Floating Private Concierge Pill (On-Site AI Chat — Zero Stranger Phone Numbers) */}
+      {/* Floating Private Concierge Pill */}
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
@@ -156,20 +156,20 @@ export function PrivateConciergeChat() {
         <span className="hidden sm:inline">Private Concierge</span>
       </button>
 
-      {/* On-Site Luxury AI Concierge Drawer */}
+      {/* On-Site Private Concierge Drawer */}
       {open && (
-        <div className="fixed bottom-20 right-4 z-50 flex w-[calc(100vw-2rem)] max-w-[390px] flex-col overflow-hidden border border-[#2A2926] bg-[#FAFAF8] shadow-2xl sm:right-5">
+        <div className="fixed bottom-20 right-4 z-50 flex max-h-[calc(100vh-6rem)] w-[calc(100vw-2rem)] max-w-[390px] flex-col overflow-hidden border border-[#2A2926] bg-[#FAFAF8] shadow-2xl sm:right-5">
           {/* Header */}
-          <div className="flex items-center justify-between bg-[#111111] px-5 py-4 text-[#F5F3EE]">
+          <div className="flex shrink-0 items-center justify-between bg-[#111111] px-5 py-4 text-[#F5F3EE]">
             <div>
               <div className="flex items-center gap-2">
-                <Cpu className="h-3.5 w-3.5 text-[#C5A879]" />
+                <Sparkles className="h-3.5 w-3.5 text-[#C5A879]" />
                 <span className="text-[11px] font-semibold uppercase tracking-[0.22em]">
                   Private Concierge
                 </span>
               </div>
               <p className="mt-0.5 text-[10px] text-[#A8A59D]">
-                Paragon Falcon AI Stylist · Instant Sizing &amp; Atelier Care
+                Paragon Falcon Client Advisor · Sizing &amp; Atelier Care
               </p>
             </div>
             <button

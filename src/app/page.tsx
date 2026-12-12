@@ -3,7 +3,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   Clock,
-  Cpu,
   Instagram,
   RefreshCw,
   ShieldCheck,
@@ -85,12 +84,12 @@ export default function HomePage() {
             <div className="relative z-10 mx-auto flex min-h-[78vh] max-w-7xl flex-col justify-end px-4 pb-16 pt-28 sm:px-6 lg:min-h-[85vh] lg:justify-center lg:pb-0 lg:px-8">
               <div className="max-w-xl text-white">
                 <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#D7C098]">
-                  Pakistan&apos;s First AI-Regulated Luxury Maison · Collection 01
+                  Paragon Falcon Maison · Collection 01
                 </p>
                 <h1 className="mt-4 font-serif text-5xl font-medium leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
                   Quiet Luxury.
                   <br />
-                  Regulated by AI.
+                  Timeless Form.
                 </h1>
                 <p className="mt-5 max-w-md text-sm leading-relaxed text-[#E4E1D8]">
                   Double-faced wool-cashmere tailoring, bench-made suede loafers, hand-stitched full-grain calfskin slides, brushed cashmere caps, and 18K PVD architectural jewelry — curated for Pakistan&apos;s most discerning wardrobes.
@@ -108,7 +107,7 @@ export default function HomePage() {
                     href="/about"
                     className="inline-flex items-center gap-2 border border-white/55 bg-black/25 px-6 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-[#111111]"
                   >
-                    The AI Maison
+                    Our Maison
                   </Link>
                 </div>
 
@@ -129,9 +128,9 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-[#E5E2DA] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
           {[
             {
-              icon: Cpu,
-              title: "AI-Regulated Quality",
-              desc: "Every garment, shoe, and jewelry piece passes macro stitch, grain, and weight verification before dispatch.",
+              icon: ShieldCheck,
+              title: "Master-Verified Quality",
+              desc: "Every garment, shoe, and jewelry piece passes macro stitch, grain, and weight inspection before dispatch.",
             },
             {
               icon: Sparkles,
@@ -250,18 +249,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Craft, AI Regulation & Signature Woven Finishing */}
+      {/* Craft, Provenance & Signature Woven Finishing */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="text-[10px] font-medium uppercase tracking-[0.26em] text-[#9A7B4F]">
-              Autonomous Maison Architecture
+              Our Maison Philosophy
             </p>
             <h2 className="mt-3 font-serif text-4xl font-medium leading-tight text-[#111111]">
               Rare Materials. Individual Craft. Zero Compromise.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#5C5B56]">
-              From Tongxiang cashmere-wool mills to Guangzhou full-grain leather workshops and Shenzhen 18K Vacuum PVD jewelry ateliers, our AI-regulated platform allocates every piece individually, runs macro quality authentication, and dispatches insured white-glove air parcels direct to Pakistan.
+              From Tongxiang cashmere-wool mills to Guangzhou full-grain leather workshops and Shenzhen 18K Vacuum PVD jewelry ateliers, every Paragon Falcon piece is allocated individually, hand-inspected for macro stitch and grain perfection, and dispatched via insured white-glove air courier straight to Pakistan.
             </p>
 
             <div className="mt-6 space-y-3 border-t border-[#E5E2DA] pt-6">
@@ -281,7 +280,7 @@ export default function HomePage() {
               href="/about"
               className="mt-8 inline-flex items-center gap-2 border border-[#111111] px-6 py-3.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#111111] transition-colors hover:bg-[#111111] hover:text-white"
             >
-              Discover The AI Maison
+              Discover Our Maison
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -318,7 +317,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* AI-Regulated Luxury Maison & Private Concierge Band */}
+      {/* Private Salon & Concierge Band */}
       <HomeStudentBanner />
 
       {/* Private Client Editorial Lookbook */}

@@ -5,12 +5,12 @@ export const USD_TO_PKR = 280;
 export const BRAND = {
   name: "PARAGON FALCON",
   shortName: "Paragon Falcon",
-  tagline: "Quiet Luxury. AI-Regulated.",
+  tagline: "Quiet Luxury. Timeless Form.",
   subtitle:
-    "Pakistan's first AI-regulated luxury maison — curating double-faced cashmere-wool tailoring, full-grain calfskin loafers & slides, 18K PVD architectural jewelry, and woven leather objects dispatched piece-by-piece with private concierge service.",
+    "Pakistan's premier quiet-luxury maison — curating double-faced cashmere-wool tailoring, full-grain calfskin loafers & slides, 18K PVD architectural jewelry, and woven leather objects dispatched piece-by-piece with private concierge service.",
   savingsClaim: "Single-Piece Atelier Precision · Complimentary Insured Express",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "",
-  whatsappDisplay: process.env.NEXT_PUBLIC_WHATSAPP_DISPLAY || "On-Site AI Private Concierge",
+  whatsappDisplay: process.env.NEXT_PUBLIC_WHATSAPP_DISPLAY || "Private Client Concierge",
   instagramHandle: "@paragonfalcon.pk",
   instagramUrl: "https://instagram.com/paragonfalcon.pk",
   email: "concierge@paragonfalcon.pk",

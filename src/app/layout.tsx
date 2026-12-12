@@ -26,7 +26,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PARAGON FALCON — Pakistan's First AI-Regulated Luxury Maison",
+  title: "PARAGON FALCON — Luxury Maison Pakistan",
   description:
     "Double-faced cashmere-wool tailoring, water-repellent suede loafers, hand-stitched full-grain calfskin slides, brushed cashmere caps, and 18K PVD architectural jewelry — delivered with private concierge across Pakistan.",
 };

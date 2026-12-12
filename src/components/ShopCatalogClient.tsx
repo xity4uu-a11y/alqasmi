@@ -114,7 +114,7 @@ export function ShopCatalogClient({
       {/* Header */}
       <div className="border-b border-[#E5E2DA] pb-8">
           <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#9A7B4F]">
-            PARAGON FALCON · AI-Regulated Luxury Maison
+            PARAGON FALCON · AUTUMN / WINTER MAISON EDIT
           </p>
           <div className="mt-2 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <h1 className="font-serif text-4xl font-medium tracking-tight text-[#111111] sm:text-5xl">

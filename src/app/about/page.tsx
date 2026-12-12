@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Cpu, Factory, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, Compass, Factory, ShieldCheck, Sparkles } from "lucide-react";
 import { StoreShell } from "@/components/StoreShell";
 import { CHINA_HUBS } from "@/lib/constants";
 
@@ -11,13 +11,13 @@ export default function AboutPage() {
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#9A7B4F]">
-            Pakistan&apos;s First AI-Regulated Luxury Maison
+            Paragon Falcon · The Maison
           </p>
           <h1 className="mt-3 font-serif text-5xl font-medium leading-[1.06] tracking-tight text-[#111111] sm:text-6xl">
-            Quiet Luxury. Regulated by Intelligence.
+            Quiet Luxury. Timeless Craft.
           </h1>
           <p className="mt-6 text-base leading-relaxed text-[#5C5B56]">
-            PARAGON FALCON was established to build Pakistan&apos;s premier international-grade quiet-luxury house — replacing mass factory cycles with an autonomous AI-regulated atelier architecture. Every cashmere-wool coat, hand-stitched full-grain calfskin slide, suede walk loafer, woven weekender, and 18K PVD architectural necklace is sourced one individual piece at a time directly from specialist master workshops, verified via macro AI &amp; human QC before air dispatch, and presented to private clients across Karachi, Lahore, and Islamabad.
+            PARAGON FALCON was founded to establish Pakistan&apos;s premier international-grade quiet-luxury house — replacing mass retail cycles with disciplined, single-piece atelier sourcing. Every double-faced cashmere-wool coat, hand-stitched full-grain calfskin slide, suede walk loafer, woven weekender, and 18K PVD architectural necklace is allocated individually with specialist master workshops, inspected to macro standards before air dispatch, and presented to private clients across Karachi, Lahore, and Islamabad.
           </p>
         </div>
 
@@ -40,15 +40,15 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* The 4 Pillars of Our AI-Regulated Maison */}
+      {/* The 4 Pillars of Our Maison */}
       <section className="border-y border-[#E5E2DA] bg-[#111111] py-20 text-[#F5F3EE]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#C5A879]">
-              Autonomous Maison Architecture
+              Our Maison Standard
             </p>
             <h2 className="mt-2 font-serif text-4xl font-medium text-white">
-              How AI Regulates Every Paragon Falcon Piece
+              How Every Paragon Falcon Piece Is Curated
             </h2>
           </div>
 
@@ -56,15 +56,15 @@ export default function AboutPage() {
             {[
               {
                 step: "01",
-                icon: Cpu,
-                title: "AI Material & Trend Curation",
-                desc: "Continuous material analysis selects only old-money silhouettes: double-faced wool-cashmere, water-repellent suede, full-grain calfskin, and waterproof 18K Vacuum PVD gold.",
+                icon: Compass,
+                title: "Noble Material Provenance",
+                desc: "Every silhouette begins with noble materials: double-faced wool-cashmere, water-repellent calf suede, vegetable-tanned full-grain calfskin, and waterproof 18K Vacuum PVD gold.",
               },
               {
                 step: "02",
                 icon: Sparkles,
                 title: "Single-Piece Atelier Allocation",
-                desc: "Zero bulk warehouse dumping. Each client reservation triggers a dedicated 1-unit allocation directly with the specialist master workshop.",
+                desc: "Zero bulk warehouse dumping. Each client reservation triggers a dedicated individual allocation directly with the specialist master workshop.",
               },
               {
                 step: "03",
@@ -104,7 +104,7 @@ export default function AboutPage() {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#5C5B56]">
-              Single-Piece Specialist Network
+              Specialist Workshop Network
             </p>
             <h2 className="mt-2 font-serif text-4xl font-medium text-[#111111]">
               Audited Partner Ateliers

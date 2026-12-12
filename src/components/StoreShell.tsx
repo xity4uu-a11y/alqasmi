@@ -26,7 +26,7 @@ const NAV_LINKS = [
   { href: "/shop?category=women", label: "Women", matchPath: "/shop", matchCategory: "women" },
   { href: "/shop?category=men", label: "Men", matchPath: "/shop", matchCategory: "men" },
   { href: "/shop?category=unisex", label: "Objects & Jewelry", matchPath: "/shop", matchCategory: "unisex" },
-  { href: "/about", label: "AI Maison", matchPath: "/about", matchCategory: null },
+  { href: "/about", label: "Our Maison", matchPath: "/about", matchCategory: null },
   { href: "/shipping", label: "Concierge", matchPath: "/shipping", matchCategory: null },
   { href: "/track", label: "Track Order", matchPath: "/track", matchCategory: null },
 ];
@@ -118,7 +118,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
       {/* Top Maison Announcement Bar */}
       <div className="bg-[#111111] px-4 py-2 text-center text-[10px] font-medium uppercase tracking-[0.22em] text-[#E9E6DE]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-1">
-          <span>Pakistan&apos;s First AI-Regulated Luxury Maison</span>
+          <span>Paragon Falcon Maison · Collection 01</span>
           <span className="hidden text-[#5C5952] sm:inline">·</span>
           <span className="text-[#C5A879]">Complimentary Insured White-Glove Express</span>
           <span className="hidden text-[#5C5952] md:inline">·</span>
@@ -266,7 +266,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
                 className="mt-2 flex items-center gap-2 text-left text-xs font-medium uppercase tracking-[0.18em] text-[#9A7B4F]"
               >
                 <Sparkles className="h-4 w-4" />
-                Private AI Stylist
+                Private Client Stylist
               </button>
             </nav>
           </div>
@@ -282,7 +282,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
           <div>
             <BrandMark variant="light" size="md" />
             <p className="mt-4 text-xs leading-relaxed text-[#A3A19A]">
-              Pakistan&apos;s first AI-regulated ultra-luxury maison. Double-faced wool-cashmere tailoring, bench-made calfskin footwear &amp; slides, 18K PVD architectural jewelry, and woven leather objects delivered with white-glove precision.
+              Pakistan&apos;s premier quiet-luxury maison. Double-faced wool-cashmere tailoring, bench-made calfskin footwear &amp; slides, 18K PVD architectural jewelry, and woven leather objects delivered with white-glove precision.
             </p>
             <div className="mt-5 flex items-center gap-4">
               <a
@@ -324,7 +324,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
             <ul className="mt-4 space-y-2.5 text-xs text-[#A3A19A]">
               <li><Link href="/track" className="hover:text-white">Live Insured Air Tracking</Link></li>
               <li><Link href="/shipping" className="hover:text-white">White-Glove Delivery &amp; Exchange</Link></li>
-              <li><Link href="/about" className="hover:text-white">The AI-Regulated Maison</Link></li>
+              <li><Link href="/about" className="hover:text-white">Our Maison &amp; Heritage</Link></li>
               <li className="pt-1 text-[#7D7B74]">{BRAND.whatsappDisplay} · {BRAND.email}</li>
             </ul>
           </div>
@@ -370,7 +370,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
         </div>
       </footer>
 
-      {/* On-Site AI Private Concierge Chat Widget (No Third-Party Phone Numbers) */}
+      {/* On-Site Private Concierge Chat Widget */}
       <PrivateConciergeChat />
 
       {/* Slide-Over Luxury Bag Drawer */}

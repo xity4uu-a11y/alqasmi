@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, Cpu, MessageCircle, ShieldCheck } from "lucide-react";
+import { ArrowRight, MessageCircle, ShieldCheck, Sparkles } from "lucide-react";
 import { openPrivateConcierge } from "./PrivateConciergeChat";
 
 export function HomeStudentBanner() {
@@ -11,14 +11,14 @@ export function HomeStudentBanner() {
       <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-10 px-4 py-16 sm:px-6 lg:flex-row lg:items-center lg:px-8">
         <div className="max-w-2xl">
           <div className="inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.26em] text-[#C5A879]">
-            <Cpu className="h-3.5 w-3.5" />
-            <span>Pakistan&apos;s First AI-Regulated Luxury Maison</span>
+            <Sparkles className="h-3.5 w-3.5" />
+            <span>Paragon Falcon Private Salon</span>
           </div>
           <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-white sm:text-4xl">
-            Every Single Piece Verified by AI. Delivered by Private Concierge.
+            Every Single Piece Inspected. Delivered by Private Concierge.
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#B9B6AE]">
-            No mass factory overproduction. When you reserve a piece, our autonomous AI atelier system locks your exact unit with our specialist mill, runs macro stitching &amp; leather-grain QC inspection before dispatch, and routes insured air delivery straight to Karachi, Lahore, Islamabad &amp; nationwide.
+            No mass factory overproduction. When you reserve a piece, our maison locks your exact unit with our specialist atelier, completes macro stitching &amp; leather-grain QC inspection before dispatch, and routes insured air delivery straight to Karachi, Lahore, Islamabad &amp; nationwide.
           </p>
           <div className="mt-6 flex flex-wrap gap-6 text-[11px] uppercase tracking-[0.16em] text-[#D8D4CA]">
             <span className="inline-flex items-center gap-2">
@@ -49,7 +49,7 @@ export function HomeStudentBanner() {
             href="/about"
             className="inline-flex shrink-0 items-center gap-2 border border-white/25 px-6 py-4 text-[11px] font-medium uppercase tracking-[0.18em] text-white transition-colors hover:border-white hover:bg-white hover:text-[#111111]"
           >
-            How AI Maison Works
+            Explore Our Maison
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
