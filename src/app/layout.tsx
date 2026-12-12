@@ -26,9 +26,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PARAGON FALCON — Contemporary Pakistani High-Street",
+  title: "PARAGON FALCON — Pakistan's First AI-Regulated Luxury Maison",
   description:
-    "Architectural contemporary high-street silhouettes crafted in heavyweight fabrics and shipped straight to your doorstep across Pakistan — up to 40% below mall retail.",
+    "Double-faced cashmere-wool tailoring, water-repellent suede loafers, hand-stitched full-grain calfskin slides, brushed cashmere caps, and 18K PVD architectural jewelry — delivered with private concierge across Pakistan.",
 };
 
 export default function RootLayout({

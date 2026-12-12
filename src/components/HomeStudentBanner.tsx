@@ -1,38 +1,58 @@
 "use client";
 
-import React, { useState } from "react";
-import { GraduationCap } from "lucide-react";
-import { StudentPassModal } from "./StudentPassModal";
+import React from "react";
+import Link from "next/link";
+import { ArrowRight, Cpu, MessageCircle, ShieldCheck } from "lucide-react";
+import { buildWhatsAppUrl } from "@/lib/constants";
 
 export function HomeStudentBanner() {
-  const [open, setOpen] = useState(false);
-
   return (
-    <>
-      <section className="border-y border-[#E5E2DA] bg-[#F3F2EE]">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-4 py-14 sm:px-6 md:flex-row md:items-center lg:px-8">
-          <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0F5132]">
-              <GraduationCap className="h-4 w-4" />
-              <span>Pakistan Campus Program</span>
-            </div>
-            <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-[#111111] sm:text-4xl">
-              15% Off For University Students. Instantly.
-            </h2>
-            <p className="mt-2.5 text-sm leading-relaxed text-[#5C5B56]">
-              Studying at LUMS, IBA, NUST, FAST, GIKI, NED, UET, or any HEC-recognized campus? Verify in 10 seconds to unlock a personal 15% checkout pass on every Drop 01 piece.
-            </p>
+    <section className="border-y border-[#232220] bg-[#111111] text-[#F5F3EE]">
+      <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-10 px-4 py-16 sm:px-6 lg:flex-row lg:items-center lg:px-8">
+        <div className="max-w-2xl">
+          <div className="inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.26em] text-[#C5A879]">
+            <Cpu className="h-3.5 w-3.5" />
+            <span>Pakistan&apos;s First AI-Regulated Luxury Maison</span>
           </div>
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            className="shrink-0 bg-[#111111] px-8 py-4 text-xs font-medium uppercase tracking-[0.2em] text-white transition-opacity hover:opacity-90"
-          >
-            Claim 15% Student Pass
-          </button>
+          <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-white sm:text-4xl">
+            Every Single Piece Verified by AI. Delivered by Private Concierge.
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-[#B9B6AE]">
+            No mass factory overproduction. When you reserve a piece, our autonomous AI atelier system locks your exact unit with our specialist mill, runs macro stitching &amp; leather-grain QC inspection before dispatch, and routes insured air delivery straight to Karachi, Lahore, Islamabad &amp; nationwide.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-6 text-[11px] uppercase tracking-[0.16em] text-[#D8D4CA]">
+            <span className="inline-flex items-center gap-2">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#C5A879]" />
+              Pre-Dispatch QC Photo Proof
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#C5A879]" />
+              Rigid Magnetic Presentation Box
+            </span>
+          </div>
         </div>
-      </section>
-      <StudentPassModal open={open} onClose={() => setOpen(false)} />
-    </>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            href={buildWhatsAppUrl(
+              "Salam Paragon Falcon Private Concierge — I would like private sizing and styling assistance for Atelier Collection 01."
+            )}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex shrink-0 items-center gap-2.5 bg-[#F5F3EE] px-7 py-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#111111] transition-opacity hover:opacity-90"
+          >
+            <MessageCircle className="h-4 w-4" />
+            Private Concierge
+          </a>
+          <Link
+            href="/about"
+            className="inline-flex shrink-0 items-center gap-2 border border-white/25 px-6 py-4 text-[11px] font-medium uppercase tracking-[0.18em] text-white transition-colors hover:border-white hover:bg-white hover:text-[#111111]"
+          >
+            How AI Maison Works
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+      </div>
+    </section>
   );
 }

@@ -20,7 +20,6 @@ import {
   PAKISTAN_CITIES,
   SIZE_CHARTS,
   buildWhatsAppUrl,
-  calcSavingsPct,
   formatPKR,
   getCityInfo,
 } from "@/lib/constants";
@@ -59,19 +58,21 @@ export function ProductDetailClient({
   const [reviewBusy, setReviewBusy] = useState(false);
   const [reviewMsg, setReviewMsg] = useState("");
 
-  const savingsPct = Math.min(40, calcSavingsPct(product.price_pkr, product.lama_benchmark_pkr));
-  const savingsPkr = Math.max(0, product.lama_benchmark_pkr - product.price_pkr);
   const stockForSize = product.stock[selectedSize] ?? 0;
   const cityDelivery = getCityInfo(selectedCity);
 
   const chartKey =
     product.item_type === "Cargo Pants" || product.item_type === "Trousers"
       ? "bottoms"
+      : product.item_type === "Leather Slides"
+      ? "slides"
       : product.item_type === "Footwear"
       ? "footwear"
-      : product.item_type === "Bag"
+      : product.item_type === "Fine Jewelry"
+      ? "jewelry"
+      : product.item_type === "Bag" || product.item_type === "Leather Goods"
       ? "bags"
-      : product.item_type === "Cap"
+      : product.item_type === "Cap" || product.item_type === "Cashmere Cap"
       ? "accessories"
       : "tops";
   const sizeChart = SIZE_CHARTS[chartKey];
@@ -167,16 +168,16 @@ export function ProductDetailClient({
 
           <div className="mt-4 grid grid-cols-3 gap-3 border border-[#E5E2DA] bg-white p-4 text-center text-[11px]">
             <div>
-              <p className="font-mono font-semibold text-[#111111]">Verified Fabric</p>
-              <p className="mt-0.5 uppercase tracking-[0.12em] text-[#5C5B56]">QC Inspected</p>
+              <p className="font-mono font-semibold text-[#111111]">AI-Verified QC</p>
+              <p className="mt-0.5 uppercase tracking-[0.12em] text-[#5C5B56]">Pre-Dispatch Photo</p>
             </div>
             <div className="border-x border-[#E5E2DA]">
-              <p className="font-mono font-semibold text-[#0F5132]">Save {formatPKR(savingsPkr)}</p>
-              <p className="mt-0.5 uppercase tracking-[0.12em] text-[#5C5B56]">vs Mall Retail</p>
+              <p className="font-mono font-semibold text-[#9A7B4F]">Insured Express</p>
+              <p className="mt-0.5 uppercase tracking-[0.12em] text-[#5C5B56]">Complimentary Air</p>
             </div>
             <div>
               <p className="font-mono font-semibold text-[#111111]">14 Days</p>
-              <p className="mt-0.5 uppercase tracking-[0.12em] text-[#5C5B56]">Easy Exchange</p>
+              <p className="mt-0.5 uppercase tracking-[0.12em] text-[#5C5B56]">Private Exchange</p>
             </div>
           </div>
         </div>
@@ -195,24 +196,17 @@ export function ProductDetailClient({
             {product.name}
           </h1>
 
-          {/* Price + Mall Benchmark Transparency */}
+          {/* Maison Pricing */}
           <div className="mt-4 flex flex-wrap items-baseline gap-3">
             <span className="font-mono text-2xl font-semibold tabular-nums text-[#111111]">
               {formatPKR(product.price_pkr)}
             </span>
-            {savingsPct > 0 && (
-              <>
-                <span className="font-mono text-sm text-[#8E8C84] line-through tabular-nums">
-                  {formatPKR(product.lama_benchmark_pkr)}
-                </span>
-                <span className="bg-[#0F5132]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#0F5132]">
-                  {savingsPct}% below mall retail
-                </span>
-              </>
-            )}
+            <span className="border border-[#C5A879]/40 bg-[#C5A879]/10 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#7A5E35]">
+              Single-Piece Atelier Dispatch
+            </span>
           </div>
           <p className="mt-1.5 text-xs text-[#5C5B56]">
-            Direct-to-consumer price. Free nationwide delivery above {formatPKR(BRAND.freeShippingThreshold)}.
+            Includes complimentary insured white-glove air courier &amp; matte-black presentation box.
           </p>
 
           <p className="mt-4 text-sm leading-relaxed text-[#3E3D39]">{product.description}</p>
@@ -408,18 +402,18 @@ export function ProductDetailClient({
             {[
               {
                 key: "spec" as const,
-                title: "Fabric GSM & Tailoring Specification",
+                title: "Material Provenance & Fit Specification",
                 body: `${product.fabric_spec}. ${product.fit_notes}`,
               },
               {
                 key: "craft" as const,
-                title: "Direct-To-Consumer Craft & Pricing",
-                body: `Engineered with our audited specialist partner mill and delivered straight to your doorstep with zero mall retail markups — priced ${savingsPct}% below comparable mall high-street pieces.`,
+                title: "AI-Regulated Single-Piece Atelier Dispatch",
+                body: `Individually allocated with our audited ${product.origin_city} specialist workshop upon your reservation. Passes macro stitch, grain, and weight QC with photographic proof before sealing in a rigid matte-black Paragon Falcon box.`,
               },
               {
                 key: "exchange" as const,
-                title: "14-Day Hassle-Free Exchange & Payments",
-                body: "Pay via Cash on Delivery (COD), JazzCash, EasyPaisa, or Meezan Bank IBFT (apply PREPAID200 for Rs 200 off prepaid orders). Need a different size? Message our WhatsApp Concierge within 14 days for a smooth exchange.",
+                title: "White-Glove Delivery, Payments & 14-Day Private Exchange",
+                body: "Complimentary insured air courier to Karachi, Lahore, Islamabad & nationwide. Reserve via Private Bank Transfer (IBFT), JazzCash, EasyPaisa, or White-Glove COD. Message our Private WhatsApp Concierge within 14 days for priority exchanges.",
               },
             ].map((acc) => {
               const open = openSection === acc.key;

@@ -9,21 +9,26 @@ const createProductSchema = z.object({
   sku: z.string().min(3),
   category: z.enum(["men", "women", "unisex"]),
   item_type: z.enum([
+    "Outerwear",
+    "Tailoring",
+    "Knitwear",
+    "Shirt",
+    "Polo",
+    "Dress",
+    "Trousers",
+    "Shacket",
+    "Hoodie",
+    "Footwear",
+    "Leather Slides",
+    "Fine Jewelry",
+    "Cashmere Cap",
+    "Leather Goods",
+    "Bag",
+    "Cap",
+    "Denim Jacket",
     "Graphic Tee",
     "Oversize Tee",
-    "Hoodie",
-    "Shacket",
-    "Outerwear",
-    "Knitwear",
-    "Denim Jacket",
-    "Shirt",
-    "Dress",
     "Cargo Pants",
-    "Trousers",
-    "Polo",
-    "Bag",
-    "Footwear",
-    "Cap",
   ]),
   price_pkr: z.number().int().positive(),
   lama_benchmark_pkr: z.number().int().positive(),
@@ -116,11 +121,16 @@ export async function POST(req: NextRequest) {
 
     const stock =
       data.stock ??
-      (data.item_type === "Cap" || data.item_type === "Bag"
-        ? { OS: 50 }
-        : data.item_type === "Footwear"
-        ? { "EU 40": 30, "EU 41": 30, "EU 42": 40, "EU 43": 40, "EU 44": 25 }
-        : { S: 50, M: 50, L: 50, XL: 50 });
+      (data.item_type === "Cap" ||
+      data.item_type === "Cashmere Cap" ||
+      data.item_type === "Bag" ||
+      data.item_type === "Leather Goods"
+        ? { OS: 15 }
+        : data.item_type === "Fine Jewelry"
+        ? { "45 cm": 15, "50 cm": 20, "55 cm": 15 }
+        : data.item_type === "Footwear" || data.item_type === "Leather Slides"
+        ? { "EU 40": 10, "EU 41": 12, "EU 42": 15, "EU 43": 15, "EU 44": 10 }
+        : { S: 12, M: 15, L: 15, XL: 10 });
     const sizes = Object.keys(stock);
     const colors = [
       { name: "Obsidian", hex: "#171717" },

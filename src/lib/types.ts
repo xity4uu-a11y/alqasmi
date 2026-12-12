@@ -1,21 +1,26 @@
 export type Category = "men" | "women" | "unisex";
 
 export type GarmentType =
+  | "Outerwear"
+  | "Tailoring"
+  | "Knitwear"
+  | "Shirt"
+  | "Polo"
+  | "Dress"
+  | "Trousers"
+  | "Shacket"
+  | "Hoodie"
+  | "Footwear"
+  | "Leather Slides"
+  | "Fine Jewelry"
+  | "Cashmere Cap"
+  | "Leather Goods"
+  | "Bag"
+  | "Cap"
+  | "Denim Jacket"
   | "Graphic Tee"
   | "Oversize Tee"
-  | "Hoodie"
-  | "Shacket"
-  | "Outerwear"
-  | "Knitwear"
-  | "Denim Jacket"
-  | "Shirt"
-  | "Dress"
-  | "Cargo Pants"
-  | "Trousers"
-  | "Polo"
-  | "Bag"
-  | "Footwear"
-  | "Cap";
+  | "Cargo Pants";
 
 export type PaymentMethod = "cod" | "jazzcash" | "easypaisa" | "bank_transfer";
 

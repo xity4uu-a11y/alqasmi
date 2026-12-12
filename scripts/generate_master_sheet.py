@@ -4,478 +4,489 @@ from urllib.parse import quote_plus
 import openpyxl
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
-from openpyxl.worksheet.datavalidation import DataValidation
 
 FX_USD_PKR = 280
 
 PRODUCTS = [
     {
         "sku": "PF-01",
-        "slug": "arch-heavyweight-graphic-tee",
-        "name": "Arch 240gsm Heavyweight Graphic Tee",
-        "category": "Unisex",
-        "lama_style": "Lama Staple / Minimal Graphic Tee",
-        "platform": "Made-in-China.com",
-        "supplier": "Fuzhou Mulan Garment Co., Ltd. (Fuzhou)",
-        "moq_note": "MOQ 10 pcs (Sample / Dropship via AliExpress/CJ)",
-        "source_url": "https://fzglfz.en.made-in-china.com/product/atkYKRXAqypE/China-Custom-240GSM-Heavyweight-Cotton-Oversized-Graphic-Printed-T-Shirt.html",
-        "dropship_query": "240gsm heavyweight cotton oversized graphic t-shirt minimal",
-        "china_usd": 5.00,
-        "ship_pkr": 550,
-        "sell_pkr": 2950,
-        "lama_pkr": 3950,
-        "eta_days": "10-15 Days",
-        "status": "Published",
+        "slug": "ivory-double-faced-wool-trench",
+        "name": "Ivory Double-Faced Wool-Cashmere Trench Coat",
+        "category": "Women",
+        "luxury_ref": "Loro Piana / Max Mara Double-Faced Wool Trench",
+        "platform": "Alibaba Ready-to-Ship (MOQ 1)",
+        "supplier": "Tongxiang Atelier Cashmere & Wool House (MOQ 1)",
+        "moq_note": "TRUE MOQ 1 — Fixed $58 single-piece price (No bulk required)",
+        "source_url": "https://www.alibaba.com/trade/search?SearchText=women+double+faced+wool+cashmere+belted+long+trench+coat+ivory&minOrderQty=1",
+        "dropship_query": "double faced wool cashmere belted long trench coat luxury ivory",
+        "china_usd": 58.00,
+        "ship_pkr": 5350,
+        "sell_pkr": 42500,
+        "ref_pkr": 78000,
+        "eta_days": "6-9 Days Air",
     },
     {
         "sku": "PF-02",
-        "slug": "obsidian-450gsm-boxy-hoodie",
-        "name": "Obsidian 450gsm Boxy Pullover Hoodie",
-        "category": "Unisex",
-        "lama_style": "Lama Boxy Fleece / Soft Pullover Hoodie",
-        "platform": "Made-in-China.com",
-        "supplier": "Hangzhou Shixiang Clothing Co., Ltd. (Hangzhou)",
-        "moq_note": "MOQ 2 pcs (Direct Dropship Ready)",
-        "source_url": "https://kangfulei.en.made-in-china.com/product/BnbpyPtMEsrw/China-Spring-American-Casual-Boxy-Style-Cut-Hooded-Pullover-Loose-450GSM-Pure-Color-Men-Women-Cotton-Blend-Hoodies.html",
-        "dropship_query": "450gsm heavyweight boxy pullover hoodie washed cotton",
-        "china_usd": 16.98,
-        "ship_pkr": 950,
-        "sell_pkr": 7150,
-        "lama_pkr": 8450,
-        "eta_days": "8-14 Days",
-        "status": "Published",
+        "slug": "espresso-structured-wool-blazer",
+        "name": "Espresso Structured Tailored Wool Blazer",
+        "category": "Women",
+        "luxury_ref": "The Row / Saint Laurent Architectural Blazer",
+        "platform": "Alibaba Ready-to-Ship (MOQ 1)",
+        "supplier": "Hangzhou Sartorial Tailoring Studio (MOQ 1)",
+        "moq_note": "TRUE MOQ 1 — Fixed $44 single-piece price (No bulk required)",
+        "source_url": "https://www.alibaba.com/trade/search?SearchText=women+luxury+espresso+brown+virgin+wool+tailored+single+breasted+blazer&minOrderQty=1",
+        "dropship_query": "luxury tailored virgin wool structured blazer brown minimalist",
+        "china_usd": 44.00,
+        "ship_pkr": 4900,
+        "sell_pkr": 32500,
+        "ref_pkr": 62000,
+        "eta_days": "6-9 Days Air",
     },
     {
         "sku": "PF-03",
-        "slug": "sage-pigment-oversize-tee",
-        "name": "Sage Pigment-Washed Oversize Tee",
-        "category": "Men",
-        "lama_style": "Lama Heavyweight / Fine Knit Relaxed Tee",
-        "platform": "Made-in-China.com",
-        "supplier": "Foshan Dingying Clothing Co., Ltd. (Foshan, Audited)",
-        "moq_note": "MOQ 1 pc (Direct Single-Piece Dropship!)",
-        "source_url": "https://globalying.en.made-in-china.com/product/HuprCzNybQcL/China-Factory-Wholesale-Custom-Pigment-Washed-Frayed-Collar-Destroy-Top-Oversized-Cropped-Streetwear-Trendy-Brand-Men-s-T-Shirt.html",
-        "dropship_query": "pigment washed oversized cropped streetwear cotton t-shirt",
-        "china_usd": 9.90,
-        "ship_pkr": 550,
-        "sell_pkr": 4450,
-        "lama_pkr": 5950,
-        "eta_days": "10-15 Days",
-        "status": "Published",
+        "slug": "champagne-silk-crepe-shirt-dress",
+        "name": "Champagne Silk-Crepe Belted Midi Dress",
+        "category": "Women",
+        "luxury_ref": "The Row / Loro Piana Fluid Evening Dress",
+        "platform": "Alibaba Ready-to-Ship (MOQ 1)",
+        "supplier": "Suzhou Fine Silk & Crepe Atelier (MOQ 1)",
+        "moq_note": "TRUE MOQ 1 — Fixed $33 single-piece price (No bulk required)",
+        "source_url": "https://www.alibaba.com/trade/search?SearchText=women+mulberry+silk+crepe+belted+minimalist+midi+shirt+dress+champagne&minOrderQty=1",
+        "dropship_query": "silk crepe minimalist belted midi shirt dress luxury champagne",
+        "china_usd": 33.00,
+        "ship_pkr": 3800,
+        "sell_pkr": 24500,
+        "ref_pkr": 48000,
+        "eta_days": "6-9 Days Air",
     },
     {
         "sku": "PF-04",
-        "slug": "espresso-corduroy-shacket",
-        "name": "Espresso Wide-Wale Corduroy Shacket",
-        "category": "Men",
-        "lama_style": "Lama Heritage Corduroy / Utility Shacket",
-        "platform": "Made-in-China.com",
-        "supplier": "Guangdong Mingyang Garment Industry (Audited, Ready Stock)",
-        "moq_note": "MOQ 10 pcs (Ready Stock / Single-Unit via CJ)",
-        "source_url": "https://gdminyang.en.made-in-china.com/product/vLxUdNWCLkVz/China-Men-Corduroy-Button-Down-Shirt-Jacket-Multi-Pockets-Casual-Overshirt-Ready-Stock.html",
-        "dropship_query": "men corduroy button down overshirt shacket multi pocket brown",
-        "china_usd": 6.98,
-        "ship_pkr": 850,
-        "sell_pkr": 5950,
-        "lama_pkr": 9450,
-        "eta_days": "10-15 Days",
-        "status": "Published",
+        "slug": "sand-cashmere-rib-cardigan",
+        "name": "Sand Fine-Rib Cashmere-Blend Cardigan",
+        "category": "Women",
+        "luxury_ref": "Brunello Cucinelli / Loro Piana Featherweight Knit",
+        "platform": "Alibaba Ready-to-Ship (MOQ 1)",
+        "supplier": "Ordos & Tongxiang Fine Knit House (MOQ 1)",
+        "moq_note": "TRUE MOQ 1 — Fixed $30 single-piece price (No bulk required)",
+        "source_url": "https://www.alibaba.com/trade/search?SearchText=women+cashmere+merino+fine+rib+luxury+button+cardigan+sand+beige&minOrderQty=1",
+        "dropship_query": "cashmere merino fine rib button cardigan luxury sand oatmeal",
+        "china_usd": 30.00,
+        "ship_pkr": 3750,
+        "sell_pkr": 22500,
+        "ref_pkr": 44000,
+        "eta_days": "6-9 Days Air",
     },
     {
         "sku": "PF-05",
-        "slug": "indigo-cropped-denim-jacket",
-        "name": "Indigo Cropped Washed Denim Jacket",
-        "category": "Men",
-        "lama_style": "Lama Cropped Denim / Funnel Denim Jacket",
-        "platform": "Made-in-China.com",
-        "supplier": "Foshan Shunde Zhuoxin Clothing Co., Ltd. (Foshan)",
-        "moq_note": "Sample $20 / Dropship via CJ Sourcing Request",
-        "source_url": "https://zhuoxinjean.en.made-in-china.com/product/arzYSpmUtJRQ/China-Loose-Cropped-Green-Washed-Denim-Jacket.html",
-        "dropship_query": "vintage washed cropped boxy denim trucker jacket men",
-        "china_usd": 13.50,
-        "ship_pkr": 950,
-        "sell_pkr": 6850,
-        "lama_pkr": 9950,
-        "eta_days": "10-16 Days",
-        "status": "Published",
+        "slug": "charcoal-velour-suede-shacket",
+        "name": "Charcoal Oversized Velour-Suede Shacket",
+        "category": "Women",
+        "luxury_ref": "Prada / Khaite Matte Velour-Suede Overshirt",
+        "platform": "Alibaba Ready-to-Ship (MOQ 1)",
+        "supplier": "Guangzhou Huadu Suede & Leather Studio (MOQ 1)",
+        "moq_note": "TRUE MOQ 1 — Fixed $39 single-piece price (No bulk required)",
+        "source_url": "https://www.alibaba.com/trade/search?SearchText=women+luxury+charcoal+matte+velour+suede+oversized+shirt+jacket&minOrderQty=1",
+        "dropship_query": "luxury matte suede oversized shacket jacket women charcoal",
+        "china_usd": 39.00,
+        "ship_pkr": 4500,
+        "sell_pkr": 28500,
+        "ref_pkr": 54000,
+        "eta_days": "6-9 Days Air",
     },
     {
         "sku": "PF-06",
-        "slug": "wide-leg-utility-cargo-trousers",
-        "name": "Matte Wide-Leg Utility Cargo Trousers",
-        "category": "Unisex",
-        "lama_style": "Lama Flowy Cargo / Wide-Leg Casual Pants",
-        "platform": "Made-in-China.com",
-        "supplier": "Xiamen Crownway Apparel Co., Ltd. (16-yr Supplier)",
-        "moq_note": "MOQ 2 pcs (Direct Dropship Ready)",
-        "source_url": "https://crownway.en.made-in-china.com/product/MmhpIWLGqxVk/China-Custom-Logo-Printed-Streetwear-Cotton-Elastic-Outdoor-Cargo-Pants-Wide-Leg-Loose-Work-Pants-Trousers-for-Men.html",
-        "dropship_query": "wide leg matte black cotton twill cargo pants minimalist",
-        "china_usd": 12.30,
-        "ship_pkr": 800,
-        "sell_pkr": 6450,
-        "lama_pkr": 9950,
-        "eta_days": "10-15 Days",
-        "status": "Published",
+        "slug": "taupe-pleated-wide-trousers",
+        "name": "Taupe Double-Pleated Italian-Drape Trousers",
+        "category": "Women",
+        "luxury_ref": "The Row / Toteme Elongated Wool Trouser",
+        "platform": "Alibaba Ready-to-Ship (MOQ 1)",
+        "supplier": "Dongguan Sartorial Trouser Workshop (MOQ 1)",
+        "moq_note": "TRUE MOQ 1 — Fixed $24 single-piece price (No bulk required)",
+        "source_url": "https://www.alibaba.com/trade/search?SearchText=women+luxury+high+waist+double+pleated+wide+leg+wool+blend+trousers+taupe&minOrderQty=1",
+        "dropship_query": "high waist double pleated wide leg tailored wool blend trousers taupe",
+        "china_usd": 24.00,
+        "ship_pkr": 3500,
+        "sell_pkr": 18500,
+        "ref_pkr": 36000,
+        "eta_days": "6-9 Days Air",
     },
     {
         "sku": "PF-07",
-        "slug": "taupe-pleated-wide-trousers",
-        "name": "Taupe Double-Pleated Wide Trousers",
+        "slug": "cognac-calfskin-resort-slides",
+        "name": "Cognac Full-Grain Calfskin Atelier Slides (Chappal)",
         "category": "Women",
-        "lama_style": "Lama Como / Kyoto Tailored Pleated Pants",
-        "platform": "Made-in-China.com",
-        "supplier": "Dongguan Tinglu Apparel Co., Ltd. (Dongguan, Audited)",
-        "moq_note": "Bulk MOQ 50 / Dropship 1-pc via CJ Sourcing",
-        "source_url": "https://tingluclothing.en.made-in-china.com/product/IRmUiSGDVxrO/China-Custom-High-Waist-Pleated-Wide-Leg-Trousers-Women-Single-Button-Solid-Color-Office-Palazzo-Pants.html",
-        "dropship_query": "high waist double pleated wide leg tailored trousers taupe",
-        "china_usd": 11.95,
-        "ship_pkr": 750,
-        "sell_pkr": 6450,
-        "lama_pkr": 10950,
-        "eta_days": "10-15 Days",
-        "status": "Published",
+        "luxury_ref": "Hermes Oran / The Row Sculpted Calfskin Slides",
+        "platform": "Alibaba Ready-to-Ship (MOQ 1)",
+        "supplier": "Wenzhou Bench-Made Calfskin Footwear Atelier (MOQ 1)",
+        "moq_note": "TRUE MOQ 1 — Fixed $27 single-piece price (No bulk required)",
+        "source_url": "https://www.alibaba.com/trade/search?SearchText=women+genuine+full+grain+calfskin+leather+luxury+resort+flat+slides+cognac&minOrderQty=1",
+        "dropship_query": "women genuine calfskin leather hand stitched flat resort slides sandals cognac",
+        "china_usd": 27.00,
+        "ship_pkr": 3600,
+        "sell_pkr": 19500,
+        "ref_pkr": 38000,
+        "eta_days": "6-9 Days Air",
     },
     {
         "sku": "PF-08",
-        "slug": "ecru-fisherman-knit-sweater",
-        "name": "Ecru Fisherman-Rib Knit Sweater",
+        "slug": "18k-gold-herringbone-necklace",
+        "name": "18K PVD Gold Fluid Herringbone Necklace",
         "category": "Women",
-        "lama_style": "Lama Dakota Chunky / Plushy Knit Jumper",
-        "platform": "Made-in-China.com",
-        "supplier": "Asialink International (HK) Limited",
-        "moq_note": "Factory Wholesale / Dropship 1-pc via AliExpress/CJ",
-        "source_url": "https://xinlianhai.en.made-in-china.com/product/QROpuGUKuErV/China-Women-s-100-Cotton-Fisherman-Cable-Knit-Crewneck-Regular-Fit-Ribbed-Trim-Pullover-Sweater-for-Fall.html",
-        "dropship_query": "women 100 cotton fisherman rib crewneck knit sweater cream",
-        "china_usd": 13.00,
-        "ship_pkr": 850,
-        "sell_pkr": 6750,
-        "lama_pkr": 9950,
-        "eta_days": "10-16 Days",
-        "status": "Published",
+        "luxury_ref": "Cartier / Mejuri Waterproof 18K Collarbone Chain",
+        "platform": "Shenzhen Shuibei MOQ-1 Jewelry",
+        "supplier": "Shenzhen Shuibei Vacuum PVD Fine Jewelry House (MOQ 1)",
+        "moq_note": "TRUE MOQ 1 — Fixed $15 single-piece price (56.2% Net Margin)",
+        "source_url": "https://www.alibaba.com/trade/search?SearchText=18k+vacuum+PVD+gold+waterproof+flat+herringbone+snake+chain+necklace+luxury&minOrderQty=1",
+        "dropship_query": "18k PVD gold waterproof flat herringbone snake chain necklace 316L",
+        "china_usd": 15.00,
+        "ship_pkr": 2150,
+        "sell_pkr": 14500,
+        "ref_pkr": 28000,
+        "eta_days": "5-8 Days Air",
     },
     {
         "sku": "PF-09",
-        "slug": "noir-open-collar-resort-polo",
-        "name": "Noir Open-Collar Knit Resort Polo",
+        "slug": "slate-double-faced-wool-overcoat",
+        "name": "Slate Double-Faced Wool-Cashmere Overcoat",
         "category": "Men",
-        "lama_style": "Lama Open V-Neck / Knitted Resort Polo",
-        "platform": "Made-in-China.com",
-        "supplier": "Shantou Hongfan Apparel Co., Ltd. (Guangdong, Audited)",
-        "moq_note": "Factory Wholesale / Dropship 1-pc via AliExpress/CJ",
-        "source_url": "https://hongfansweater.en.made-in-china.com/product/wUAYyRjClNku/China-Summer-Striped-Knit-Polo-Shirt-Short-Sleeve-V-Neck-Loose-American-Style-Men-s-Wear.html",
-        "dropship_query": "men open collar textured knit resort polo shirt black",
-        "china_usd": 8.90,
-        "ship_pkr": 650,
-        "sell_pkr": 4650,
-        "lama_pkr": 6450,
-        "eta_days": "10-14 Days",
-        "status": "Published",
+        "luxury_ref": "Loro Piana / Tom Ford Sartorial Overcoat",
+        "platform": "Alibaba Ready-to-Ship (MOQ 1)",
+        "supplier": "Tongxiang Atelier Cashmere & Wool House (MOQ 1)",
+        "moq_note": "TRUE MOQ 1 — Fixed $61 single-piece price (Rs 21,970 Profit)",
+        "source_url": "https://www.alibaba.com/trade/search?SearchText=men+luxury+double+faced+wool+cashmere+tailored+long+overcoat+charcoal&minOrderQty=1",
+        "dropship_query": "men luxury double faced wool cashmere tailored single breasted overcoat charcoal",
+        "china_usd": 61.00,
+        "ship_pkr": 5450,
+        "sell_pkr": 44500,
+        "ref_pkr": 82000,
+        "eta_days": "6-9 Days Air",
     },
     {
         "sku": "PF-10",
-        "slug": "obsidian-commuter-tote-bag",
-        "name": "Obsidian Pebbled Commuter Tote Bag",
-        "category": "Women",
-        "lama_style": "Lama No Plans Tote / Boardroom Crossbody Bag",
-        "platform": "Made-in-China.com",
-        "supplier": "Guangzhou Hope's Leather Products Co., Ltd.",
-        "moq_note": "Factory Wholesale / Dropship 1-pc via CJdropshipping",
-        "source_url": "https://hopesbag.en.made-in-china.com/product/ZpRUDHnCqQYz/China-Minimalist-Smooth-Leather-Ladies-Tote-Shoulder-Bag-with-Gourd-Metal-Logo-Decoration.html",
-        "dropship_query": "minimalist black pebbled leather vertical tote crossbody bag",
-        "china_usd": 7.50,
-        "ship_pkr": 900,
-        "sell_pkr": 6250,
-        "lama_pkr": 11950,
-        "eta_days": "10-16 Days",
-        "status": "Published",
+        "slug": "camel-velour-suede-harrington-bomber",
+        "name": "Camel Velour-Suede Harrington Bomber",
+        "category": "Men",
+        "luxury_ref": "Tom Ford / Brunello Cucinelli Suede Blouson",
+        "platform": "Alibaba Ready-to-Ship (MOQ 1)",
+        "supplier": "Guangzhou Huadu Suede & Leather Studio (MOQ 1)",
+        "moq_note": "TRUE MOQ 1 — Fixed $47 single-piece price (No bulk required)",
+        "source_url": "https://www.alibaba.com/trade/search?SearchText=men+luxury+camel+suede+zip+harrington+blouson+bomber+jacket&minOrderQty=1",
+        "dropship_query": "men luxury camel suede harrington zip bomber jacket minimalist",
+        "china_usd": 47.00,
+        "ship_pkr": 5200,
+        "sell_pkr": 34500,
+        "ref_pkr": 65000,
+        "eta_days": "6-9 Days Air",
     },
     {
         "sku": "PF-11",
-        "slug": "monolith-chunky-penny-loafers",
-        "name": "Monolith Chunky Leather Penny Loafers",
-        "category": "Unisex",
-        "lama_style": "Lama 90s Classic / Leather Penny Loafers",
-        "platform": "Made-in-China.com",
-        "supplier": "Quanzhou Jinjiang Cenki Imp & Exp Co., Ltd. (Fujian)",
-        "moq_note": "Sample $20 / Dropship 1-pair via AliExpress/CJ",
-        "source_url": "https://cenki-shoe.en.made-in-china.com/product/NuCrsWZAExVz/China-Wholesale-Chunky-Sole-Penny-Style-Modern-Casual-Lightweight-Durable-Comfort-Classic-Loafers.html",
-        "dropship_query": "chunky sole minimalist black leather penny loafers",
-        "china_usd": 7.50,
-        "ship_pkr": 1050,
-        "sell_pkr": 6450,
-        "lama_pkr": 11950,
-        "eta_days": "10-16 Days",
-        "status": "Published",
+        "slug": "ecru-linen-silk-camp-shirt",
+        "name": "Ecru Italian-Weave Linen-Silk Camp Shirt",
+        "category": "Men",
+        "luxury_ref": "Loro Piana / Zegna Riviera Resort Shirt",
+        "platform": "Alibaba Ready-to-Ship (MOQ 1)",
+        "supplier": "Suzhou & Hangzhou Fine Shirting Atelier (MOQ 1)",
+        "moq_note": "TRUE MOQ 1 — Fixed $21 single-piece price (No bulk required)",
+        "source_url": "https://www.alibaba.com/trade/search?SearchText=men+luxury+vertical+textured+linen+silk+blend+camp+collar+resort+shirt+ecru&minOrderQty=1",
+        "dropship_query": "men textured vertical weave linen camp collar luxury resort shirt cream",
+        "china_usd": 21.00,
+        "ship_pkr": 3100,
+        "sell_pkr": 16500,
+        "ref_pkr": 32000,
+        "eta_days": "6-9 Days Air",
     },
     {
         "sku": "PF-12",
-        "slug": "monolith-brushed-twill-cap",
-        "name": "Monolith Washed Twill 6-Panel Cap",
-        "category": "Unisex",
-        "lama_style": "Lama Suede Classic / Minimal Docker Cap",
-        "platform": "Made-in-China.com",
-        "supplier": "Con-Star (Tianjin) International Trading (Audited 7-yr)",
-        "moq_note": "Factory Wholesale / Dropship 1-pc via AliExpress/CJ",
-        "source_url": "https://bath-towel.en.made-in-china.com/product/GUPpVjYrImRB/China-Black-Blank-Structured-Six-Panel-Baseball-Cap-in-Washed-Twill-Cotton.html",
-        "dropship_query": "blank structured six panel washed cotton twill cap black cream",
-        "china_usd": 0.99,
-        "ship_pkr": 550,
-        "sell_pkr": 1650,
-        "lama_pkr": 2450,
-        "eta_days": "10-14 Days",
-        "status": "Published",
+        "slug": "stone-cashmere-merino-half-zip",
+        "name": "Stone Heavy-Gauge Cashmere-Merino Half-Zip",
+        "category": "Men",
+        "luxury_ref": "Brunello Cucinelli / Loro Piana Ribbed Half-Zip",
+        "platform": "Alibaba Ready-to-Ship (MOQ 1)",
+        "supplier": "Ordos & Tongxiang Fine Knit House (MOQ 1)",
+        "moq_note": "TRUE MOQ 1 — Fixed $33 single-piece price (No bulk required)",
+        "source_url": "https://www.alibaba.com/trade/search?SearchText=men+luxury+heavy+ribbed+cashmere+merino+wool+half+zip+funnel+neck+sweater&minOrderQty=1",
+        "dropship_query": "men heavy ribbed cashmere merino wool half zip knit pullover beige stone",
+        "china_usd": 33.00,
+        "ship_pkr": 4000,
+        "sell_pkr": 24500,
+        "ref_pkr": 46000,
+        "eta_days": "6-9 Days Air",
     },
     {
         "sku": "PF-13",
-        "slug": "ivory-belted-wool-trench-coat",
-        "name": "Ivory Belted Wool-Blend Trench Coat",
-        "category": "Women",
-        "lama_style": "Women's Tailored Long Wool Trench Coat",
-        "platform": "Made-in-China.com",
-        "supplier": "Hangzhou Silk & Wool Outerwear Co.",
-        "moq_note": "Audited Hangzhou Coat Mill (43.8% Margin)",
-        "source_url": "https://www.made-in-china.com/products-search/hot-china-products/Women_Wool_Trench_Coat.html",
-        "dropship_query": "women ivory oatmeal double breasted wool blend belted long trench coat minimalist",
-        "china_usd": 19.50,
-        "ship_pkr": 1250,
-        "sell_pkr": 11950,
-        "lama_pkr": 19950,
-        "eta_days": "10-15 Days",
-        "status": "Published",
+        "slug": "noir-silk-knit-resort-polo",
+        "name": "Noir Open-Collar Silk-Knit Resort Polo",
+        "category": "Men",
+        "luxury_ref": "Zegna / Tom Ford Buttonless Silk-Knit Polo",
+        "platform": "Alibaba Ready-to-Ship (MOQ 1)",
+        "supplier": "Shantou Fine Flat-Knit Studio (MOQ 1)",
+        "moq_note": "TRUE MOQ 1 — Fixed $23 single-piece price (No bulk required)",
+        "source_url": "https://www.alibaba.com/trade/search?SearchText=men+luxury+open+collar+knitted+silk+cotton+waffle+polo+shirt+black&minOrderQty=1",
+        "dropship_query": "men luxury open collar textured knitted resort polo shirt black",
+        "china_usd": 23.00,
+        "ship_pkr": 3200,
+        "sell_pkr": 17500,
+        "ref_pkr": 34000,
+        "eta_days": "6-9 Days Air",
     },
     {
         "sku": "PF-14",
-        "slug": "espresso-structured-tailored-blazer",
-        "name": "Espresso Structured Tailored Blazer",
-        "category": "Women",
-        "lama_style": "Women's Relaxed Tailored Blazer",
-        "platform": "Made-in-China.com",
-        "supplier": "Guangzhou Linx Tailored Studio",
-        "moq_note": "Audited Guangzhou Suiting Mill (40.7% Margin)",
-        "source_url": "https://www.made-in-china.com/products-search/hot-china-products/Women_Oversized_Blazer.html",
-        "dropship_query": "women relaxed single breasted tailored blazer dark brown espresso minimalist",
-        "china_usd": 14.50,
-        "ship_pkr": 950,
-        "sell_pkr": 8450,
-        "lama_pkr": 13950,
-        "eta_days": "10-15 Days",
-        "status": "Published",
+        "slug": "sand-suede-walk-loafers",
+        "name": "Sand-Taupe Water-Repellent Suede Loafers",
+        "category": "Men",
+        "luxury_ref": "Loro Piana Summer Walk Unlined Suede Loafer",
+        "platform": "Alibaba Ready-to-Ship (MOQ 1)",
+        "supplier": "Wenzhou Bench-Made Calfskin Footwear Atelier (MOQ 1)",
+        "moq_note": "TRUE MOQ 1 — Fixed $36 single-piece price (No bulk required)",
+        "source_url": "https://www.alibaba.com/trade/search?SearchText=men+luxury+genuine+suede+slip+on+summer+walk+loafers+white+rubber+sole&minOrderQty=1",
+        "dropship_query": "men luxury water repellent suede slip on loafers white sole sand taupe",
+        "china_usd": 36.00,
+        "ship_pkr": 4450,
+        "sell_pkr": 26500,
+        "ref_pkr": 52000,
+        "eta_days": "6-9 Days Air",
     },
     {
         "sku": "PF-15",
-        "slug": "sand-fine-rib-knit-cardigan",
-        "name": "Sand Fine-Rib Cashmere-Touch Cardigan",
-        "category": "Women",
-        "lama_style": "Women's Fine-Ribbed Cardigan",
-        "platform": "Made-in-China.com",
-        "supplier": "Dongguan Shenghua Knitwear Co.",
-        "moq_note": "Audited Dongguan Knit Studio (39.4% Margin)",
-        "source_url": "https://www.made-in-china.com/products-search/hot-china-products/Women_Cashmere_Cardigan.html",
-        "dropship_query": "women minimalist fine rib v neck knit cardigan sand beige soft",
-        "china_usd": 10.20,
-        "ship_pkr": 750,
-        "sell_pkr": 5950,
-        "lama_pkr": 9450,
-        "eta_days": "10-15 Days",
-        "status": "Published",
+        "slug": "espresso-calfskin-atelier-slides",
+        "name": "Espresso Hand-Stitched Calfskin Slides (Chappal)",
+        "category": "Men",
+        "luxury_ref": "Hermes Izmir Architectural Calfskin Chappal",
+        "platform": "Alibaba Ready-to-Ship (MOQ 1)",
+        "supplier": "Wenzhou Bench-Made Calfskin Footwear Atelier (MOQ 1)",
+        "moq_note": "TRUE MOQ 1 — Fixed $29 single-piece price (No bulk required)",
+        "source_url": "https://www.alibaba.com/trade/search?SearchText=men+luxury+genuine+full+grain+calfskin+leather+H+strap+sandals+slides+brown&minOrderQty=1",
+        "dropship_query": "men genuine calfskin leather hand stitched luxury flat slides sandals espresso",
+        "china_usd": 29.00,
+        "ship_pkr": 3800,
+        "sell_pkr": 21500,
+        "ref_pkr": 42000,
+        "eta_days": "6-9 Days Air",
     },
     {
         "sku": "PF-16",
-        "slug": "charcoal-oversized-suedette-shacket",
-        "name": "Charcoal Oversized Suedette Shacket",
-        "category": "Women",
-        "lama_style": "Women's Suedette Soft Shacket",
-        "platform": "Made-in-China.com",
-        "supplier": "Guangdong Mingyang Garment Industry",
-        "moq_note": "Audited Guangdong Mill (40.2% Margin)",
-        "source_url": "https://www.made-in-china.com/products-search/hot-china-products/Women_Suede_Shacket.html",
-        "dropship_query": "women oversized matte charcoal faux suede shacket overshirt jacket minimalist",
-        "china_usd": 11.80,
-        "ship_pkr": 850,
-        "sell_pkr": 6950,
-        "lama_pkr": 10950,
-        "eta_days": "10-15 Days",
-        "status": "Published",
+        "slug": "18k-gold-falcon-medallion-necklace",
+        "name": "18K PVD Gold Falcon Medallion Necklace",
+        "category": "Men",
+        "luxury_ref": "Tom Ford / Cartier Men's Architectural Medallion",
+        "platform": "Shenzhen Shuibei MOQ-1 Jewelry",
+        "supplier": "Shenzhen Shuibei Vacuum PVD Fine Jewelry House (MOQ 1)",
+        "moq_note": "TRUE MOQ 1 — Fixed $17 single-piece price (55.1% Net Margin)",
+        "source_url": "https://www.alibaba.com/trade/search?SearchText=men+luxury+18k+vacuum+PVD+gold+architectural+octagonal+pendant+box+chain+necklace&minOrderQty=1",
+        "dropship_query": "men 18k PVD gold waterproof box chain octagonal medallion pendant necklace",
+        "china_usd": 17.00,
+        "ship_pkr": 2200,
+        "sell_pkr": 15500,
+        "ref_pkr": 30000,
+        "eta_days": "5-8 Days Air",
     },
     {
         "sku": "PF-17",
-        "slug": "champagne-belted-midi-shirt-dress",
-        "name": "Champagne Belted Minimalist Shirt Dress",
-        "category": "Women",
-        "lama_style": "Women's Tailored Belted Midi Shirt Dress",
-        "platform": "Made-in-China.com",
-        "supplier": "Shenzhen Yilan Minimalist Apparel Co.",
-        "moq_note": "Audited Shenzhen Dress Studio (42.3% Margin)",
-        "source_url": "https://www.made-in-china.com/products-search/hot-china-products/Women_Minimalist_Midi_Shirt_Dress.html",
-        "dropship_query": "women minimalist matte champagne belted long sleeve midi shirt dress",
-        "china_usd": 12.50,
-        "ship_pkr": 800,
-        "sell_pkr": 7450,
-        "lama_pkr": 11950,
-        "eta_days": "10-15 Days",
-        "status": "Published",
+        "slug": "espresso-intrecciato-calfskin-weekender",
+        "name": "Espresso Intrecciato Calfskin Weekender Bag",
+        "category": "Objects & Jewelry",
+        "luxury_ref": "Bottega Veneta Hand-Woven Intrecciato Duffel",
+        "platform": "Guangzhou Baiyun MOQ-1 Leather",
+        "supplier": "Guangzhou Baiyun Master Leather Goods Atelier (MOQ 1)",
+        "moq_note": "TRUE MOQ 1 — Fixed $68 single-piece price (Rs 23,660 Profit)",
+        "source_url": "https://www.alibaba.com/trade/search?SearchText=luxury+woven+intrecciato+genuine+calfskin+leather+weekender+duffel+travel+bag+brown&minOrderQty=1",
+        "dropship_query": "hand woven genuine calfskin leather weekender duffel travel bag espresso",
+        "china_usd": 68.00,
+        "ship_pkr": 5800,
+        "sell_pkr": 48500,
+        "ref_pkr": 98000,
+        "eta_days": "6-9 Days Air",
     },
     {
         "sku": "PF-18",
-        "slug": "ecru-vertical-weave-linen-shirt",
-        "name": "Ecru Vertical-Weave Camp Collar Shirt",
-        "category": "Men",
-        "lama_style": "Paragon Falcon Signature Linen Resort Shirt",
-        "platform": "Made-in-China.com",
-        "supplier": "Guangzhou Yunshan Apparel Co.",
-        "moq_note": "Signature Brand Shirt (38.8% Margin)",
-        "source_url": "https://www.made-in-china.com/products-search/hot-china-products/Men_Textured_Linen_Camp_Collar_Shirt.html",
-        "dropship_query": "men ecru off white textured vertical stripe linen cotton camp collar resort shirt",
-        "china_usd": 8.50,
-        "ship_pkr": 650,
-        "sell_pkr": 4950,
-        "lama_pkr": 7950,
-        "eta_days": "10-14 Days",
-        "status": "Published",
+        "slug": "monolith-calfskin-penny-loafers",
+        "name": "Monolith Full-Grain Calfskin Penny Loafers",
+        "category": "Objects & Jewelry",
+        "luxury_ref": "Prada Monolith / Saint Laurent Box Calf Loafer",
+        "platform": "Alibaba Ready-to-Ship (MOQ 1)",
+        "supplier": "Wenzhou Bench-Made Calfskin Footwear Atelier (MOQ 1)",
+        "moq_note": "TRUE MOQ 1 — Fixed $38 single-piece price (No bulk required)",
+        "source_url": "https://www.alibaba.com/trade/search?SearchText=luxury+full+grain+calfskin+leather+chunky+monolith+penny+loafers+black&minOrderQty=1",
+        "dropship_query": "genuine full grain leather chunky sole minimalist penny loafers black",
+        "china_usd": 38.00,
+        "ship_pkr": 4550,
+        "sell_pkr": 27500,
+        "ref_pkr": 54000,
+        "eta_days": "6-9 Days Air",
     },
     {
         "sku": "PF-19",
-        "slug": "slate-wool-tailored-overcoat",
-        "name": "Slate Wool-Blend Tailored Overcoat",
-        "category": "Men",
-        "lama_style": "Men's Tailored Long Wool Overcoat",
-        "platform": "Made-in-China.com",
-        "supplier": "Hangzhou Silk & Wool Outerwear Co.",
-        "moq_note": "Audited Hangzhou Coat Mill (42.6% Margin)",
-        "source_url": "https://www.made-in-china.com/products-search/hot-china-products/Men_Wool_Overcoat.html",
-        "dropship_query": "men minimalist dark charcoal slate single breasted wool blend long overcoat",
-        "china_usd": 19.00,
-        "ship_pkr": 1250,
-        "sell_pkr": 11450,
-        "lama_pkr": 18950,
-        "eta_days": "10-15 Days",
-        "status": "Published",
+        "slug": "oatmeal-cashmere-wool-atelier-cap",
+        "name": "Oatmeal Brushed Cashmere-Wool Atelier Cap",
+        "category": "Objects & Jewelry",
+        "luxury_ref": "Loro Piana Storm-System Cashmere 6-Panel Cap",
+        "platform": "Alibaba Ready-to-Ship (MOQ 1)",
+        "supplier": "Tongxiang Atelier Cashmere & Wool House (MOQ 1)",
+        "moq_note": "TRUE MOQ 1 — Fixed $16 single-piece price (49.8% Net Margin)",
+        "source_url": "https://www.alibaba.com/trade/search?SearchText=luxury+brushed+cashmere+wool+plain+logo+free+6+panel+baseball+cap+oatmeal&minOrderQty=1",
+        "dropship_query": "luxury brushed cashmere wool minimalist logo free baseball cap beige oatmeal",
+        "china_usd": 16.00,
+        "ship_pkr": 2300,
+        "sell_pkr": 13500,
+        "ref_pkr": 26000,
+        "eta_days": "6-9 Days Air",
     },
     {
         "sku": "PF-20",
-        "slug": "camel-suede-harrington-bomber",
-        "name": "Camel Suede-Touch Harrington Bomber",
-        "category": "Men",
-        "lama_style": "Men's Matte Suede Bomber Jacket",
-        "platform": "Made-in-China.com",
-        "supplier": "Guangdong Mingyang Garment Industry",
-        "moq_note": "Audited Guangdong Outerwear Mill (41.8% Margin)",
-        "source_url": "https://www.made-in-china.com/products-search/hot-china-products/Men_Suede_Bomber_Jacket.html",
-        "dropship_query": "men minimalist camel tan faux suede cropped zip harrington bomber jacket",
-        "china_usd": 15.20,
-        "ship_pkr": 950,
-        "sell_pkr": 8950,
-        "lama_pkr": 14950,
-        "eta_days": "10-15 Days",
-        "status": "Published",
+        "slug": "sterling-black-onyx-pendant-chain",
+        "name": "925 Sterling & Black Onyx Pendant Chain",
+        "category": "Objects & Jewelry",
+        "luxury_ref": "Cartier / Bottega Sterling Silver & Onyx Pendant",
+        "platform": "Shenzhen Shuibei MOQ-1 Jewelry",
+        "supplier": "Shenzhen Shuibei Fine Silver & Gemstone Studio (MOQ 1)",
+        "moq_note": "TRUE MOQ 1 — Fixed $22 single-piece price (54.5% Net Margin)",
+        "source_url": "https://www.alibaba.com/trade/search?SearchText=925+sterling+silver+natural+black+onyx+rectangular+pendant+box+chain+necklace+luxury&minOrderQty=1",
+        "dropship_query": "925 sterling silver black onyx rectangular pendant box chain minimalist necklace",
+        "china_usd": 22.00,
+        "ship_pkr": 2250,
+        "sell_pkr": 18500,
+        "ref_pkr": 36000,
+        "eta_days": "5-8 Days Air",
     },
     {
         "sku": "PF-21",
-        "slug": "stone-half-zip-heavy-knit-pullover",
-        "name": "Stone Half-Zip Heavy Knit Pullover",
-        "category": "Men",
-        "lama_style": "Men's Ribbed Funnel Half-Zip Sweater",
-        "platform": "Made-in-China.com",
-        "supplier": "Shantou Hongfan Apparel Co., Ltd.",
-        "moq_note": "Audited Shantou Knit Mill (37.3% Margin)",
-        "source_url": "https://www.made-in-china.com/products-search/hot-china-products/Men_Half_Zip_Knit_Sweater.html",
-        "dropship_query": "men heavyweight ribbed half zip funnel neck knit pullover sweater beige stone",
-        "china_usd": 11.40,
-        "ship_pkr": 850,
-        "sell_pkr": 6450,
-        "lama_pkr": 9950,
-        "eta_days": "10-15 Days",
-        "status": "Published",
+        "slug": "obsidian-calfskin-architectural-tote",
+        "name": "Obsidian Pebbled Calfskin Architectural Tote",
+        "category": "Objects & Jewelry",
+        "luxury_ref": "The Row / Saint Laurent Vertical Calfskin Tote",
+        "platform": "Guangzhou Baiyun MOQ-1 Leather",
+        "supplier": "Guangzhou Baiyun Master Leather Goods Atelier (MOQ 1)",
+        "moq_note": "TRUE MOQ 1 — Fixed $46 single-piece price (No bulk required)",
+        "source_url": "https://www.alibaba.com/trade/search?SearchText=luxury+genuine+pebbled+calfskin+leather+vertical+structured+minimalist+tote+bag+black&minOrderQty=1",
+        "dropship_query": "genuine pebbled calfskin leather minimalist vertical structured tote bag black",
+        "china_usd": 46.00,
+        "ship_pkr": 5200,
+        "sell_pkr": 34500,
+        "ref_pkr": 68000,
+        "eta_days": "6-9 Days Air",
+    },
+    {
+        "sku": "PF-22",
+        "slug": "obsidian-450gsm-atelier-hoodie",
+        "name": "Washed Onyx 450GSM Heavy-Loopback Hoodie",
+        "category": "Objects & Jewelry",
+        "luxury_ref": "Fear of God / Prada Heavyweight Travel Hoodie",
+        "platform": "Alibaba Ready-to-Ship (MOQ 1)",
+        "supplier": "Hangzhou Heavyweight Luxury Jersey House (MOQ 1)",
+        "moq_note": "TRUE MOQ 1 — Fixed $26 single-piece price (No bulk required)",
+        "source_url": "https://www.alibaba.com/trade/search?SearchText=luxury+450gsm+heavyweight+enzyme+washed+boxy+hoodie+no+drawstring&minOrderQty=1",
+        "dropship_query": "luxury 450gsm heavyweight charcoal washed boxy hoodie minimalist",
+        "china_usd": 26.00,
+        "ship_pkr": 3600,
+        "sell_pkr": 19500,
+        "ref_pkr": 36000,
+        "eta_days": "6-9 Days Air",
+    },
+    {
+        "sku": "PF-23",
+        "slug": "espresso-wide-wale-corduroy-overshirt",
+        "name": "Espresso Wide-Wale Corduroy Overshirt",
+        "category": "Objects & Jewelry",
+        "luxury_ref": "Brunello Cucinelli / Zegna Heavy Corduroy Overshirt",
+        "platform": "Alibaba Ready-to-Ship (MOQ 1)",
+        "supplier": "Guangzhou Sartorial Outerwear Atelier (MOQ 1)",
+        "moq_note": "TRUE MOQ 1 — Fixed $31 single-piece price (No bulk required)",
+        "source_url": "https://www.alibaba.com/trade/search?SearchText=luxury+8+wale+heavy+cotton+corduroy+overshirt+jacket+espresso+brown&minOrderQty=1",
+        "dropship_query": "heavyweight 8 wale espresso brown cotton corduroy overshirt luxury",
+        "china_usd": 31.00,
+        "ship_pkr": 4000,
+        "sell_pkr": 22500,
+        "ref_pkr": 42000,
+        "eta_days": "6-9 Days Air",
+    },
+    {
+        "sku": "PF-24",
+        "slug": "ecru-fisherman-merino-knit",
+        "name": "Ecru Fisherman-Rib Merino-Cotton Knit",
+        "category": "Objects & Jewelry",
+        "luxury_ref": "The Row / Loro Piana 5-Gauge Fisherman Knit",
+        "platform": "Alibaba Ready-to-Ship (MOQ 1)",
+        "supplier": "Ordos & Tongxiang Fine Knit House (MOQ 1)",
+        "moq_note": "TRUE MOQ 1 — Fixed $29 single-piece price (No bulk required)",
+        "source_url": "https://www.alibaba.com/trade/search?SearchText=luxury+chunky+fisherman+rib+merino+cotton+knit+sweater+ecru+cream&minOrderQty=1",
+        "dropship_query": "chunky fisherman rib heavy merino cotton sweater luxury cream ecru",
+        "china_usd": 29.00,
+        "ship_pkr": 4000,
+        "sell_pkr": 21500,
+        "ref_pkr": 40000,
+        "eta_days": "6-9 Days Air",
     },
 ]
 
 SAMPLE_ORDERS = [
     {
-        "order_no": "PF-2026-1001",
-        "date": "2026-12-08",
-        "customer": "Hamza Tariq",
-        "phone": "+92 300 4192831",
-        "address": "House 42-B, Street 9, DHA Phase 6",
-        "city": "Karachi",
-        "sku": "PF-04",
-        "item": "Espresso Wide-Wale Corduroy Shacket (L)",
+        "order_no": "PF-2026-2001",
+        "date": "2026-12-09",
+        "customer": "Shahzeb Tiwana",
+        "phone": "+92 300 8421190",
+        "address": "House 19-A, Street 4, DHA Phase 6",
+        "city": "Lahore",
+        "sku": "PF-09",
+        "item": "Slate Double-Faced Wool-Cashmere Overcoat (L)",
         "qty": 1,
-        "source_url": PRODUCTS[3]["source_url"],
-        "paid_pkr": 5950,
-        "cost_pkr": 2804,
-        "payment": "JazzCash (Prepaid)",
-        "china_order_id": "CN-MIC-882410",
-        "tracking": "YANWEN-PK994128CN",
+        "source_url": PRODUCTS[8]["source_url"],
+        "paid_pkr": 44500,
+        "cost_pkr": 22530,
+        "payment": "Private IBFT (Prepaid)",
+        "china_order_id": "MOQ1-TX-90214",
+        "tracking": "DHL-PK-88410294",
         "status": "Delivered",
     },
     {
-        "order_no": "PF-2026-1002",
-        "date": "2026-12-09",
-        "customer": "Areeba Khalid",
-        "phone": "+92 321 8891244",
-        "address": "18-K, Gulberg III",
-        "city": "Lahore",
-        "sku": "PF-10",
-        "item": "Obsidian Pebbled Commuter Tote Bag (OS)",
-        "qty": 1,
-        "source_url": PRODUCTS[9]["source_url"],
-        "paid_pkr": 6250,
-        "cost_pkr": 3000,
-        "payment": "EasyPaisa (Prepaid)",
-        "china_order_id": "CN-CJ-773192",
-        "tracking": "SPEEDAF-PK772310",
+        "order_no": "PF-2026-2002",
+        "date": "2026-12-10",
+        "customer": "Mahira Mansoor",
+        "phone": "+92 321 4490812",
+        "address": "Villa 7, Khayaban-e-Hilal, DHA Phase 6",
+        "city": "Karachi",
+        "sku": "PF-01",
+        "item": "Ivory Wool-Cashmere Trench (S) + Cognac Slides (EU 38)",
+        "qty": 2,
+        "source_url": PRODUCTS[0]["source_url"],
+        "paid_pkr": 62000,
+        "cost_pkr": 32750,
+        "payment": "Private IBFT (Prepaid)",
+        "china_order_id": "MOQ1-WZ-44109",
+        "tracking": "SKN-PK-5519204",
         "status": "Shipped from China",
     },
     {
-        "order_no": "PF-2026-1003",
-        "date": "2026-12-10",
-        "customer": "Bilal Mansoor",
-        "phone": "+92 333 5120987",
-        "address": "House 11, Street 24, Sector F-7/2",
+        "order_no": "PF-2026-2003",
+        "date": "2026-12-11",
+        "customer": "Ahsan Dawood",
+        "phone": "+92 300 2198840",
+        "address": "House 11, Street 8, Sector F-6/3",
         "city": "Islamabad",
-        "sku": "PF-11",
-        "item": "Monolith Chunky Leather Penny Loafers (EU 43)",
-        "qty": 1,
-        "source_url": PRODUCTS[10]["source_url"],
-        "paid_pkr": 6450,
-        "cost_pkr": 3150,
-        "payment": "Bank Transfer (IBFT)",
-        "china_order_id": "CN-CJ-801144",
-        "tracking": "CAINIAO-PK441098",
+        "sku": "PF-17",
+        "item": "Intrecciato Weekender (OS) + Suede Loafers (EU 42)",
+        "qty": 2,
+        "source_url": PRODUCTS[16]["source_url"],
+        "paid_pkr": 75000,
+        "cost_pkr": 39370,
+        "payment": "Private IBFT (Prepaid)",
+        "china_order_id": "MOQ1-GZ-77821",
+        "tracking": "",
         "status": "Ordered in China",
     },
     {
-        "order_no": "PF-2026-1004",
-        "date": "2026-12-11",
-        "customer": "Danyal Raza",
-        "phone": "+92 301 7652390",
-        "address": "210-B, Peoples Colony No. 1",
-        "city": "Faisalabad",
-        "sku": "PF-06",
-        "item": "Matte Wide-Leg Utility Cargo Trousers (M)",
-        "qty": 1,
-        "source_url": PRODUCTS[5]["source_url"],
-        "paid_pkr": 6450,
-        "cost_pkr": 4244,
-        "payment": "COD (Verified)",
-        "china_order_id": "",
-        "tracking": "",
-        "status": "Pending China Order",
-    },
-    {
-        "order_no": "PF-2026-1005",
+        "order_no": "PF-2026-2004",
         "date": "2026-12-12",
-        "customer": "Zainab Malik",
-        "phone": "+92 345 2219833",
-        "address": "Flat 502, Creek Vista Tower C, DHA Phase 8",
+        "customer": "Omar Khawaja",
+        "phone": "+92 301 8223109",
+        "address": "Apt 902, Emaar Coral Towers, DHA Phase 8",
         "city": "Karachi",
-        "sku": "PF-07",
-        "item": "Taupe Double-Pleated Wide Trousers (S)",
-        "qty": 1,
-        "source_url": PRODUCTS[6]["source_url"],
-        "paid_pkr": 6450,
-        "cost_pkr": 4096,
-        "payment": "JazzCash (Prepaid)",
+        "sku": "PF-15",
+        "item": "Espresso Calfskin Slides (EU 43) + 18K Medallion (50 cm)",
+        "qty": 2,
+        "source_url": PRODUCTS[14]["source_url"],
+        "paid_pkr": 37000,
+        "cost_pkr": 18880,
+        "payment": "White-Glove COD",
         "china_order_id": "",
         "tracking": "",
         "status": "Pending China Order",
@@ -487,12 +498,11 @@ def build_workbook(output_dir: str):
     os.makedirs(output_dir, exist_ok=True)
     wb = openpyxl.Workbook()
 
-    # Palette (PARAGON FALCON High-Street Minimalist)
     dark_fill = PatternFill("solid", fgColor="111111")
     sub_fill = PatternFill("solid", fgColor="F3F2EE")
     green_fill = PatternFill("solid", fgColor="E6F4EA")
     zebra_fill = PatternFill("solid", fgColor="FAFAF8")
-    accent_fill = PatternFill("solid", fgColor="0F5132")
+    accent_fill = PatternFill("solid", fgColor="8A6B3F")
     amber_fill = PatternFill("solid", fgColor="FEF3C7")
 
     white_bold = Font(name="Calibri", size=11, bold=True, color="FFFFFF")
@@ -508,15 +518,13 @@ def build_workbook(output_dir: str):
     cell_border = Border(left=thin, right=thin, top=thin, bottom=thin)
     total_border = Border(top=med_dark, bottom=med_dark, left=thin, right=thin)
 
-    # ═══════════════════════════════════════════════════════════════════════
-    # TAB 1: China_Products_Margins
-    # ═══════════════════════════════════════════════════════════════════════
+    # TAB 1: MOQ1_Luxury_Catalog_Margins
     ws1 = wb.active
-    ws1.title = "China_Products_Margins"
+    ws1.title = "MOQ1_Luxury_Catalog_Margins"
     ws1.views.sheetView[0].showGridLines = True
 
     ws1.merge_cells("A1:Q1")
-    ws1["A1"] = "PARAGON FALCON — CHINA DROPSHIPPING MASTER CATALOG & MARGIN SHEET (LAMA RETAIL STYLE)"
+    ws1["A1"] = "PARAGON FALCON MAISON — TRUE MOQ-1 ULTRA-LUXURY CHINA-TO-PAKISTAN MASTER SHEET (24 ELITE SKUS)"
     ws1["A1"].fill = dark_fill
     ws1["A1"].font = title_font
     ws1["A1"].alignment = Alignment(horizontal="left", vertical="center", indent=1)
@@ -531,8 +539,8 @@ def build_workbook(output_dir: str):
     ws1["B2"].number_format = '#,##0.00'
     ws1.merge_cells("C2:Q2")
     ws1["C2"] = (
-        "Edit cell B2 (FX rate) or Column K (PARAGON FALCON Selling Price PKR) and ALL profit margins & Lama savings auto-recalculate! "
-        "Benchmarks verified live on pk.lamaretail.com; China links verified live on Made-in-China.com."
+        "100% TRUE MOQ = 1 SINGLE-PIECE PRICING (Zero Bulk 500-pc Trap!). Edit cell B2 (FX rate) or Column K (PARAGON FALCON Price PKR) to auto-recalculate ALL profits! "
+        "Includes single-parcel Insured DDP Air Courier + Matte-Black Rigid Box + Pre-Dispatch QC Photo Proof."
     )
     ws1["C2"].font = muted_font
     ws1["C2"].fill = sub_fill
@@ -540,22 +548,22 @@ def build_workbook(output_dir: str):
 
     headers1 = [
         "SKU",
-        "PARAGON FALCON Product Name",
-        "Category",
-        "Lama Retail Style Match",
-        "China Supplier & Platform",
-        "MOQ / Dropship Note",
-        "China Unit Cost (USD)",
-        "China Cost (PKR)",
-        "Direct PK Shipping + Customs (PKR)",
-        "Total Landed Cost (PKR)",
-        "PARAGON FALCON Website Price (PKR)",
-        "Our Net Margin (PKR)",
-        "Margin %",
-        "Lama Retail Price (PKR)",
-        "% Cheaper vs Lama",
-        "China Source URL (Click to Order)",
-        "1-Click Single-Unit Dropship Link (AliExpress)",
+        "PARAGON FALCON Luxury Piece",
+        "Maison Dept.",
+        "Global Quiet-Luxury Reference",
+        "MOQ-1 China Atelier & Platform",
+        "Fixed MOQ-1 Single-Piece Guarantee",
+        "MOQ-1 Unit Cost (USD)",
+        "Unit Cost (PKR)",
+        "DDP Air + Rigid Box + QC (PKR)",
+        "Total 1-Pc Landed Cost (PKR)",
+        "PARAGON FALCON Price (PKR)",
+        "Net Profit / Order (PKR)",
+        "Net Margin %",
+        "Global Luxury Ref (PKR)",
+        "Value Index %",
+        "MOQ-1 China Atelier Link (Click)",
+        "1-Click Backup MOQ-1 Link",
     ]
 
     ws1.row_dimensions[4].height = 32
@@ -571,14 +579,13 @@ def build_workbook(output_dir: str):
         r = start_row + idx
         ws1.row_dimensions[r].height = 28
         fill = zebra_fill if idx % 2 == 1 else PatternFill("solid", fgColor="FFFFFF")
-
         ali_url = f"https://www.aliexpress.com/wholesale?SearchText={quote_plus(p['dropship_query'])}"
 
         row_vals = [
             p["sku"],
             p["name"],
             p["category"],
-            p["lama_style"],
+            p["luxury_ref"],
             f"{p['supplier']} [{p['platform']}]",
             p["moq_note"],
             p["china_usd"],
@@ -588,7 +595,7 @@ def build_workbook(output_dir: str):
             p["sell_pkr"],
             f"=K{r}-J{r}",
             f"=IF(K{r}>0,L{r}/K{r},0)",
-            p["lama_pkr"],
+            p["ref_pkr"],
             f"=IF(N{r}>0,(N{r}-K{r})/N{r},0)",
             p["source_url"],
             ali_url,
@@ -626,12 +633,12 @@ def build_workbook(output_dir: str):
                 c.alignment = Alignment(horizontal="right", vertical="center")
             elif col_idx == 16:
                 c.hyperlink = p["source_url"]
-                c.value = f"Open Made-in-China ({p['sku']})"
+                c.value = f"Open MOQ-1 Source ({p['sku']})"
                 c.font = link_font
                 c.alignment = Alignment(horizontal="center", vertical="center")
             elif col_idx == 17:
                 c.hyperlink = ali_url
-                c.value = "Search 1-pc Dropship"
+                c.value = "1-Pc Backup Search"
                 c.font = link_font
                 c.alignment = Alignment(horizontal="center", vertical="center")
 
@@ -640,7 +647,7 @@ def build_workbook(output_dir: str):
     ws1.row_dimensions[tot_row].height = 28
 
     ws1.cell(row=tot_row, column=1, value="TOTAL / AVG").font = bold_font
-    ws1.cell(row=tot_row, column=2, value=f'=COUNTA(A{start_row}:A{end_row})&" Published Products"').font = bold_font
+    ws1.cell(row=tot_row, column=2, value=f'=COUNTA(A{start_row}:A{end_row})&" Luxury MOQ-1 Pieces"').font = bold_font
     ws1.cell(row=tot_row, column=7, value=f"=AVERAGE(G{start_row}:G{end_row})").number_format = "$#,##0.00"
     ws1.cell(row=tot_row, column=8, value=f"=AVERAGE(H{start_row}:H{end_row})").number_format = '"Rs "#,##0'
     ws1.cell(row=tot_row, column=9, value=f"=AVERAGE(I{start_row}:I{end_row})").number_format = '"Rs "#,##0'
@@ -659,19 +666,17 @@ def build_workbook(output_dir: str):
         if col_idx >= 7:
             c.alignment = Alignment(horizontal="right", vertical="center")
 
-    col_widths1 = [13, 34, 11, 34, 42, 34, 15, 16, 18, 18, 18, 18, 12, 17, 15, 25, 22]
+    col_widths1 = [13, 38, 16, 36, 44, 42, 16, 16, 20, 20, 20, 20, 13, 18, 14, 24, 20]
     for i, w in enumerate(col_widths1, start=1):
         ws1.column_dimensions[get_column_letter(i)].width = w
 
     ws1.freeze_panes = "C5"
     ws1.auto_filter.ref = f"A4:Q{end_row}"
 
-    # ═══════════════════════════════════════════════════════════════════════
-    # TAB 2: Dropship_Orders_Queue
-    # ═══════════════════════════════════════════════════════════════════════
-    ws2 = wb.create_sheet("Dropship_Orders_Queue")
+    # TAB 2: Private_Client_Orders_Queue
+    ws2 = wb.create_sheet("Private_Client_Orders_Queue")
     ws2.merge_cells("A1:P1")
-    ws2["A1"] = "PARAGON FALCON — CUSTOMER ORDERS TO PLACE DIRECTLY IN CHINA (DROPSHIP FULFILLMENT QUEUE)"
+    ws2["A1"] = "PARAGON FALCON MAISON — SINGLE-PIECE (MOQ-1) CHINA FULFILLMENT QUEUE"
     ws2["A1"].fill = accent_fill
     ws2["A1"].font = title_font
     ws2["A1"].alignment = Alignment(horizontal="left", vertical="center", indent=1)
@@ -680,20 +685,20 @@ def build_workbook(output_dir: str):
     headers2 = [
         "Order #",
         "Date",
-        "Customer Name",
+        "Private Client",
         "Phone (+92)",
         "Full Pakistan Street Address",
         "City",
         "SKU",
-        "Ordered Item & Size",
+        "Reserved Luxury Piece(s)",
         "Qty",
-        "China Supplier Link (Place Order)",
+        "MOQ-1 Atelier Link (Click)",
         "Collected (PKR)",
-        "China Landed Cost (PKR)",
+        "Total MOQ-1 Cost (PKR)",
         "Net Profit (PKR)",
         "Payment Method",
-        "China Supplier Order ID",
-        "International Tracking # & Status",
+        "China Agent / Order ID",
+        "Insured Air Tracking & Status",
     ]
 
     ws2.row_dimensions[3].height = 30
@@ -723,7 +728,7 @@ def build_workbook(output_dir: str):
             o["cost_pkr"],
             f"=K{r}-L{r}",
             o["payment"],
-            o["china_order_id"] or "TO BE PLACED",
+            o["china_order_id"] or "TO BE ALLOCATED",
             f"{o['status']}" + (f" ({o['tracking']})" if o["tracking"] else ""),
         ]
         for col_idx, val in enumerate(vals, start=1):
@@ -735,7 +740,7 @@ def build_workbook(output_dir: str):
                 c.font = bold_font
             elif col_idx == 10:
                 c.hyperlink = o["source_url"]
-                c.value = f"Order {o['sku']} in China ->"
+                c.value = f"Order 1-Pc {o['sku']} ->"
                 c.font = link_font
                 c.alignment = Alignment(horizontal="center", vertical="center")
             elif col_idx in (11, 12):
@@ -763,35 +768,33 @@ def build_workbook(output_dir: str):
         c.fill = sub_fill if col_idx != 13 else green_fill
         c.font = green_bold if col_idx == 13 else bold_font
 
-    col_widths2 = [16, 12, 18, 17, 36, 13, 12, 36, 6, 24, 15, 18, 16, 19, 18, 30]
+    col_widths2 = [16, 12, 18, 17, 36, 13, 12, 42, 6, 22, 16, 18, 16, 20, 18, 30]
     for i, w in enumerate(col_widths2, start=1):
         ws2.column_dimensions[get_column_letter(i)].width = w
     ws2.freeze_panes = "C4"
 
-    # ═══════════════════════════════════════════════════════════════════════
-    # TAB 3: Margin_Dashboard_SOP
-    # ═══════════════════════════════════════════════════════════════════════
-    ws3 = wb.create_sheet("Margin_Dashboard_SOP")
+    # TAB 3: Elite_Margin_Dashboard_SOP
+    ws3 = wb.create_sheet("Elite_Margin_Dashboard_SOP")
     ws3.merge_cells("A1:D1")
-    ws3["A1"] = "PARAGON FALCON — DROPSHIPPING PROFIT SUMMARY & ORDER EXECUTION SOP"
+    ws3["A1"] = "PARAGON FALCON MAISON — ULTRA-LUXURY MOQ-1 PROFIT DASHBOARD & EXECUTION SOP"
     ws3["A1"].fill = dark_fill
     ws3["A1"].font = title_font
     ws3["A1"].alignment = Alignment(horizontal="left", vertical="center", indent=1)
     ws3.row_dimensions[1].height = 34
 
     kpis = [
-        ("Total Sourced Lama-Style Products", f"=COUNTA(China_Products_Margins!A{start_row}:A{end_row})", "0"),
-        ("Average China Landed Cost (PKR)", f"=AVERAGE(China_Products_Margins!J{start_row}:J{end_row})", '"Rs "#,##0'),
-        ("Average PARAGON FALCON Selling Price (PKR)", f"=AVERAGE(China_Products_Margins!K{start_row}:K{end_row})", '"Rs "#,##0'),
-        ("Average Net Profit Per Order (PKR)", f"=AVERAGE(China_Products_Margins!L{start_row}:L{end_row})", '"Rs "#,##0'),
-        ("Average Net Profit Margin (%)", f"=AVERAGE(China_Products_Margins!M{start_row}:M{end_row})", "0.0%"),
-        ("Average Customer Savings vs Lama Retail", f"=AVERAGE(China_Products_Margins!O{start_row}:O{end_row})", "0.0%"),
-        ("Highest Margin Product Profit (PKR)", f"=MAX(China_Products_Margins!L{start_row}:L{end_row})", '"Rs "#,##0'),
-        ("Projected Monthly Net Profit (50 Orders/mo)", f"=AVERAGE(China_Products_Margins!L{start_row}:L{end_row})*50", '"Rs "#,##0'),
-        ("Projected Monthly Net Profit (150 Orders/mo)", f"=AVERAGE(China_Products_Margins!L{start_row}:L{end_row})*150", '"Rs "#,##0'),
+        ("Total Curated MOQ-1 Luxury SKUs", f"=COUNTA(MOQ1_Luxury_Catalog_Margins!A{start_row}:A{end_row})", "0"),
+        ("Average True MOQ-1 Landed Cost (PKR)", f"=AVERAGE(MOQ1_Luxury_Catalog_Margins!J{start_row}:J{end_row})", '"Rs "#,##0'),
+        ("Average PARAGON FALCON Elite Price (PKR)", f"=AVERAGE(MOQ1_Luxury_Catalog_Margins!K{start_row}:K{end_row})", '"Rs "#,##0'),
+        ("Average Net Profit Per Single Order (PKR)", f"=AVERAGE(MOQ1_Luxury_Catalog_Margins!L{start_row}:L{end_row})", '"Rs "#,##0'),
+        ("Average Net Profit Margin (%)", f"=AVERAGE(MOQ1_Luxury_Catalog_Margins!M{start_row}:M{end_row})", "0.0%"),
+        ("Highest Single-Order Net Profit (PKR)", f"=MAX(MOQ1_Luxury_Catalog_Margins!L{start_row}:L{end_row})", '"Rs "#,##0'),
+        ("Projected Monthly Net Profit (30 Orders / 1/day)", f"=AVERAGE(MOQ1_Luxury_Catalog_Margins!L{start_row}:L{end_row})*30", '"Rs "#,##0'),
+        ("Projected Monthly Net Profit (90 Orders / 3/day)", f"=AVERAGE(MOQ1_Luxury_Catalog_Margins!L{start_row}:L{end_row})*90", '"Rs "#,##0'),
+        ("Projected Monthly Net Profit (150 Orders / 5/day)", f"=AVERAGE(MOQ1_Luxury_Catalog_Margins!L{start_row}:L{end_row})*150", '"Rs "#,##0'),
     ]
 
-    ws3.cell(row=3, column=1, value="Key Business Metric").fill = dark_fill
+    ws3.cell(row=3, column=1, value="Key Maison Business Metric").fill = dark_fill
     ws3.cell(row=3, column=1).font = white_bold
     ws3.cell(row=3, column=2, value="Live Formula Value").fill = dark_fill
     ws3.cell(row=3, column=2).font = white_bold
@@ -812,22 +815,21 @@ def build_workbook(output_dir: str):
 
     sop_start = 15
     ws3.merge_cells(f"A{sop_start}:D{sop_start}")
-    ws3[f"A{sop_start}"] = "STEP-BY-STEP CHINA -> PAKISTAN DROPSHIPPING WORKFLOW"
+    ws3[f"A{sop_start}"] = "HYBRID MOQ-1 CHINA -> PAKISTAN ELITE LUXURY EXECUTION WORKFLOW"
     ws3[f"A{sop_start}"].fill = accent_fill
     ws3[f"A{sop_start}"].font = white_bold
     ws3.row_dimensions[sop_start].height = 26
 
     steps = [
-        ("Step 1 — Order Arrives on PARAGON FALCON Website", "Customer buys on paragonfalcon.pk using JazzCash, EasyPaisa, Bank Transfer (IBFT), or Verified COD. Order immediately appears in /admin/orders."),
-        ("Step 2 — Verify Payment / Confirm COD", "For prepaid orders verify TID; for COD orders confirm via WhatsApp (ask Rs 500 advance token or confirm phone to block fake COD before ordering from China)."),
-        ("Step 3 — Open China Source Link & Copy Address", "In /admin/orders click 'Copy PK Address' and 'Open China Source Link' (Made-in-China MOQ 1-2 / CJdropshipping Sourcing Request / AliExpress)."),
-        ("Step 4 — Place Order Directly to Customer's Pakistan Address", "Paste customer Name, Street Address, City, Postal Code, and +92 mobile number as shipping recipient. Pay China supplier using Sadapay/NayaPay/Payoneer/Wise USD card."),
-        ("Step 5 — Log China Order ID & Tracking Number", "Paste China Supplier Order ID & SpeedAF / Yanwen / Cainiao tracking number into /admin/orders. Customer tracks parcel live at /track & receives WhatsApp update."),
-        ("Step 6 — Keep the Spread (Your Margin!)", "Example: Customer pays Rs 5,950 for Corduroy Shacket -> You pay China supplier Rs 2,804 landed -> You keep Rs 3,146 net profit with Rs 0 inventory held!"),
+        ("Step 1 — Private Client Reserves Piece on paragonfalcon.vercel.app", "Client pays via Private IBFT / JazzCash / EasyPaisa or requests White-Glove COD (20% deposit recommended on Rs 30,000+ coats & bags)."),
+        ("Step 2 — Single-Unit (MOQ 1) Purchase via Private China Agent", "Send the exact SKU & size to your Guangzhou Private Luxury Sourcing Agent (or order 1-pc Ready-to-Ship on Alibaba Trade Assurance). Exact fixed 1-pc price — ZERO 500-pc bulk trap."),
+        ("Step 3 — Macro QC Photo Proof & Falcon Packaging", "Agent inspects stitching, calfskin grain, suede nap, or 18K PVD finish, sends macro QC photos (which you forward to client on WhatsApp!), attaches Paragon Falcon woven tag, and seals in rigid matte-black box."),
+        ("Step 4 — Priority Insured DDP Air Dispatch (6-9 Days)", "Agent dispatches via DHL / SkyNet / Aramex DDP Express Air directly to Karachi (DHA/Clifton), Lahore (DHA/Gulberg), Islamabad (F-6/F-7/E-7) & nationwide."),
+        ("Step 5 — Keep Rs 6,720 to Rs 23,660 Net Profit Per Single Piece", "Example: Client pays Rs 44,500 for Slate Wool-Cashmere Overcoat -> Total 1-pc landed cost Rs 22,530 -> You keep Rs 21,970 net profit with Rs 0 inventory risk!"),
     ]
     for idx, (st, desc) in enumerate(steps):
         r = sop_start + 1 + idx
-        ws3.row_dimensions[r].height = 34
+        ws3.row_dimensions[r].height = 38
         c1 = ws3.cell(row=r, column=1, value=st)
         ws3.merge_cells(f"B{r}:D{r}")
         c2 = ws3.cell(row=r, column=2, value=desc)
@@ -839,7 +841,7 @@ def build_workbook(output_dir: str):
         c2.border = cell_border
         c2.alignment = Alignment(vertical="center", wrap_text=True)
 
-    ws3.column_dimensions["A"].width = 44
+    ws3.column_dimensions["A"].width = 48
     ws3.column_dimensions["B"].width = 24
     ws3.column_dimensions["C"].width = 36
     ws3.column_dimensions["D"].width = 36
@@ -847,31 +849,29 @@ def build_workbook(output_dir: str):
     xlsx_path = os.path.join(output_dir, "PARAGON-FALCON-China-Dropshipping-Master-Sheet.xlsx")
     wb.save(xlsx_path)
 
-    # Also write clean UTF-8 CSVs for instant Google Sheets / Excel import
     csv_products = os.path.join(output_dir, "1-china-products-margins.csv")
     with open(csv_products, "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow([
-            "SKU", "Product Name", "Category", "Lama Retail Style Match",
-            "China Supplier", "Platform", "MOQ / Dropship Note",
-            "China Cost (USD)", "China Cost (PKR @280)", "Direct PK Shipping+Customs (PKR)",
-            "Total Landed Cost (PKR)", "PARAGON FALCON Website Price (PKR)",
-            "Our Net Margin (PKR)", "Margin %", "Lama Retail Price (PKR)",
-            "% Cheaper vs Lama", "China Source URL", "1-Click AliExpress Dropship Search"
+            "SKU", "Luxury Piece", "Maison Department", "Global Luxury Reference",
+            "MOQ-1 China Atelier", "Platform", "Fixed MOQ-1 Guarantee",
+            "MOQ-1 Cost (USD)", "Unit Cost (PKR @280)", "DDP Air + Rigid Box + QC (PKR)",
+            "Total 1-Pc Landed Cost (PKR)", "PARAGON FALCON Price (PKR)",
+            "Net Profit Per Order (PKR)", "Net Margin %", "Global Luxury Ref (PKR)",
+            "MOQ-1 Atelier URL", "1-Pc Backup Search URL"
         ])
         for p in PRODUCTS:
             cost_pkr = round(p["china_usd"] * FX_USD_PKR)
             landed = cost_pkr + p["ship_pkr"]
             margin = p["sell_pkr"] - landed
             margin_pct = round((margin / p["sell_pkr"]) * 100, 1)
-            cheaper = round(((p["lama_pkr"] - p["sell_pkr"]) / p["lama_pkr"]) * 100, 1)
             ali_url = f"https://www.aliexpress.com/wholesale?SearchText={quote_plus(p['dropship_query'])}"
             writer.writerow([
-                p["sku"], p["name"], p["category"], p["lama_style"],
+                p["sku"], p["name"], p["category"], p["luxury_ref"],
                 p["supplier"], p["platform"], p["moq_note"],
                 f"${p['china_usd']:.2f}", cost_pkr, p["ship_pkr"],
                 landed, p["sell_pkr"], margin, f"{margin_pct}%",
-                p["lama_pkr"], f"{cheaper}%", p["source_url"], ali_url
+                p["ref_pkr"], p["source_url"], ali_url
             ])
 
     print("Saved XLSX:", xlsx_path)
