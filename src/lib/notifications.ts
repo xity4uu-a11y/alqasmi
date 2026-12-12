@@ -13,7 +13,7 @@ export async function sendNewOrderNotifications(order: Order): Promise<void> {
     )
     .join("\n");
 
-  const summaryText = `NEW ALQASMI ORDER: ${order.order_number}
+  const summaryText = `NEW PARAGON FALCON ORDER: ${order.order_number}
 Customer: ${order.customer_name} (${order.phone})
 Address: ${order.address}, ${order.city}, Pakistan
 Payment: ${order.payment_method.toUpperCase()}${order.payment_reference ? ` (Ref: ${order.payment_reference})` : ""}
@@ -46,12 +46,12 @@ ${itemsText}`;
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          from: process.env.RESEND_FROM_EMAIL || "ALQASMI Orders <onboarding@resend.dev>",
+          from: process.env.RESEND_FROM_EMAIL || "PARAGON FALCON Orders <onboarding@resend.dev>",
           to: [alertEmail],
           subject: `New Order ${order.order_number} · ${formatPKR(order.total_pkr)} (+${formatPKR(order.net_profit_pkr)} Profit)`,
           html: `
             <div style="font-family:sans-serif;max-width:600px;margin:0 auto;border:1px solid #e5e2da;padding:24px;">
-              <h2 style="margin:0 0 8px;">New ALQASMI Dropship Order: ${order.order_number}</h2>
+              <h2 style="margin:0 0 8px;">New PARAGON FALCON Dropship Order: ${order.order_number}</h2>
               <p style="color:#0F5132;font-weight:700;font-size:16px;">
                 Collected: ${formatPKR(order.total_pkr)} | China Cost: ${formatPKR(order.supplier_cost_pkr)} | Net Profit: +${formatPKR(order.net_profit_pkr)}
               </p>

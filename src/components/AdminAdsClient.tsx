@@ -33,7 +33,7 @@ Tap Shop Now before Batch 01 fills up.`,
     slug: "/product/monolith-chunky-penny-loafers",
     headline: "Chunky Leather Penny Loafers — Rs 6,450 (46% Below High-Street)",
     cta: "Shop Now",
-    primaryText: `The exact chunky lug-sole penny loafer silhouette selling for Rs 11,950+ across Pakistani high-street malls — now Rs 6,450 direct from ALQASMI.
+    primaryText: `The exact chunky lug-sole penny loafer silhouette selling for Rs 11,950+ across Pakistani high-street malls — now Rs 6,450 direct from Paragon Falcon.
 
 ✓ Lightweight matte-black lug sole with cushioned insole
 ✓ EU 40 to EU 44 (true to size)
@@ -86,7 +86,7 @@ const REELS_SCRIPTS = [
     title: "Reel #1 — The Rs 9,450 Mall Tag Hook (Highest Converting)",
     duration: "18 seconds",
     hook: "Show price tag / mall interior text: 'Mall brands charge Rs 9,450 for this corduroy shacket.'",
-    body: "Cut directly to you putting on the ALQASMI Espresso Corduroy Shacket over a white tee in warm daylight. Show close-up corduroy rib texture, buttons, pocket stitching. Overlay text: 'Same Guangdong mill. Zero mall rent. Rs 5,950.'",
+    body: "Cut directly to you putting on the Paragon Falcon Espresso Corduroy Shacket over a white tee in warm daylight. Show close-up corduroy rib texture, buttons, pocket stitching. Overlay text: 'Same Guangdong mill. Zero mall rent. Rs 5,950.'",
     cta: "Overlay: 'Free delivery + Rs 200 off JazzCash/EasyPaisa (Code: PREPAID200) — Link in bio.'",
   },
   {
@@ -94,7 +94,7 @@ const REELS_SCRIPTS = [
     duration: "22 seconds",
     hook: "Close-up of chunky matte black penny loafers stepping onto concrete stairs. Text: 'Rs 11,950 at the mall vs Rs 6,450 direct.'",
     body: "Quick 3-outfit transition (Wide Pleated Trousers → Matte Black Cargos → Relaxed Denim). Emphasize how light the lug sole feels.",
-    cta: "Text: 'EU 40–44 live now on ALQASMI. Link in bio.'",
+    cta: "Text: 'EU 40–44 live now on Paragon Falcon. Link in bio.'",
   },
   {
     title: "Reel #3 — What Fits Inside Our Rs 6,250 Commuter Tote (Campus Edit)",
@@ -114,7 +114,7 @@ const REELS_SCRIPTS = [
     title: "Reel #5 — Radical Transparency: How China→Pakistan Direct Saves You 35%",
     duration: "28 seconds",
     hook: "'Where does your Rs 10,000 mall jacket money actually go?'",
-    body: "Show simple graphic breakdown: Mall rent (25%), middlemen (20%), vs ALQASMI direct factory sourcing from Foshan, Guangzhou & Quanzhou.",
+    body: "Show simple graphic breakdown: Mall rent (25%), middlemen (20%), vs Paragon Falcon direct factory sourcing from Foshan, Guangzhou & Quanzhou.",
     cta: "'Honest PKR pricing. Link in bio.'",
   },
 ];

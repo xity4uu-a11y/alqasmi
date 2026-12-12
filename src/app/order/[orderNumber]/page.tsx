@@ -26,7 +26,7 @@ export default async function OrderConfirmationPage({
       ? "EasyPaisa"
       : "Meezan Bank IBFT";
 
-  const whatsappText = `Salam ALQASMI! Confirming my order ${order.order_number}:\nName: ${order.customer_name}\nCity: ${order.city}\nPayment: ${paymentLabel}${
+  const whatsappText = `Salam Paragon Falcon! Confirming my order ${order.order_number}:\nName: ${order.customer_name}\nCity: ${order.city}\nPayment: ${paymentLabel}${
     order.payment_reference ? ` (Ref: ${order.payment_reference})` : ""
   }\nTotal: ${formatPKR(order.total_pkr)}`;
 
@@ -45,7 +45,7 @@ export default async function OrderConfirmationPage({
             Thank you, {order.customer_name.split(" ")[0]}.
           </h1>
           <p className="mt-2 text-sm text-[#5C5B56]">
-            Your ALQASMI Drop 01 order is now queued at our Karachi fulfillment hub. Save your order number below to track dispatch live.
+            Your Paragon Falcon Drop 01 order is confirmed and queued for dispatch. Save your order number below to track delivery live.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border border-[#E5E2DA] bg-[#F3F2EE] px-5 py-4">

@@ -30,7 +30,7 @@ function TrackContent() {
     setError("");
     setOrders([]);
     try {
-      const param = clean.toUpperCase().startsWith("ALQ")
+      const param = clean.toUpperCase().startsWith("PF") || clean.toUpperCase().startsWith("ALQ")
         ? `orderNumber=${encodeURIComponent(clean)}`
         : `phone=${encodeURIComponent(clean)}`;
       const res = await fetch(`/api/orders?${param}`);
@@ -61,10 +61,10 @@ function TrackContent() {
         TCS · PostEx · CallCourier Live Dispatch
       </p>
       <h1 className="mt-2 font-serif text-4xl font-medium tracking-tight text-[#111111] sm:text-5xl">
-        Track Your ALQASMI Order
+        Track Your Paragon Falcon Order
       </h1>
       <p className="mt-2 text-sm text-[#5C5B56]">
-        Enter your Order Number (e.g. <span className="font-mono text-[#111111]">ALQ-2026-1002</span>) or the Pakistani mobile number used at checkout.
+        Enter your Order Number (e.g. <span className="font-mono text-[#111111]">PF-2026-1002</span>) or the Pakistani mobile number used at checkout.
       </p>
 
       <form
@@ -80,7 +80,7 @@ function TrackContent() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="ALQ-2026-1002 or 0300-4192831"
+            placeholder="PF-2026-1002 or 0300-4192831"
             className="w-full border border-[#D8D4CA] bg-white py-3.5 pl-10 pr-4 font-mono text-sm text-[#111111] outline-none focus:border-[#111111]"
           />
         </div>
@@ -96,7 +96,7 @@ function TrackContent() {
       {/* Live Demo Sample Orders */}
       <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px] text-[#5C5B56]">
         <span>Try live orders:</span>
-        {["ALQ-2026-1001", "ALQ-2026-1002", "ALQ-2026-1003", "ALQ-2026-1005"].map((sample) => (
+        {["PF-2026-1001", "PF-2026-1002", "PF-2026-1003", "PF-2026-1005"].map((sample) => (
           <button
             key={sample}
             type="button"
@@ -197,7 +197,7 @@ function TrackContent() {
                   </div>
                   <a
                     href={buildWhatsAppUrl(
-                      `Salam ALQASMI! Checking status on order ${order.order_number} (${order.city}).`
+                      `Salam Paragon Falcon! Checking status on order ${order.order_number} (${order.city}).`
                     )}
                     target="_blank"
                     rel="noreferrer"

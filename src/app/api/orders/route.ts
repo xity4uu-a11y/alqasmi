@@ -47,7 +47,7 @@ export async function GET(req: NextRequest) {
       const order = getOrderByNumber(orderNumber);
       if (!order) {
         return NextResponse.json(
-          { error: "Order not found. Double-check your ALQ order number." },
+          { error: "Order not found. Double-check your PF order number." },
           { status: 404 }
         );
       }
@@ -169,7 +169,7 @@ export async function POST(req: NextRequest) {
     const cityInfo = getCityInfo(data.city);
     const orderCountRow = db.prepare("SELECT COUNT(*) as c FROM orders").get();
     const nextSeq = 1001 + Number(orderCountRow?.c ?? 0);
-    const orderNumber = `ALQ-2026-${nextSeq}`;
+    const orderNumber = `PF-2026-${nextSeq}`;
 
     db.exec("BEGIN");
     try {

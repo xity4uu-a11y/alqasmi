@@ -7,26 +7,36 @@ import { CHINA_HUBS, formatPKR } from "@/lib/constants";
 export default function AboutPage() {
   return (
     <StoreShell>
-      {/* Editorial Intro */}
+      {/* Editorial Brand Story */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#0F5132]">
-            Brand Manifesto · Sourcing Transparency
+            Our Craft · Direct-To-Consumer
           </p>
           <h1 className="mt-3 font-serif text-5xl font-medium leading-tight tracking-tight text-[#111111]">
-            Built In Pakistan. Milled Directly At Source.
+            Heavyweight Form. Honest Price.
           </h1>
           <p className="mt-5 text-base leading-relaxed text-[#5C5B56]">
-            ALQASMI started with a straightforward observation of Pakistan&apos;s high-street fashion scene: Gen-Z shoppers were paying Rs 3,800 to Rs 4,900 at mall storefronts for hoodies and denim imported from the exact same Guangdong factories — with half the tag price paying for flagship mall rent and slow retail layers.
+            PARAGON FALCON was founded in Pakistan with a single obsession: building architectural, heavyweight high-street essentials without the inflated mall markup. By working directly with audited textile, knitwear, and footwear specialists and shipping straight to your doorstep, we deliver luxury tailoring up to 40% below traditional mall retail.
           </p>
         </div>
 
-        <div className="mt-10 overflow-hidden border border-[#E5E2DA]">
-          <img
-            src="/images/about-atelier.jpg"
-            alt="ALQASMI Sourcing Atelier"
-            className="aspect-[16/8] w-full object-cover"
-          />
+        {/* Real Paragon Falcon Woven Label & Packaging Craft Gallery */}
+        <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12">
+          <div className="overflow-hidden border border-[#E5E2DA] lg:col-span-7">
+            <img
+              src="/images/brand-woven-label.jpg"
+              alt="Paragon Falcon Matte Black Woven Collar Label"
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <div className="overflow-hidden border border-[#E5E2DA] lg:col-span-5">
+            <img
+              src="/images/brand-packaging.jpg"
+              alt="Paragon Falcon Rigid Hangtag, Packaging & Embroidery Craft"
+              className="h-full w-full object-cover"
+            />
+          </div>
         </div>
       </section>
 
@@ -35,28 +45,29 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#5C5B56]">
-              Open-Book Economics · 420gsm Boxy Hoodie Example
+              Open-Book Pricing · Heavy Corduroy Shacket Example
             </p>
             <h2 className="mt-2 font-serif text-4xl font-medium text-[#111111]">
-              Why ALQASMI Costs 24% Less
+              Luxury Quality, Direct-To-Consumer Price
             </h2>
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
-            {/* ALQASMI Card */}
             <div className="border border-[#111111] bg-white p-8">
               <div className="flex items-center justify-between">
-                <span className="font-serif text-2xl font-semibold tracking-[0.18em]">ALQASMI</span>
+                <span className="text-sm font-bold uppercase tracking-[0.18em] text-[#111111]">
+                  PARAGON FALCON
+                </span>
                 <span className="bg-[#0F5132] px-3 py-1 font-mono text-xs font-semibold text-white">
-                  {formatPKR(2950)}
+                  {formatPKR(5950)}
                 </span>
               </div>
               <div className="mt-6 space-y-3 text-xs">
                 {[
-                  ["Foshan 420gsm Combed Fleece Mill (¥41)", "Rs 1,620", 55],
-                  ["Consolidated Air/Sea Freight + Customs Clearing", "Rs 490", 17],
-                  ["Woven Labels, Hangtags & Frosted Mailer", "Rs 75", 3],
-                  ["Karachi Direct Hub, QC & Express Margin", "Rs 765", 25],
+                  ["Heavy Wide-Wale Cotton Corduroy Mill & Craft", "Rs 1,954", 33],
+                  ["Tracked Direct Air Freight & Customs Clearance", "Rs 850", 14],
+                  ["Woven Labels, Rigid Hangtags & Protective Wrap", "Rs 146", 3],
+                  ["Quality Control, WhatsApp Support & Direct Margin", "Rs 3,000", 50],
                 ].map(([label, val, pct]) => (
                   <div key={String(label)}>
                     <div className="flex justify-between">
@@ -71,26 +82,25 @@ export default function AboutPage() {
               </div>
               <p className="mt-6 flex items-center gap-2 text-xs font-medium text-[#0F5132]">
                 <CheckCircle2 className="h-4 w-4" />
-                Zero flagship mall rent. Direct to doorstep in 24–48 hours.
+                Up to 40% below mall retail. Zero middlemen.
               </p>
             </div>
 
-            {/* Traditional Mall Retail Card */}
             <div className="border border-[#E5E2DA] bg-[#FAFAF8] p-8">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-semibold uppercase tracking-[0.18em] text-[#5C5B56]">
-                  Typical Mall High-Street Brand
+                  Traditional Mall High-Street Retail
                 </span>
                 <span className="border border-[#D8D4CA] px-3 py-1 font-mono text-xs text-[#5C5B56] line-through">
-                  {formatPKR(3890)}
+                  {formatPKR(9450)}
                 </span>
               </div>
               <div className="mt-6 space-y-3 text-xs">
                 {[
-                  ["Similar Imported Mill Fabric & Cut", "Rs 1,550", 40],
-                  ["Import Freight & Clearing", "Rs 490", 13],
-                  ["Flagship Mall Rent (Dolmen / Packages / Centaurus)", "Rs 980", 25],
-                  ["Retail Markup & Slow Seasonal Markdown Buffer", "Rs 870", 22],
+                  ["Comparable Imported Garment & Finishing", "Rs 2,100", 22],
+                  ["Freight & Wholesale Intermediaries", "Rs 1,350", 14],
+                  ["Flagship Mall Rent (Karachi / Lahore / Islamabad)", "Rs 3,200", 34],
+                  ["Seasonal Markdown & Retail Markup Buffer", "Rs 2,800", 30],
                 ].map(([label, val, pct]) => (
                   <div key={String(label)}>
                     <div className="flex justify-between">
@@ -104,22 +114,22 @@ export default function AboutPage() {
                 ))}
               </div>
               <p className="mt-6 text-xs text-[#5C5B56]">
-                You pay nearly Rs 1,000 extra per garment simply to subsidize mall lighting and marble floors.
+                Traditional retail forces you to pay thousands extra per garment simply to subsidize mall floorspace.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Five China Partner Hubs */}
+      {/* Partner Manufacturing Hubs */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#5C5B56]">
-              Supply Chain Map
+              Specialist Supply Chain
             </p>
             <h2 className="mt-2 font-serif text-4xl font-medium text-[#111111]">
-              Five Specialist Partner Hubs
+              Audited Partner Mills
             </h2>
           </div>
           <Link
@@ -149,19 +159,20 @@ export default function AboutPage() {
             </div>
           ))}
 
+          {/* Customer-Facing Craft Card (Zero Internal Admin Links) */}
           <div className="flex flex-col justify-between border border-[#111111] bg-[#111111] p-6 text-white">
             <div>
               <ShieldCheck className="h-5 w-5 text-[#6EE7B7]" />
-              <h3 className="mt-3 font-serif text-2xl font-medium">Karachi Quality Check Hub</h3>
+              <h3 className="mt-3 font-serif text-2xl font-medium">Signature Falcon Finish</h3>
               <p className="mt-2 text-xs leading-relaxed text-[#C9C6BE]">
-                Every carton arriving from China is individually inspected, steam-finished, packed in ALQASMI frosted zip bags, and dispatched within hours across Pakistan.
+                Every garment is verified for exact fabric GSM weight, clean seam alignment, and finished with matte black Paragon Falcon branding, backed by our 14-day hassle-free WhatsApp exchange promise.
               </p>
             </div>
             <Link
-              href="/admin"
+              href="/shop"
               className="mt-6 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6EE7B7] hover:underline"
             >
-              Inspect Live Sourcing Ops →
+              Shop Drop 01 Collection →
             </Link>
           </div>
         </div>

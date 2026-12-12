@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
     ).run(parsed.data.contact.trim().toLowerCase(), parsed.data.channel);
 
     return NextResponse.json(
-      { ok: true, message: "You're on the Drop 02 early-access list. Use ALQASMI10 for 10% off today." },
+      { ok: true, message: "You're on the Drop 02 early-access list. Use FALCON10 for 10% off today." },
       { status: 201 }
     );
   } catch (err) {

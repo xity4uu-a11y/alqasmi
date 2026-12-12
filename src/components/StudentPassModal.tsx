@@ -75,7 +75,7 @@ export function StudentPassModal({ open, onClose }: StudentPassModalProps) {
         </div>
 
         <h2 className="font-serif text-3xl font-medium tracking-tight text-[#111111]">
-          ALQASMI Student Pass
+          Paragon Falcon Student Pass
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-[#5C5B56]">
           Instant 15% off Drop 01 for Pakistani university students. Generates a live personal checkout code immediately.

@@ -474,7 +474,7 @@ export default function CheckoutPage() {
                       type="text"
                       value={codeInput}
                       onChange={(e) => setCodeInput(e.target.value.toUpperCase())}
-                      placeholder="ALQASMI10 or STUDENT15"
+                      placeholder="FALCON10 or STUDENT15"
                       className="flex-1 border border-[#D8D4CA] bg-[#FAFAF8] px-3 py-2 font-mono text-xs uppercase outline-none focus:border-[#111111]"
                     />
                     <button
@@ -488,7 +488,7 @@ export default function CheckoutPage() {
 
                   {/* Quick Clickable Demo Codes */}
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {["ALQASMI10", "STUDENT15", "WINTER15", "PREPAID200"].map((c) => (
+                    {["FALCON10", "STUDENT15", "WINTER15", "PREPAID200"].map((c) => (
                       <button
                         key={c}
                         type="button"

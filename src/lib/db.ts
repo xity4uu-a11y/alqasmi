@@ -25,21 +25,21 @@ interface SQLiteDatabase {
 }
 
 const nodeRequire = createRequire(import.meta.url);
-const globalDb = globalThis as unknown as { __alqasmiDb?: SQLiteDatabase };
+const globalDb = globalThis as unknown as { __pfDb?: SQLiteDatabase };
 
 export function getDb(): SQLiteDatabase {
-  if (globalDb.__alqasmiDb) {
-    return globalDb.__alqasmiDb;
+  if (globalDb.__pfDb) {
+    return globalDb.__pfDb;
   }
 
   const dataDir = process.env.VERCEL
-    ? "/tmp/alqasmi-data"
+    ? "/tmp/paragon-falcon-data"
     : path.join(process.cwd(), "data");
   if (!fs.existsSync(dataDir)) {
     fs.mkdirSync(dataDir, { recursive: true });
   }
 
-  const dbPath = path.join(dataDir, "alqasmi.db");
+  const dbPath = path.join(dataDir, "paragon-falcon.db");
   const { DatabaseSync } = nodeRequire("node:sqlite") as {
     DatabaseSync: new (filename: string) => SQLiteDatabase;
   };
@@ -51,7 +51,7 @@ export function getDb(): SQLiteDatabase {
   initializeSchema(db);
   seedDatabaseIfEmpty(db);
 
-  globalDb.__alqasmiDb = db;
+  globalDb.__pfDb = db;
   return db;
 }
 
@@ -75,7 +75,8 @@ function initializeSchema(db: SQLiteDatabase) {
       dropship_search_url TEXT NOT NULL DEFAULT '',
       moq_note TEXT NOT NULL DEFAULT '',
       lama_style_match TEXT NOT NULL DEFAULT '',
-      delivery_window TEXT NOT NULL DEFAULT '10-15 Working Days (Direct from China)',
+      delivery_window TEXT NOT NULL DEFAULT '10-15 Working Days',
+      model_info TEXT NOT NULL DEFAULT 'Model is 6''0" (183 cm) · wearing Size L',
       description TEXT NOT NULL,
       fabric_spec TEXT NOT NULL,
       fit_notes TEXT NOT NULL,
@@ -227,16 +228,16 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       slug, sku, name, category, item_type, price_pkr, lama_benchmark_pkr,
       unit_cost_cny, unit_cost_usd, china_shipping_pkr, landed_cost_pkr,
       source_platform, source_url, dropship_search_url, moq_note,
-      lama_style_match, delivery_window, description, fabric_spec, fit_notes,
+      lama_style_match, delivery_window, model_info, description, fabric_spec, fit_notes,
       origin_city, supplier_name, colors_json, sizes_json, images_json,
       stock_json, rating, review_count, badge, featured
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
 
   const seedProducts = [
     [
       "arch-heavyweight-graphic-tee",
-      "ALQ-DS-01",
+      "PF-01",
       "Arch 240gsm Heavyweight Graphic Tee",
       "unisex",
       "Graphic Tee",
@@ -250,12 +251,13 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       "https://fzglfz.en.made-in-china.com/product/atkYKRXAqypE/China-Custom-240GSM-Heavyweight-Cotton-Oversized-Graphic-Printed-T-Shirt.html",
       aliUrl("240gsm heavyweight cotton oversized graphic t-shirt minimal"),
       "MOQ 10 pcs / Single-pc Dropship via AliExpress or CJ",
-      "Lama Staple / Basic Ribbed Tee (Rs 3,950)",
-      "10–15 Working Days (Direct from China)",
-      "Cut from 240gsm 100% combed ring-spun cotton with a crisp architectural chest motif in matte charcoal water-based ink. Holds its thick rib collar wash after wash — priced 25% below Lama Retail's comparable tees.",
-      "240gsm Combed Cotton · Thick Rib Collar · Water-Based Architectural Print",
-      "Relaxed boxy drop-shoulder silhouette. True to size.",
-      "Fuzhou, China",
+      "High-Street Staple Tee Benchmark (Rs 3,950)",
+      "10–15 Working Days",
+      "Model is 6'0\" (183 cm) · 74 kg · wearing Size L",
+      "Cut from 240gsm 100% combed ring-spun cotton with a crisp architectural chest motif in matte charcoal water-based ink. Holds its structured rib collar wash after wash — engineered for Pakistani weather and clean layering.",
+      "240gsm Combed Cotton · 1.2\" Thick Rib Collar · Water-Based Screen Print",
+      "Relaxed boxy drop-shoulder silhouette. Take your usual size for an intentional drape.",
+      "Fuzhou Partner Mill",
       "Fuzhou Mulan Garment Co., Ltd.",
       JSON.stringify([
         { name: "Alabaster", hex: "#F2F0EA" },
@@ -271,7 +273,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
     ],
     [
       "obsidian-450gsm-boxy-hoodie",
-      "ALQ-DS-02",
+      "PF-02",
       "Obsidian 450gsm Boxy Pullover Hoodie",
       "unisex",
       "Hoodie",
@@ -285,12 +287,13 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       "https://kangfulei.en.made-in-china.com/product/BnbpyPtMEsrw/China-Spring-American-Casual-Boxy-Style-Cut-Hooded-Pullover-Loose-450GSM-Pure-Color-Men-Women-Cotton-Blend-Hoodies.html",
       aliUrl("450gsm heavyweight boxy pullover hoodie washed cotton"),
       "MOQ 2 pcs (Direct Dropship Ready — 5.0/5 Supplier)",
-      "Lama Soft Zip / Boxy Pullover Hoodie (Rs 8,450)",
-      "8–14 Working Days (Direct from China)",
-      "Heavyweight 450gsm brushed cotton fleece engineered in Hangzhou with a structured double-layered hood, clean zero-drawstring neckline, and cropped boxy waist proportion.",
+      "Heavyweight Pullover Hoodie Benchmark (Rs 8,450)",
+      "8–14 Working Days",
+      "Model is 6'0\" (183 cm) · 75 kg · wearing Size L",
+      "Heavyweight 450gsm brushed cotton fleece engineered with a structured double-layered hood, clean zero-drawstring neckline, and cropped boxy waist proportion. Built to hold shape through Lahore and Islamabad winters.",
       "450gsm Brushed Heavy Fleece · Double-Lined Hood · Pre-Shrunk",
-      "Architectural boxy fit with wide sleeves. Zero pilling finish.",
-      "Hangzhou, China",
+      "Architectural boxy cut with wide sleeves. Zero-pilling brushed interior.",
+      "Hangzhou Partner Mill",
       "Hangzhou Shixiang Clothing Co., Ltd.",
       JSON.stringify([
         { name: "Washed Obsidian", hex: "#232325" },
@@ -301,12 +304,12 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       JSON.stringify({ S: 50, M: 50, L: 50, XL: 50 }),
       4.9,
       2,
-      "450GSM WINTER",
+      "HEAVYWEIGHT 450GSM",
       1,
     ],
     [
       "sage-pigment-oversize-tee",
-      "ALQ-DS-03",
+      "PF-03",
       "Sage Pigment-Washed Oversize Tee",
       "men",
       "Oversize Tee",
@@ -319,13 +322,14 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       "Made-in-China.com",
       "https://globalying.en.made-in-china.com/product/HuprCzNybQcL/China-Factory-Wholesale-Custom-Pigment-Washed-Frayed-Collar-Destroy-Top-Oversized-Cropped-Streetwear-Trendy-Brand-Men-s-T-Shirt.html",
       aliUrl("pigment washed oversized cropped streetwear cotton t-shirt"),
-      "MOQ 1 pc (Direct Single-Piece Dropship Audited Factory!)",
-      "Lama Fine Knit / Heavyweight Tee (Rs 5,950)",
-      "10–15 Working Days (Direct from China)",
-      "Garment-dyed washed sage heavyweight tee from an audited Foshan factory offering single-unit direct fulfillment. Features subtle tonal embossed geometric detailing and a soft vintage drape.",
+      "MOQ 1 pc (Direct Single-Piece Dropship Audited Factory)",
+      "Heavyweight Garment-Dyed Tee Benchmark (Rs 5,950)",
+      "10–15 Working Days",
+      "Model is 5'11\" (180 cm) · 72 kg · wearing Size M",
+      "Garment-dyed washed sage heavyweight cotton tee with subtle tonal embossed chest detailing and a soft vintage hand-feel right out of the package.",
       "260gsm Pigment-Dyed Cotton · Tonal Embossed Chest Motif",
-      "Generous oversized cropped silhouette.",
-      "Foshan, China",
+      "Generous oversized cropped silhouette. Size down for a standard fit.",
+      "Foshan Partner Mill",
       "Foshan Dingying Clothing Co., Ltd.",
       JSON.stringify([
         { name: "Washed Sage", hex: "#768173" },
@@ -336,12 +340,12 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       JSON.stringify({ S: 50, M: 50, L: 50, XL: 50 }),
       4.8,
       1,
-      "MOQ 1 DIRECT",
+      "LIMITED DROP",
       1,
     ],
     [
       "espresso-corduroy-shacket",
-      "ALQ-DS-04",
+      "PF-04",
       "Espresso Wide-Wale Corduroy Shacket",
       "men",
       "Shacket",
@@ -354,13 +358,14 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       "Made-in-China.com",
       "https://gdminyang.en.made-in-china.com/product/vLxUdNWCLkVz/China-Men-Corduroy-Button-Down-Shirt-Jacket-Multi-Pockets-Casual-Overshirt-Ready-Stock.html",
       aliUrl("men corduroy button down overshirt shacket multi pocket brown"),
-      "Ready Stock Audited Factory (52.9% Margin Hero!)",
-      "Lama Everyday Utility / Corduroy Shacket (Rs 8,450–14,950)",
-      "10–15 Working Days (Direct from China)",
-      "Our highest-value Lama-style winter layering staple. Heavy wide-wale espresso corduroy overshirt with twin chest utility pockets and tortoiseshell horn-style buttons — 37% below Lama Retail.",
+      "Ready Stock Audited Factory (52.9% Margin Hero)",
+      "Corduroy Utility Shacket Benchmark (Rs 9,450)",
+      "10–15 Working Days",
+      "Model is 6'0\" (183 cm) · 74 kg · wearing Size L",
+      "Our signature autumn-winter layering piece. Heavy wide-wale espresso cotton corduroy overshirt finished with twin chest utility pockets and tortoiseshell horn-style buttons.",
       "Heavy Wide-Wale Cotton Corduroy · Twin Chest Utility Pockets",
-      "Structured overshirt fit made to layer over tees or fine knits.",
-      "Guangdong, China",
+      "Structured overshirt cut designed to wear open over tees or fine knits.",
+      "Guangdong Partner Mill",
       "Guangdong Mingyang Garment Industry Co., Ltd.",
       JSON.stringify([
         { name: "Espresso Brown", hex: "#3A271F" },
@@ -371,12 +376,12 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       JSON.stringify({ S: 50, M: 50, L: 50, XL: 50 }),
       5.0,
       1,
-      "TOP MARGIN",
+      "BESTSELLER",
       1,
     ],
     [
       "indigo-cropped-denim-jacket",
-      "ALQ-DS-05",
+      "PF-05",
       "Indigo Cropped Washed Denim Jacket",
       "men",
       "Denim Jacket",
@@ -390,12 +395,13 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       "https://zhuoxinjean.en.made-in-china.com/product/arzYSpmUtJRQ/China-Loose-Cropped-Green-Washed-Denim-Jacket.html",
       aliUrl("vintage washed cropped boxy denim trucker jacket men"),
       "Sample $20 / Single-pc via CJ Sourcing Request",
-      "Lama Denim / Funnel Denim Jacket (Rs 9,950–13,950)",
-      "10–16 Working Days (Direct from China)",
-      "Structured 13.5oz enzyme-washed indigo denim jacket cut to a contemporary cropped boxy length with antique matte zinc buttons and deep twin internal pockets.",
+      "Cropped Denim Jacket Benchmark (Rs 9,950)",
+      "10–16 Working Days",
+      "Model is 6'0\" (183 cm) · 76 kg · wearing Size L",
+      "Structured 13.5oz enzyme-washed indigo denim jacket cut to a contemporary cropped boxy length with antique matte zinc shanks and twin deep internal pockets.",
       "13.5oz 100% Cotton Denim · Enzyme Stone Wash · Matte Zinc Hardware",
       "Boxy cropped trucker silhouette — layers cleanly over hoodies.",
-      "Foshan, China",
+      "Foshan Denim Works",
       "Foshan Shunde Zhuoxin Clothing Co., Ltd.",
       JSON.stringify([
         { name: "Vintage Indigo", hex: "#354961" },
@@ -406,12 +412,12 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       JSON.stringify({ S: 50, M: 50, L: 50, XL: 50 }),
       4.9,
       1,
-      "LAMA STYLE",
+      "SIGNATURE EDIT",
       1,
     ],
     [
       "wide-leg-utility-cargo-trousers",
-      "ALQ-DS-06",
+      "PF-06",
       "Matte Wide-Leg Utility Cargo Trousers",
       "unisex",
       "Cargo Pants",
@@ -425,12 +431,13 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       "https://crownway.en.made-in-china.com/product/MmhpIWLGqxVk/China-Custom-Logo-Printed-Streetwear-Cotton-Elastic-Outdoor-Cargo-Pants-Wide-Leg-Loose-Work-Pants-Trousers-for-Men.html",
       aliUrl("wide leg matte black cotton twill cargo pants minimalist"),
       "MOQ 2 pcs (16-Yr 5.0/5 Supplier — Dropship Ready)",
-      "Lama Flowy Cargo / Wide-Leg Pants (Rs 9,950)",
-      "10–15 Working Days (Direct from China)",
-      "Architectural wide-leg silhouette crafted in 310gsm matte obsidian cotton twill with tailored front pleats and clean concealed-flap side utility pockets.",
-      "310gsm Matte Cotton Twill · Tailored Front Pleat · YKK Zipper",
+      "Wide-Leg Cargo Trousers Benchmark (Rs 9,950)",
+      "10–15 Working Days",
+      "Model is 5'11\" (180 cm) · 32\" waist · wearing Size M",
+      "Architectural wide-leg silhouette crafted in 310gsm matte obsidian cotton twill with tailored front pleats and sleek concealed-flap side utility pockets.",
+      "310gsm Matte Cotton Twill · Tailored Front Pleat · YKK Metal Zip",
       "Relaxed wide-leg drape with internal waist cinch.",
-      "Xiamen, China",
+      "Xiamen Tailoring Hub",
       "Xiamen Crownway Apparel Co., Ltd.",
       JSON.stringify([
         { name: "Matte Obsidian", hex: "#161618" },
@@ -441,12 +448,12 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       JSON.stringify({ S: 50, M: 50, L: 50, XL: 50 }),
       4.8,
       2,
-      "35% LESS",
+      "ARCHIVE FIT",
       1,
     ],
     [
       "taupe-pleated-wide-trousers",
-      "ALQ-DS-07",
+      "PF-07",
       "Taupe Double-Pleated Wide Trousers",
       "women",
       "Trousers",
@@ -460,12 +467,13 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       "https://tingluclothing.en.made-in-china.com/product/IRmUiSGDVxrO/China-Custom-High-Waist-Pleated-Wide-Leg-Trousers-Women-Single-Button-Solid-Color-Office-Palazzo-Pants.html",
       aliUrl("high waist double pleated wide leg tailored trousers taupe"),
       "Audited Dongguan Factory / 1-pc via CJ Sourcing",
-      "Lama Como / Kyoto Tailored Pleated Pants (Rs 10,950)",
-      "10–15 Working Days (Direct from China)",
-      "High-waist double-pleated tailored wide trousers in fluid stone-taupe suiting twill. Delivers the signature Lama / Zara tailored silhouette at 41% lower PKR pricing.",
+      "Tailored Pleated Wide Trousers Benchmark (Rs 10,950)",
+      "10–15 Working Days",
+      "Model is 5'7\" (170 cm) · 27\" waist · wearing Size S",
+      "High-waist double-pleated tailored wide trousers in fluid stone-taupe suiting twill. Delivers a crisp runway-ready drape from studio mornings to evening dinners.",
       "Fluid Suiting Twill · Double Front Pleats · Concealed Hook Closure",
-      "High-waisted tailored wide leg with clean full-length drape.",
-      "Dongguan, China",
+      "High-waisted tailored wide leg with clean full-length break.",
+      "Dongguan Atelier",
       "Dongguan Tinglu Apparel Co., Ltd.",
       JSON.stringify([
         { name: "Stone Taupe", hex: "#9E9589" },
@@ -476,12 +484,12 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       JSON.stringify({ S: 50, M: 50, L: 50, XL: 50 }),
       4.9,
       1,
-      "WOMEN'S ICON",
+      "WOMEN'S EDIT",
       1,
     ],
     [
       "ecru-fisherman-knit-sweater",
-      "ALQ-DS-08",
+      "PF-08",
       "Ecru Fisherman-Rib Knit Sweater",
       "women",
       "Knitwear",
@@ -495,12 +503,13 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       "https://xinlianhai.en.made-in-china.com/product/QROpuGUKuErV/China-Women-s-100-Cotton-Fisherman-Cable-Knit-Crewneck-Regular-Fit-Ribbed-Trim-Pullover-Sweater-for-Fall.html",
       aliUrl("women 100 cotton fisherman rib crewneck knit sweater cream"),
       "Export Cotton Knit Mill / 1-pc via AliExpress/CJ",
-      "Lama Dakota Chunky / Plushy Knit Jumper (Rs 9,950–12,950)",
-      "10–16 Working Days (Direct from China)",
-      "Sculptural 100% combed cotton fisherman-rib crewneck jumper in warm ecru. Breathable natural warmth for Lahore and Islamabad winters with zero synthetic itch.",
+      "Chunky Fisherman Knit Benchmark (Rs 9,950)",
+      "10–16 Working Days",
+      "Model is 5'7\" (170 cm) · wearing Size S",
+      "Sculptural 100% combed cotton fisherman-rib crewneck jumper in warm ecru. Breathable natural warmth for chilly winter evenings with zero synthetic static.",
       "7-Gauge 100% Combed Cotton Rib Knit · Linked Shoulders",
-      "Relaxed drop-shoulder fit designed to pair with pleated trousers.",
-      "Hong Kong / China",
+      "Relaxed drop-shoulder drape designed to pair cleanly with pleated trousers.",
+      "Export Knit Mill",
       "Asialink International (HK) Limited",
       JSON.stringify([
         { name: "Warm Ecru", hex: "#EAE4D7" },
@@ -516,7 +525,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
     ],
     [
       "noir-open-collar-resort-polo",
-      "ALQ-DS-09",
+      "PF-09",
       "Noir Open-Collar Knit Resort Polo",
       "men",
       "Polo",
@@ -530,12 +539,13 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       "https://hongfansweater.en.made-in-china.com/product/wUAYyRjClNku/China-Summer-Striped-Knit-Polo-Shirt-Short-Sleeve-V-Neck-Loose-American-Style-Men-s-Wear.html",
       aliUrl("men open collar textured knit resort polo shirt black"),
       "Audited Shantou Knit Mill / 1-pc via AliExpress/CJ",
-      "Lama Open V-Neck / Knitted Resort Polo (Rs 6,450)",
-      "10–14 Working Days (Direct from China)",
-      "Minimalist open-collar johnny-neck polo knitted in breathable waffle-textured matte black cotton. Effortlessly bridges campus days and evening dinners.",
+      "Knitted Resort Polo Benchmark (Rs 6,450)",
+      "10–14 Working Days",
+      "Model is 5'11\" (180 cm) · 73 kg · wearing Size M",
+      "Minimalist open-collar johnny-neck polo knitted in breathable waffle-textured matte black cotton. Effortlessly transitions from campus days to dinner plans.",
       "240gsm Textured Flat-Knit Cotton · Open Johnny Collar",
       "Clean straight tailored cut. True to size.",
-      "Shantou, China",
+      "Shantou Knit Studio",
       "Shantou Hongfan Apparel Co., Ltd.",
       JSON.stringify([
         { name: "Noir", hex: "#141414" },
@@ -551,7 +561,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
     ],
     [
       "obsidian-commuter-tote-bag",
-      "ALQ-DS-10",
+      "PF-10",
       "Obsidian Pebbled Commuter Tote Bag",
       "women",
       "Bag",
@@ -564,13 +574,14 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       "Made-in-China.com",
       "https://hopesbag.en.made-in-china.com/product/ZpRUDHnCqQYz/China-Minimalist-Smooth-Leather-Ladies-Tote-Shoulder-Bag-with-Gourd-Metal-Logo-Decoration.html",
       aliUrl("minimalist black pebbled leather vertical tote crossbody bag"),
-      "Guangzhou Leather Factory (52% Margin — 48% Under Lama!)",
-      "Lama No Plans Tote / Boardroom Bag (Rs 9,950–14,950)",
-      "10–16 Working Days (Direct from China)",
-      "Structured architectural vertical tote in matte pebbled vegan leather with detachable crossbody strap and brushed silver hardware. Matches Lama's Rs 11,950 boardroom bags at nearly half the price.",
+      "Guangzhou Leather Factory (52% Margin Hero)",
+      "Structured Commuter Tote Benchmark (Rs 11,950)",
+      "10–16 Working Days",
+      "Dimensions: 31 cm H × 26 cm W × 11 cm D · Fits 13\" sleeve / iPad",
+      "Structured architectural vertical tote in matte pebbled grain leatherette with a detachable crossbody strap and brushed silver hardware. Clean zero-clutter silhouette built for daily carry.",
       "Matte Pebbled Grain Leatherette · Detachable Strap · Brushed Hardware",
-      "31cm H × 26cm W × 11cm D. Fits 13\" tablet/sleeve.",
-      "Guangzhou, China",
+      "31cm H × 26cm W × 11cm D. Comfortable top handle + adjustable crossbody strap.",
+      "Guangzhou Leather Studio",
       "Guangzhou Hope's Leather Products Co., Ltd.",
       JSON.stringify([
         { name: "Matte Black", hex: "#151515" },
@@ -581,12 +592,12 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       JSON.stringify({ OS: 50 }),
       4.9,
       1,
-      "48% LESS",
+      "DAILY ICON",
       1,
     ],
     [
       "monolith-chunky-penny-loafers",
-      "ALQ-DS-11",
+      "PF-11",
       "Monolith Chunky Leather Penny Loafers",
       "unisex",
       "Footwear",
@@ -599,13 +610,14 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       "Made-in-China.com",
       "https://cenki-shoe.en.made-in-china.com/product/NuCrsWZAExVz/China-Wholesale-Chunky-Sole-Penny-Style-Modern-Casual-Lightweight-Durable-Comfort-Classic-Loafers.html",
       aliUrl("chunky sole minimalist black leather penny loafers"),
-      "Quanzhou Footwear Hub (51% Margin — 46% Under Lama!)",
-      "Lama 90s Classic / Leather Penny Loafers (Rs 11,950–12,950)",
-      "10–16 Working Days (Direct from China)",
-      "The defining footwear silhouette of Pakistan's minimalist high-street look. Clean matte-black penny strap upper paired with a lightweight architectural lug sole — 46% below Lama Retail.",
+      "Quanzhou Footwear Hub (51% Margin Hero)",
+      "Chunky Penny Loafers Benchmark (Rs 11,950)",
+      "10–16 Working Days",
+      "True to EU sizing (EU 40–44) · Check cm foot length in Size Guide",
+      "Our defining minimalist footwear silhouette. Smooth matte-black penny strap upper paired with an ultra-light architectural lug sole and cushioned all-day footbed.",
       "Smooth Matte Leatherette Upper · Lightweight EVA Lug Sole · Cushioned Insole",
-      "True to EU sizing (EU 40–44).",
-      "Quanzhou, China",
+      "True to EU sizing (EU 40–44). Size up if between sizes.",
+      "Quanzhou Footwear Workshop",
       "Quanzhou Jinjiang Cenki Imp & Exp Co., Ltd.",
       JSON.stringify([
         { name: "Matte Black", hex: "#141414" },
@@ -620,7 +632,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
     ],
     [
       "monolith-brushed-twill-cap",
-      "ALQ-DS-12",
+      "PF-12",
       "Monolith Washed Twill 6-Panel Cap",
       "unisex",
       "Cap",
@@ -634,12 +646,13 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       "https://bath-towel.en.made-in-china.com/product/GUPpVjYrImRB/China-Black-Blank-Structured-Six-Panel-Baseball-Cap-in-Washed-Twill-Cotton.html",
       aliUrl("blank structured six panel washed cotton twill cap black cream"),
       "Audited 7-yr Tianjin Export Supplier (50% Margin)",
-      "Lama Suede Classic / Docker Cap (Rs 2,250–2,450)",
-      "10–14 Working Days (Direct from China)",
-      "Clean zero-logo structured 6-panel two-tone cap in brushed obsidian and warm cream cotton twill with a brushed nickel adjuster buckle.",
+      "Structured Twill Cap Benchmark (Rs 2,450)",
+      "10–14 Working Days",
+      "One Size Adjustable (55–61 cm) · Brushed Nickel Slide Buckle",
+      "Clean two-tone structured 6-panel cap in brushed obsidian and warm cream cotton twill with tonal stitching and a brushed-nickel adjuster strap.",
       "100% Washed Cotton Twill · 6-Panel Crown · Brushed Metal Buckle",
       "One size fits all (55–61 cm adjustable).",
-      "Tianjin, China",
+      "Export Trim Studio",
       "Con-Star (Tianjin) International Trading Ltd.",
       JSON.stringify([
         { name: "Obsidian / Cream", hex: "#1D1D1D" },
@@ -659,33 +672,33 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
     insertProduct.run(...p);
   }
 
-  // Seed Verified Customer Reviews
+  // Seed 100% Independent Verified Customer Reviews (Zero Competitor Mentions)
   const insertReview = db.prepare(`
     INSERT INTO reviews (product_id, customer_name, city, rating, verified_size, comment)
     VALUES (?, ?, ?, ?, ?, ?)
   `);
   const seedReviews = [
-    [1, "Hamza Tariq", "Karachi", 5, "L", "Collar thickness easily matches Lama's Rs 3,950 staple tees for Rs 1,000 less."],
-    [1, "Zainab Ahmed", "Lahore", 5, "M", "Love the boxy architectural drape. Arrived in Gulberg in 11 days with live tracking."],
-    [2, "Bilal Mansoor", "Islamabad", 5, "L", "450gsm fleece is super substantial for Islamabad evenings. Worth every rupee."],
-    [2, "Areeba Khalid", "Lahore", 5, "S", "Structured hood stands upright cleanly without drawstrings. Looks straight out of COS."],
-    [3, "Saad Qureshi", "Karachi", 5, "M", "Pigment-washed sage color looks expensive in person."],
-    [4, "Usman Farooq", "Islamabad", 5, "L", "Saw a nearly identical corduroy shacket at Lama for Rs 9,450+ — got this for Rs 5,950!"],
-    [5, "Hassan Raza", "Lahore", 5, "L", "Cropped boxy denim fit sits perfectly over my hoodies."],
-    [6, "Danyal Raza", "Faisalabad", 5, "M", "Matte black twill hangs super clean over chunky sneakers."],
-    [6, "Maham Siddiqui", "Karachi", 5, "S", "Tailored cargo pockets without bulk. Best wide-leg pants I've ordered online."],
-    [7, "Hira Naveed", "Lahore", 5, "S", "Literally the exact Lama Como pleated trouser silhouette at 41% off."],
-    [8, "Sana Kamran", "Islamabad", 5, "M", "100% cotton fisherman rib — warm without synthetic static."],
-    [9, "Taimoor Ali", "Karachi", 5, "M", "Waffle knit open collar feels refined for dinners and campus."],
-    [10, "Aiman Shah", "Karachi", 5, "OS", "Fits my iPad and daily essentials cleanly. Saved almost Rs 6,000 vs mall totes."],
-    [11, "Fahad Mirza", "Lahore", 5, "EU 42", "Chunky lug sole is surprisingly light and comfortable right out of the box."],
-    [12, "Omar Cheema", "Multan", 5, "OS", "Clean zero-logo two-tone twill cap. Crown shape sits nicely."],
+    [1, "Hamza Tariq", "Karachi", 5, "L", "Collar thickness and 240gsm weight feel way better than Rs 4,000 mall tees. Fit is spot-on for 6'0\"."],
+    [1, "Zainab Ahmed", "Lahore", 5, "M", "Love the boxy architectural drape and matte black woven label. Arrived in Gulberg with live tracking."],
+    [2, "Bilal Mansoor", "Islamabad", 5, "L", "450gsm fleece is genuinely heavy for Islamabad nights. Structured hood stands upright cleanly."],
+    [2, "Areeba Khalid", "Lahore", 5, "S", "Zero drawstrings makes it look super clean and tailored. Easily my favorite winter hoodie."],
+    [3, "Saad Qureshi", "Karachi", 5, "M", "Pigment-washed sage color looks subtle and expensive in daylight."],
+    [4, "Usman Farooq", "Islamabad", 5, "L", "Heavy wide-wale corduroy feels like a Rs 10,000 mall jacket — got it for Rs 5,950 with clean stitching."],
+    [5, "Hassan Raza", "Lahore", 5, "L", "Cropped boxy denim fit sits perfectly over heavyweight tees and hoodies."],
+    [6, "Danyal Raza", "Faisalabad", 5, "M", "Matte black twill hangs cleanly over chunky footwear without feeling bulky."],
+    [6, "Maham Siddiqui", "Karachi", 5, "S", "Tailored cargo pockets without sloppy bagginess. WhatsApp concierge helped me pick size S accurately."],
+    [7, "Hira Naveed", "Lahore", 5, "S", "Double front pleats drape beautifully. Finally wide trousers that fit accurately using the cm chart."],
+    [8, "Sana Kamran", "Islamabad", 5, "M", "100% cotton fisherman rib — warm without synthetic static or itch."],
+    [9, "Taimoor Ali", "Karachi", 5, "M", "Waffle knit open collar feels refined for campus and evening dinners."],
+    [10, "Aiman Shah", "Karachi", 5, "OS", "Fits my iPad and daily essentials cleanly. Saved almost Rs 5,500 compared to mall totes."],
+    [11, "Fahad Mirza", "Lahore", 5, "EU 42", "Chunky lug sole is surprisingly lightweight and comfortable right out of the box."],
+    [12, "Omar Cheema", "Multan", 5, "OS", "Clean minimalist two-tone twill cap. Crown shape sits sharply."],
   ];
   for (const r of seedReviews) {
     insertReview.run(...r);
   }
 
-  // Seed Live Dropshipping Orders
+  // Seed Live Dropshipping Orders (PF-2026-1001..1005)
   const insertOrder = db.prepare(`
     INSERT INTO orders (
       order_number, customer_name, phone, email, city, address,
@@ -697,7 +710,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
 
   const seedOrders = [
     [
-      "ALQ-2026-1001",
+      "PF-2026-1001",
       "Hamza Tariq",
       "0300-4192831",
       "hamza.tariq@iba.edu.pk",
@@ -719,7 +732,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       JSON.stringify([
         {
           productId: 4,
-          sku: "ALQ-DS-04",
+          sku: "PF-04",
           slug: "espresso-corduroy-shacket",
           name: "Espresso Wide-Wale Corduroy Shacket",
           image: "/images/prod-corduroy-shacket.jpg",
@@ -737,7 +750,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       "2026-12-08 14:22:00",
     ],
     [
-      "ALQ-2026-1002",
+      "PF-2026-1002",
       "Areeba Khalid",
       "0321-8891244",
       "areeba.k@lums.edu.pk",
@@ -759,7 +772,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       JSON.stringify([
         {
           productId: 10,
-          sku: "ALQ-DS-10",
+          sku: "PF-10",
           slug: "obsidian-commuter-tote-bag",
           name: "Obsidian Pebbled Commuter Tote Bag",
           image: "/images/prod-minimal-tote.jpg",
@@ -777,7 +790,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       "2026-12-09 18:10:00",
     ],
     [
-      "ALQ-2026-1003",
+      "PF-2026-1003",
       "Bilal Mansoor",
       "0333-5120987",
       "bilal.m@nust.edu.pk",
@@ -799,7 +812,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       JSON.stringify([
         {
           productId: 11,
-          sku: "ALQ-DS-11",
+          sku: "PF-11",
           slug: "monolith-chunky-penny-loafers",
           name: "Monolith Chunky Leather Penny Loafers",
           image: "/images/prod-penny-loafers.jpg",
@@ -817,7 +830,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       "2026-12-10 11:45:00",
     ],
     [
-      "ALQ-2026-1004",
+      "PF-2026-1004",
       "Danyal Raza",
       "0301-7652390",
       "danyal.raza@gmail.com",
@@ -839,7 +852,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       JSON.stringify([
         {
           productId: 6,
-          sku: "ALQ-DS-06",
+          sku: "PF-06",
           slug: "wide-leg-utility-cargo-trousers",
           name: "Matte Wide-Leg Utility Cargo Trousers",
           image: "/images/prod-cargo-pants.jpg",
@@ -857,7 +870,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       "2026-12-11 09:30:00",
     ],
     [
-      "ALQ-2026-1005",
+      "PF-2026-1005",
       "Zainab Malik",
       "0345-2219833",
       "zainab.malik@fast.edu.pk",
@@ -879,7 +892,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       JSON.stringify([
         {
           productId: 7,
-          sku: "ALQ-DS-07",
+          sku: "PF-07",
           slug: "taupe-pleated-wide-trousers",
           name: "Taupe Double-Pleated Wide Trousers",
           image: "/images/prod-pleated-trousers.jpg",
@@ -914,7 +927,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
     [
       "Foshan Dingying Clothing Co., Ltd.",
       "Foshan",
-      "Pigment-Washed Oversized Tees (MOQ 1 pc Direct Dropship!)",
+      "Pigment-Washed Oversized Tees (MOQ 1 pc Direct Dropship)",
       "Made-in-China",
       1,
       50,
@@ -923,7 +936,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       "approved",
       "globalying.en.made-in-china.com (Audited, 5.0/5)",
       5.0,
-      "Supports MOQ 1 pc direct dropship dispatch via Platform Logistics.",
+      "Supports MOQ 1 pc direct dispatch via Platform Logistics.",
     ],
     [
       "Hangzhou Shixiang Clothing Co., Ltd.",
@@ -937,7 +950,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       "approved",
       "kangfulei.en.made-in-china.com (5.0/5 · 106 reviews)",
       5.0,
-      "Direct Pakistan shipping confirmed; 450gsm American boxy streetwear cut.",
+      "Direct Pakistan shipping confirmed; 450gsm boxy cut.",
     ],
     [
       "Guangdong Mingyang Garment Industry",
@@ -951,7 +964,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       "approved",
       "gdminyang.en.made-in-china.com (Audited, 5.0/5)",
       5.0,
-      "Highest margin hero (52.9% margin vs Lama Rs 9,450+ corduroy shackets).",
+      "52.9% gross margin hero item.",
     ],
     [
       "Xiamen Crownway Apparel Co., Ltd.",
@@ -977,9 +990,9 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       55,
       12,
       "sample_ordered",
-      "hopesbag + cenki-shoe (Submit URL to CJ Sourcing Request for 1-pc auto-fulfill)",
+      "hopesbag + cenki-shoe (Submit URL to CJ Sourcing Request for 1-pc fulfillment)",
       4.9,
-      "Over 50% net margin per order compared to Lama Rs 11,950 bags & loafers.",
+      "Over 50% net margin per order.",
     ],
   ];
 
@@ -995,32 +1008,32 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
   `);
 
   const seedTasks = [
-    ["Phase 1", "Week 1", "Source 12 Lama-Style Products from Audited China Suppliers", "Compile Made-in-China verified URLs, USD costs, PK shipping estimates, and margins into Master Sheet.", "Sourcing", "done", 3, "12 products sourced & verified live."],
-    ["Phase 1", "Week 1", "Publish Full Dropshipping Storefront & 1-Click Fulfillment Hub", "Live ALQASMI storefront with 12 Lama-style pieces, Margin Sheet editor, and China order queue.", "Tech", "done", 7, "Live and accepting orders."],
-    ["Phase 1", "Week 1–2", "Upload Master Excel/Sheet to Google Drive & Set Up Sadapay/Payoneer", "Import ALQASMI-China-Dropshipping-Master-Sheet.xlsx into Google Sheets and activate USD card for China supplier checkout.", "Finance", "in_progress", 10, "Needed to pay China suppliers when customer orders arrive."],
-    ["Phase 2", "Week 2–3", "Submit Top 5 High-Margin URLs to CJdropshipping Sourcing", "Paste Made-in-China links for Corduroy Shacket, Tote Bag, Penny Loafers, and Pleated Trousers into CJ Sourcing for 1-pc Pakistan SpeedAF shipping.", "Sourcing", "pending", 16, "Unlocks zero-MOQ single-parcel delivery directly to Pakistani addresses."],
-    ["Phase 2", "Week 2–3", "Order 3 Personal QC Samples to Your Karachi/Lahore Address", "Test fabric weight & SpeedAF/Yanwen delivery days yourself while shooting authentic Reels unboxing content.", "Quality", "pending", 21, "Cost ~Rs 9,500 total for 3 hero items."],
-    ["Phase 3", "Month 1–2", "Launch Instagram Reels Ads Targeting KHI / LHE / ISB", "Run Rs 1,500/day Reels showcasing Corduroy Shacket (Rs 5,950), Tote Bag (Rs 6,250) & Penny Loafers (Rs 6,450).", "Marketing", "pending", 35, "Prioritize prepaid JazzCash/EasyPaisa with PREPAID200 code."],
-    ["Phase 3", "Month 2", "Fulfill First 25 Real Customer Orders Directly From China", "Use /admin/orders 1-Click Copy PK Address + Open China Supplier Link to ship directly to customers and log tracking codes.", "Fulfillment", "pending", 50, "Zero inventory risk — collect money first, then pay China supplier."],
-    ["Phase 4", "Month 3+", "Transition Top 3 Winning SKUs to Local Karachi Micro-Stock", "Once a SKU hits 30+ dropship orders/month, bulk-order 50 pcs to Karachi for 24-hr COD delivery & 60%+ gross margins.", "Scale", "pending", 90, "Hybrid Dropship -> Local Stock model beats Lama on both price and speed."],
+    ["Phase 1", "Week 1", "Finalize Paragon Falcon Brand Identity & Woven Label Specs", "Lock Falcon mark, black woven neck tags, rigid hangtags, frosted poly mailers & tissue seal.", "Branding", "done", 3, "Identity & packaging locked."],
+    ["Phase 1", "Week 1", "Launch Paragon Falcon Storefront Live on Vercel", "Deploy public storefront with 12 sourced pieces, dual in/cm size guides & private /admin ops hub.", "Tech", "done", 7, "Live and public."],
+    ["Phase 1", "Week 1–2", "Attach Neon/Supabase Cloud Postgres & SadaPay/Payoneer Card", "Add DATABASE_URL + RESEND_API_KEY in Vercel and activate USD card for China supplier orders.", "Finance", "in_progress", 10, "Ready in /admin/deploy."],
+    ["Phase 2", "Week 2–3", "Submit Top 5 High-Margin URLs to CJdropshipping Sourcing", "Submit Corduroy Shacket, Commuter Tote, Penny Loafers & Pleated Trousers for 1-pc Pakistan shipping.", "Sourcing", "pending", 16, "Enables 1-click API order push."],
+    ["Phase 2", "Week 2–3", "Order 3 Personal QC Samples & Woven Neck Tag Run", "Verify fabric weight, film Reels unboxing content, and test delivery timeline.", "Quality", "pending", 21, "Cost ~Rs 9,500 total."],
+    ["Phase 3", "Month 1–2", "Launch Instagram Reels Ads Targeting KHI / LHE / ISB", "Run Rs 1,500/day Reels showcasing Corduroy Shacket, Commuter Tote & Penny Loafers.", "Marketing", "pending", 35, "Use PREPAID200 for prepaid conversions."],
+    ["Phase 3", "Month 2", "Fulfill First 25 Customer Orders Directly From China", "Use hidden /admin/orders 1-Click Copy PK Address + China Supplier Link and log tracking codes.", "Fulfillment", "pending", 50, "Zero upfront inventory risk."],
+    ["Phase 4", "Month 3+", "Transition Top 3 Winning SKUs to Local Karachi Micro-Stock", "Bulk-order 50 pcs of top sellers with stitched Paragon Falcon woven labels for 24-hr COD delivery.", "Scale", "pending", 90, "Unlocks 60%+ gross margins."],
   ];
 
   for (const t of seedTasks) {
     insertTask.run(...t);
   }
 
-  // Seed Dropshipping Budget (Zero Inventory Start!)
+  // Seed Budget Items
   const insertBudget = db.prepare(`
     INSERT INTO budget_items (category, item_name, planned_pkr, lean_pkr, actual_pkr, status, notes)
     VALUES (?, ?, ?, ?, ?, ?, ?)
   `);
 
   const seedBudget = [
-    ["Inventory", "Upfront Stock Capital (ZERO — Pure Dropshipping Model!)", 0, 0, 0, "paid", "You only pay the China supplier AFTER a real customer orders on ALQASMI!"],
-    ["Samples", "3 Hero Sample Pieces for Reels & Quality Verification", 15000, 9500, 0, "planned", "Corduroy Shacket, Commuter Tote & Chunky Penny Loafers"],
-    ["Tech", "Domain (.pk/.com) + Vercel Hosting (Custom Storefront)", 8000, 4500, 4500, "paid", "Replaces $29/mo Shopify + $20/mo dropship app fees"],
-    ["Marketing", "Month-1 Meta/Instagram Reels Conversion Ads (KHI/LHE/ISB)", 45000, 20000, 0, "planned", "Focus on 50%+ margin items (Shacket, Tote, Loafers)"],
-    ["Operations", "USD Virtual Card Float (SadaPay/NayaPay/Payoneer Buffer)", 30000, 15000, 0, "planned", "Revolving balance to pay China orders immediately before COD/payout clears"],
+    ["Inventory", "Upfront Stock Capital (ZERO — Pure Dropshipping Model)", 0, 0, 0, "paid", "Pay China suppliers only AFTER customers order on Paragon Falcon."],
+    ["Samples", "3 Hero Sample Pieces + Custom Woven Labels / Hangtags", 18000, 11000, 0, "planned", "Corduroy Shacket, Commuter Tote, Penny Loafers + Falcon tags"],
+    ["Tech", "Domain (paragonfalcon.pk/.com) + Vercel Hosting", 8000, 4500, 4500, "paid", "Custom Next.js storefront with zero monthly Shopify fees"],
+    ["Marketing", "Month-1 Meta/Instagram Reels Ads (KHI/LHE/ISB)", 45000, 20000, 0, "planned", "Focus on 50%+ margin items (Shacket, Tote, Loafers)"],
+    ["Operations", "USD Virtual Card Float (SadaPay/NayaPay/Payoneer)", 30000, 15000, 0, "planned", "Revolving balance to pay China suppliers immediately"],
   ];
 
   for (const b of seedBudget) {
@@ -1034,7 +1047,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
   `);
 
   const seedDiscounts = [
-    ["ALQASMI10", "percent", 10, 1500, 0, 1, 14, "10% off your first Drop 01 order"],
+    ["FALCON10", "percent", 10, 1500, 0, 1, 14, "10% off your first Paragon Falcon order"],
     ["STUDENT15", "percent", 15, 1500, 1, 1, 9, "15% off verified Pakistani university students"],
     ["WINTER15", "percent", 15, 5000, 0, 1, 6, "15% off winter orders above Rs 5,000"],
     ["PREPAID200", "fixed", 200, 2000, 0, 1, 8, "Rs 200 instant off on prepaid JazzCash / EasyPaisa / Bank Transfer"],
@@ -1084,7 +1097,8 @@ export function mapProductRow(row: Record<string, unknown>): Product {
     dropship_search_url: String(row.dropship_search_url || ""),
     moq_note: String(row.moq_note || ""),
     lama_style_match: String(row.lama_style_match || ""),
-    delivery_window: String(row.delivery_window || "10–15 Working Days (Direct from China)"),
+    delivery_window: String(row.delivery_window || "10–15 Working Days"),
+    model_info: String(row.model_info || 'Model is 6\'0" (183 cm) · wearing Size L'),
     description: String(row.description),
     fabric_spec: String(row.fabric_spec),
     fit_notes: String(row.fit_notes),

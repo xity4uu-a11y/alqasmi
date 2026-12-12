@@ -99,7 +99,7 @@ export function ShopCatalogClient({
       {/* Header */}
       <div className="border-b border-[#E5E2DA] pb-8">
         <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#5C5B56]">
-          ALQASMI Catalog · Direct From Source
+          PARAGON FALCON · Direct-To-Consumer Catalog
         </p>
         <div className="mt-2 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <h1 className="font-serif text-4xl font-medium tracking-tight text-[#111111] sm:text-5xl">

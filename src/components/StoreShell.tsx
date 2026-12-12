@@ -15,9 +15,9 @@ import {
   ShoppingBag,
   Trash2,
   X,
-  LayoutDashboard,
 } from "lucide-react";
 import { BRAND, buildWhatsAppUrl, formatPKR } from "@/lib/constants";
+import { BrandMark } from "./BrandMark";
 import { useCart } from "./CartContext";
 import { StudentPassModal } from "./StudentPassModal";
 
@@ -79,7 +79,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
     { href: "/shop?category=men", label: "Men" },
     { href: "/shop?category=women", label: "Women" },
     { href: "/shop?category=unisex", label: "Unisex" },
-    { href: "/about", label: "Sourcing" },
+    { href: "/about", label: "Our Craft" },
     { href: "/shipping", label: "Shipping" },
     { href: "/track", label: "Track Order" },
   ];
@@ -99,15 +99,14 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
             15% University Student Pass
           </button>
           <span className="hidden text-[#6E6C66] md:inline">·</span>
-          <span className="hidden md:inline">COD · JazzCash · EasyPaisa · Bank Transfer</span>
+          <span className="hidden md:inline">COD · JazzCash · EasyPaisa · 14-Day Exchange</span>
         </div>
       </div>
 
-      {/* Main Sticky Header */}
+      {/* Main Sticky Customer Header — Zero Internal Admin Links */}
       <header className="sticky top-0 z-40 border-b border-[#E5E2DA] bg-[#FAFAF8]/95 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          {/* Left: Mobile menu + Nav */}
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-7">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
@@ -117,11 +116,8 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
               <Menu className="h-5 w-5" />
             </button>
 
-            <Link
-              href="/"
-              className="font-serif text-2xl font-semibold tracking-[0.28em] text-[#111111]"
-            >
-              ALQASMI
+            <Link href="/" aria-label="Paragon Falcon Home">
+              <BrandMark variant="dark" size="md" />
             </Link>
 
             <nav className="hidden items-center gap-6 lg:flex">
@@ -132,7 +128,9 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
                     key={link.href}
                     href={link.href}
                     className={`text-[11px] font-medium uppercase tracking-[0.16em] transition-colors ${
-                      active ? "text-[#111111] underline underline-offset-8" : "text-[#5C5B56] hover:text-[#111111]"
+                      active
+                        ? "text-[#111111] underline underline-offset-8"
+                        : "text-[#5C5B56] hover:text-[#111111]"
                     }`}
                   >
                     {link.label}
@@ -142,7 +140,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
             </nav>
           </div>
 
-          {/* Right: Actions */}
+          {/* Right: Customer Shopping Actions Only */}
           <div className="flex items-center gap-3 sm:gap-4">
             <button
               type="button"
@@ -152,15 +150,6 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
               <GraduationCap className="h-3.5 w-3.5" />
               15% Student
             </button>
-
-            <Link
-              href="/admin"
-              className="hidden items-center gap-1.5 border border-[#E5E2DA] bg-white px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-[#5C5B56] transition-colors hover:border-[#111111] hover:text-[#111111] sm:inline-flex"
-              title="Founder Operations Hub"
-            >
-              <LayoutDashboard className="h-3 w-3" />
-              Founder Ops
-            </Link>
 
             <button
               type="button"
@@ -196,7 +185,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
                 autoFocus
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search graphic tees, 420gsm hoodies, denim jacket, wide cargos..."
+                placeholder="Search corduroy shacket, 450gsm hoodie, penny loafers, pleated trousers..."
                 className="flex-1 bg-transparent text-sm text-[#111111] outline-none placeholder:text-[#9A9890]"
               />
               <button
@@ -226,7 +215,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
           />
           <div className="relative z-10 flex w-72 flex-col bg-[#FAFAF8] p-6 shadow-2xl">
             <div className="flex items-center justify-between border-b border-[#E5E2DA] pb-4">
-              <span className="font-serif text-xl font-semibold tracking-[0.26em]">ALQASMI</span>
+              <BrandMark variant="dark" size="sm" />
               <button type="button" onClick={() => setMobileMenuOpen(false)}>
                 <X className="h-5 w-5" />
               </button>
@@ -253,13 +242,6 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
                 <GraduationCap className="h-4 w-4" />
                 15% Student Pass
               </button>
-              <Link
-                href="/admin"
-                onClick={() => setMobileMenuOpen(false)}
-                className="mt-4 border-t border-[#E5E2DA] pt-4 text-xs font-medium uppercase tracking-[0.18em] text-[#5C5B56]"
-              >
-                Founder Operations Hub →
-              </Link>
             </nav>
           </div>
         </div>
@@ -272,11 +254,9 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
       <footer className="border-t border-[#E5E2DA] bg-[#111111] text-[#E8E6DF]">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
           <div>
-            <p className="font-serif text-2xl font-semibold tracking-[0.28em] text-white">
-              ALQASMI
-            </p>
+            <BrandMark variant="light" size="md" />
             <p className="mt-4 text-xs leading-relaxed text-[#A3A19A]">
-              Architectural Pakistani streetwear sourced directly from specialist mills in Guangzhou, Foshan, Zhuhai, Dongguan & Yiwu — skipping mall markups for honest PKR pricing.
+              Contemporary Pakistani high-street essentials crafted in heavyweight fabrics and delivered direct-to-consumer across Pakistan — up to 40% below traditional mall retail.
             </p>
             <div className="mt-5 flex items-center gap-4">
               <a
@@ -289,7 +269,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
                 {BRAND.instagramHandle}
               </a>
               <a
-                href={buildWhatsAppUrl("Salam ALQASMI! I have a question about Drop 01.")}
+                href={buildWhatsAppUrl("Salam Paragon Falcon! I have a question about sizing or Drop 01.")}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs text-[#6EE7B7] transition-opacity hover:opacity-80"
@@ -305,8 +285,8 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
               Collections
             </h3>
             <ul className="mt-4 space-y-2.5 text-xs text-[#A3A19A]">
-              <li><Link href="/shop" className="hover:text-white">Drop 01 — All Pieces</Link></li>
-              <li><Link href="/shop?category=men" className="hover:text-white">Men&apos;s Streetwear</Link></li>
+              <li><Link href="/shop" className="hover:text-white">Drop 01 — All 12 Pieces</Link></li>
+              <li><Link href="/shop?category=men" className="hover:text-white">Men&apos;s Edit</Link></li>
               <li><Link href="/shop?category=women" className="hover:text-white">Women&apos;s Edit</Link></li>
               <li><Link href="/shop?category=unisex" className="hover:text-white">Unisex Heavyweights</Link></li>
               <li>
@@ -326,10 +306,9 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
               Client Care · Pakistan
             </h3>
             <ul className="mt-4 space-y-2.5 text-xs text-[#A3A19A]">
-              <li><Link href="/track" className="hover:text-white">Track Your Parcel (TCS / PostEx)</Link></li>
-              <li><Link href="/shipping" className="hover:text-white">City Delivery & 14-Day Exchange</Link></li>
-              <li><Link href="/about" className="hover:text-white">China Sourcing Transparency</Link></li>
-              <li><Link href="/admin" className="hover:text-white">Founder Operations Portal ↗</Link></li>
+              <li><Link href="/track" className="hover:text-white">Track Your Order Live</Link></li>
+              <li><Link href="/shipping" className="hover:text-white">Delivery, COD &amp; 14-Day Exchange</Link></li>
+              <li><Link href="/about" className="hover:text-white">Our Craft &amp; Direct Sourcing</Link></li>
               <li className="pt-1 text-[#7D7B74]">{BRAND.whatsappDisplay} · {BRAND.email}</li>
             </ul>
           </div>
@@ -339,7 +318,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
               Drop 02 Early Access
             </h3>
             <p className="mt-4 text-xs leading-relaxed text-[#A3A19A]">
-              Enter your email or Pakistani WhatsApp number for early drop alerts & instant 10% off (<span className="font-mono text-white">ALQASMI10</span>).
+              Join with your email or Pakistani WhatsApp number for early drop alerts &amp; instant 10% off (<span className="font-mono text-white">FALCON10</span>).
             </p>
             <form onSubmit={handleNewsletter} className="mt-4 flex">
               <input
@@ -371,14 +350,14 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
         </div>
 
         <div className="border-t border-[#242422] px-4 py-5 text-center text-[11px] text-[#7D7B74]">
-          © {new Date().getFullYear()} ALQASMI Apparel Studio Pakistan. Karachi · Lahore · Islamabad · Nationwide Delivery.
+          © {new Date().getFullYear()} PARAGON FALCON Apparel Pakistan. Karachi · Lahore · Islamabad · Nationwide Delivery.
         </div>
       </footer>
 
-      {/* Floating WhatsApp Instant Support Button */}
+      {/* Floating WhatsApp Concierge Pill */}
       <a
         href={buildWhatsAppUrl(
-          "Salam ALQASMI team! I'd like help choosing my size / placing an order."
+          "Salam Paragon Falcon! I'd like help choosing my size or placing an order."
         )}
         target="_blank"
         rel="noreferrer"
@@ -395,11 +374,9 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
           <div className="fixed inset-0 bg-black/45 backdrop-blur-[1px]" onClick={closeCart} />
           <aside className="relative z-10 flex h-full w-full max-w-md flex-col bg-[#FAFAF8] shadow-2xl">
             <div className="flex items-center justify-between border-b border-[#E5E2DA] px-6 py-5">
-              <div>
-                <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-[#111111]">
-                  Shopping Bag ({itemCount})
-                </h2>
-              </div>
+              <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-[#111111]">
+                Shopping Bag ({itemCount})
+              </h2>
               <button
                 type="button"
                 onClick={closeCart}
@@ -410,12 +387,11 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
               </button>
             </div>
 
-            {/* Free Shipping Meter */}
             <div className="border-b border-[#E5E2DA] bg-[#F3F2EE] px-6 py-3">
               <p className="text-[11px] text-[#111111]">
                 {freeShippingRemaining === 0 ? (
                   <span className="font-medium text-[#0F5132]">
-                    ✓ Unlocked Free Nationwide Express Delivery (TCS / PostEx)
+                    ✓ Unlocked Free Nationwide Delivery
                   </span>
                 ) : (
                   <>
@@ -431,14 +407,13 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
               </div>
             </div>
 
-            {/* Cart Items */}
             <div className="flex-1 overflow-y-auto px-6 py-5">
               {items.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center text-center">
                   <ShoppingBag className="h-8 w-8 text-[#B5B2A8]" />
                   <p className="mt-4 font-serif text-2xl text-[#111111]">Your bag is empty</p>
                   <p className="mt-1 text-xs text-[#5C5B56]">
-                    Explore Drop 01 heavyweight tees, 420gsm hoodies, and wide-leg cargos.
+                    Explore Drop 01 shackets, 450gsm hoodies, wide trousers, and penny loafers.
                   </p>
                   <Link
                     href="/shop"
@@ -519,7 +494,6 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
               )}
             </div>
 
-            {/* Cart Footer */}
             {items.length > 0 && (
               <div className="border-t border-[#E5E2DA] bg-white p-6">
                 <div className="flex items-center justify-between text-sm">
@@ -529,7 +503,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
                   </span>
                 </div>
                 <p className="mt-1 text-[11px] text-[#7D7B74]">
-                  Student codes (15%) & COD / JazzCash / EasyPaisa available at checkout.
+                  Student codes (15%), COD, JazzCash &amp; EasyPaisa available at checkout.
                 </p>
 
                 <Link
@@ -543,7 +517,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
 
                 <a
                   href={buildWhatsAppUrl(
-                    `Salam ALQASMI! I'd like to order:\n${items
+                    `Salam Paragon Falcon! I'd like to order:\n${items
                       .map((i) => `- ${i.name} (${i.color}, Size ${i.size}) x${i.qty} = ${formatPKR(i.pricePkr * i.qty)}`)
                       .join("\n")}\nTotal: ${formatPKR(subtotal)}`
                   )}
@@ -551,7 +525,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
                   rel="noreferrer"
                   className="mt-2.5 flex w-full items-center justify-center gap-2 border border-[#111111] py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-[#111111] transition-colors hover:bg-[#F3F2EE]"
                 >
-                  <MessageCircle className="h-3.5 w-3.5" />
+                  <MessageCircle className="h-3.5 w-3.5 text-[#0F5132]" />
                   Order Quickly via WhatsApp
                 </a>
               </div>
@@ -560,7 +534,6 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      {/* Student Pass Modal */}
       <StudentPassModal
         open={studentModalOpen}
         onClose={() => setStudentModalOpen(false)}

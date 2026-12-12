@@ -38,14 +38,14 @@ export function AdminSuppliersClient({ initialSuppliers }: { initialSuppliers: S
   const rfqText = useMemo(() => {
     return `Hello Team,
 
-We are ALQASMI Apparel Studio (Karachi, Pakistan) — an online minimalist streetwear label launching our Autumn/Winter Drop 01 across Karachi, Lahore, and Islamabad.
+We are PARAGON FALCON Apparel Studio (Karachi, Pakistan) — an online minimalist streetwear label launching our Autumn/Winter Drop 01 across Karachi, Lahore, and Islamabad.
 
 We are sourcing a direct ${rfqHub} factory partner for:
 • Product: ${rfqProduct}
 • Initial Test Order: ${rfqQty} pcs (split across S / M / L / XL, 2 colorways)
 • Repeat Volume: 300–500 pcs/month after successful test sell-through
 • Target EXW / FOB Price: ¥${rfqTargetCny} CNY/pc (please share tiered pricing for 100 / 200 / 500 pcs)
-${rfqCustomTags ? "• Custom Branding: Woven ALQASMI neck label + satin care tag + frosted zip poly bag" : "• Blank / Private Label ready"}
+${rfqCustomTags ? "• Custom Branding: Woven PARAGON FALCON neck label + satin care tag + frosted zip poly bag" : "• Blank / Private Label ready"}
 
 Please reply with:
 1. Fabric GSM specification & real close-up stitching photos/videos
@@ -54,7 +54,7 @@ Please reply with:
 4. Alibaba Trade Assurance / 1688 factory catalog link
 
 Thank you,
-Founder — ALQASMI Apparel Studio (Pakistan)`;
+Founder — PARAGON FALCON Apparel Studio (Pakistan)`;
   }, [rfqProduct, rfqHub, rfqQty, rfqTargetCny, rfqCustomTags]);
 
   const copyRfq = () => {
@@ -276,7 +276,7 @@ Founder — ALQASMI Apparel Studio (Pakistan)`;
                 checked={rfqCustomTags}
                 onChange={(e) => setRfqCustomTags(e.target.checked)}
               />
-              Include custom ALQASMI woven neck tags &amp; frosted bag
+              Include custom PARAGON FALCON woven neck tags &amp; frosted bag
             </label>
           </div>
 

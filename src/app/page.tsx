@@ -24,28 +24,28 @@ export default function HomePage() {
   const lookbookReels = [
     {
       title: "Espresso Corduroy Shacket",
-      tag: "@alqasmi.pk · 37% under Lama",
+      tag: "@paragonfalcon.pk · Autumn Edit",
       image: "/images/prod-corduroy-shacket.jpg",
       slug: "espresso-corduroy-shacket",
       caption: "Wide-Wale Corduroy Shacket — Rs 5,950",
     },
     {
       title: "Chunky Leather Penny Loafers",
-      tag: "@alqasmi.pk · 46% under Lama",
+      tag: "@paragonfalcon.pk · Footwear Icon",
       image: "/images/prod-penny-loafers.jpg",
       slug: "monolith-chunky-penny-loafers",
       caption: "Monolith Penny Loafers — Rs 6,450",
     },
     {
       title: "Obsidian Commuter Tote",
-      tag: "@alqasmi.pk · 48% under Lama",
+      tag: "@paragonfalcon.pk · Daily Carry",
       image: "/images/prod-minimal-tote.jpg",
       slug: "obsidian-commuter-tote-bag",
       caption: "Structured Pebbled Tote — Rs 6,250",
     },
     {
       title: "Taupe Pleated Wide Trousers",
-      tag: "@alqasmi.pk · 41% under Lama",
+      tag: "@paragonfalcon.pk · Tailored Drape",
       image: "/images/prod-pleated-trousers.jpg",
       slug: "taupe-pleated-wide-trousers",
       caption: "Double-Pleated Wide Trousers — Rs 6,450",
@@ -60,7 +60,7 @@ export default function HomePage() {
           <div className="relative min-h-[76vh] w-full lg:min-h-[82vh]">
             <img
               src="/images/hero-campaign.jpg"
-              alt="ALQASMI Drop 01 Autumn Winter Campaign"
+              alt="Paragon Falcon Drop 01 Autumn Winter Campaign"
               className="absolute inset-0 h-full w-full object-cover object-[center_15%]"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#111111]/75 via-[#111111]/35 to-transparent" />
@@ -76,7 +76,7 @@ export default function HomePage() {
                   Honest Price.
                 </h1>
                 <p className="mt-5 max-w-md text-sm leading-relaxed text-[#E5E2DA]">
-                  Lama-inspired contemporary high-street silhouettes sourced directly from audited Chinese mills and shipped straight to your doorstep across Pakistan — 25–48% below mall retail.
+                  Architectural contemporary high-street silhouettes crafted in heavyweight fabrics and shipped straight to your doorstep across Pakistan — up to 40% below mall retail.
                 </p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -91,7 +91,7 @@ export default function HomePage() {
                     href="/about"
                     className="inline-flex items-center gap-2 border border-white/60 bg-black/20 px-6 py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-[#111111]"
                   >
-                    Direct Sourcing Story
+                    Our Sourcing Story
                   </Link>
                 </div>
 
@@ -106,29 +106,29 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Why ALQASMI Pillars — Attacking High-Street Weaknesses */}
+      {/* Value Pillars — Consistent Savings Messaging */}
       <section className="border-b border-[#E5E2DA] bg-white">
         <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-[#E5E2DA] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
           {[
             {
               icon: Sparkles,
-              title: "15–24% Below Mall Retail",
-              desc: "Zero flagship mall rent or middlemen — direct factory runs passed straight to you.",
+              title: "Up to 40% Below Mall Retail",
+              desc: "Luxury quality at direct-to-consumer pricing — zero flagship mall rent or middleman markups.",
             },
             {
               icon: Truck,
-              title: "24–48 Hr Priority Dispatch",
-              desc: "Same-day Karachi & overnight PostEx/TCS delivery to Lahore and Islamabad.",
+              title: "Nationwide Tracked Delivery",
+              desc: "Free tracked doorstep delivery across Karachi, Lahore, Islamabad & nationwide above Rs 5,000.",
             },
             {
               icon: RefreshCw,
               title: "14-Day WhatsApp Exchange",
-              desc: "Instant size swaps over WhatsApp with doorstep rider pickup across major cities.",
+              desc: "Unsure on fit? Instant sizing advice & hassle-free 14-day exchanges via WhatsApp Concierge.",
             },
             {
               icon: ShieldCheck,
-              title: "420gsm & 260gsm Verified",
-              desc: "Pre-shrunk combed cotton & enzyme-washed denim tested for Pakistani weather.",
+              title: "COD & Local Online Pay",
+              desc: "Pay on delivery (COD) or enjoy Rs 200 instant off with JazzCash, EasyPaisa & Bank Transfer.",
             },
           ].map((item) => (
             <div key={item.title} className="flex items-start gap-3.5 px-6 py-7">
@@ -149,7 +149,7 @@ export default function HomePage() {
         <div className="mb-10 flex flex-col items-start justify-between gap-4 border-b border-[#E5E2DA] pb-6 sm:flex-row sm:items-end">
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#5C5B56]">
-              Curated High-Street Edit · 12 Direct-Sourced Silhouettes
+              Curated High-Street Edit · 12 Signature Silhouettes
             </p>
             <h2 className="mt-2 font-serif text-4xl font-medium tracking-tight text-[#111111]">
               Drop 01 Collection
@@ -189,19 +189,19 @@ export default function HomePage() {
             {[
               {
                 label: "Men's Edit",
-                sub: "Denim Jackets · Oversize Tees · Knit Polos",
+                sub: "Corduroy Shackets · Denim Jackets · Knit Polos",
                 href: "/shop?category=men",
-                image: "/images/prod-denim-jacket.jpg",
+                image: "/images/prod-corduroy-shacket.jpg",
               },
               {
                 label: "Women's Edit",
-                sub: "Fisherman Knits · Unisex Boxy Fleece & Cargos",
+                sub: "Pleated Trousers · Fisherman Knits · Structured Totes",
                 href: "/shop?category=women",
                 image: "/images/prod-knit-sweater.jpg",
               },
               {
                 label: "Unisex Heavyweights",
-                sub: "420gsm Hoodies · 260gsm Graphic Tees · Wide Cargos",
+                sub: "450gsm Hoodies · 240gsm Graphic Tees · Penny Loafers",
                 href: "/shop?category=unisex",
                 image: "/images/prod-boxy-hoodie.jpg",
               },
@@ -232,18 +232,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Radical China→Pakistan Direct Sourcing Transparency */}
+      {/* Craft, Packaging & Direct-To-Consumer Transparency */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#0F5132]">
-              Direct-From-Mill Transparency
+              Our Craft · Direct-To-Consumer
             </p>
             <h2 className="mt-3 font-serif text-4xl font-medium leading-tight text-[#111111]">
-              Same Specialist Mills. Zero Mall Tax.
+              Luxury Tailoring. Zero Mall Markup.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#5C5B56]">
-              Most Pakistani high-street labels import from the exact same Guangdong &amp; Zhejiang apparel hubs — then add 45% in flagship mall overhead. ALQASMI operates digital-first out of our Karachi hub, publishing every mill city and fabric GSM openly.
+              Paragon Falcon partners directly with specialist textile, knitwear, and footwear mills — eliminating retail middlemen and flagship mall overhead so every piece reaches you up to 40% below mall retail.
             </p>
 
             <div className="mt-6 space-y-3 border-t border-[#E5E2DA] pt-6">
@@ -255,9 +255,6 @@ export default function HomePage() {
                     </span>
                     <span className="ml-2 text-[#5C5B56]">{hub.specialty}</span>
                   </div>
-                  <span className="shrink-0 font-mono text-[11px] text-[#8E8C84]">
-                    {hub.avgLeadDays}
-                  </span>
                 </div>
               ))}
             </div>
@@ -266,7 +263,7 @@ export default function HomePage() {
               href="/about"
               className="mt-8 inline-flex items-center gap-2 border border-[#111111] px-6 py-3 text-xs font-medium uppercase tracking-[0.18em] text-[#111111] transition-colors hover:bg-[#111111] hover:text-white"
             >
-              See Cost Breakdown
+              Explore Our Craft
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -274,27 +271,27 @@ export default function HomePage() {
           <div className="lg:col-span-7">
             <div className="relative overflow-hidden border border-[#E5E2DA] bg-[#F3F2EE]">
               <img
-                src="/images/about-atelier.jpg"
-                alt="ALQASMI Sourcing & Fabric Atelier"
-                className="aspect-[16/10] w-full object-cover"
+                src="/images/brand-woven-label.jpg"
+                alt="Paragon Falcon Woven Collar Label Detail"
+                className="aspect-[16/9] w-full object-cover"
               />
               <div className="grid grid-cols-3 divide-x divide-[#E5E2DA] border-t border-[#E5E2DA] bg-white text-center">
                 <div className="px-3 py-5">
-                  <p className="font-mono text-xl font-semibold text-[#111111]">5 Mills</p>
+                  <p className="font-mono text-xl font-semibold text-[#111111]">240–450g</p>
                   <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-[#5C5B56]">
-                    China Specialists
+                    Heavyweight Fabrics
                   </p>
                 </div>
                 <div className="px-3 py-5">
-                  <p className="font-mono text-xl font-semibold text-[#0F5132]">−22%</p>
+                  <p className="font-mono text-xl font-semibold text-[#0F5132]">Up to 40%</p>
                   <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-[#5C5B56]">
-                    Avg. Savings vs Mall
+                    Below Mall Retail
                   </p>
                 </div>
                 <div className="px-3 py-5">
-                  <p className="font-mono text-xl font-semibold text-[#111111]">24–48h</p>
+                  <p className="font-mono text-xl font-semibold text-[#111111]">14 Days</p>
                   <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-[#5C5B56]">
-                    KHI / LHE / ISB Delivery
+                    WhatsApp Exchange
                   </p>
                 </div>
               </div>
@@ -306,13 +303,13 @@ export default function HomePage() {
       {/* Student Pass Banner */}
       <HomeStudentBanner />
 
-      {/* Instagram Reels / Lookbook Community */}
+      {/* Instagram Lookbook Community */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <div className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-[#5C5B56]">
               <Instagram className="h-3.5 w-3.5" />
-              <span>{BRAND.instagramHandle} · Reels &amp; Lookbook</span>
+              <span>{BRAND.instagramHandle} · Lookbook</span>
             </div>
             <h2 className="mt-2 font-serif text-4xl font-medium tracking-tight text-[#111111]">
               Styled Across Pakistan

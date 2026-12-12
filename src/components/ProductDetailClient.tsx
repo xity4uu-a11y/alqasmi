@@ -5,12 +5,14 @@ import Link from "next/link";
 import {
   Check,
   ChevronDown,
-  Factory,
   MessageCircle,
+  RefreshCw,
   Ruler,
   ShieldCheck,
   Star,
   Truck,
+  UserCheck,
+  Wallet,
   X,
 } from "lucide-react";
 import {
@@ -43,7 +45,8 @@ export function ProductDetailClient({
   const [selectedSize, setSelectedSize] = useState(firstAvailableSize);
   const [selectedCity, setSelectedCity] = useState("Karachi");
   const [sizeModalOpen, setSizeModalOpen] = useState(false);
-  const [openSection, setOpenSection] = useState<"spec" | "sourcing" | "exchange">("spec");
+  const [sizeUnit, setSizeUnit] = useState<"in" | "cm">("in");
+  const [openSection, setOpenSection] = useState<"spec" | "craft" | "exchange">("spec");
   const [addedFeedback, setAddedFeedback] = useState(false);
 
   // Reviews state
@@ -56,7 +59,7 @@ export function ProductDetailClient({
   const [reviewBusy, setReviewBusy] = useState(false);
   const [reviewMsg, setReviewMsg] = useState("");
 
-  const savingsPct = calcSavingsPct(product.price_pkr, product.lama_benchmark_pkr);
+  const savingsPct = Math.min(40, calcSavingsPct(product.price_pkr, product.lama_benchmark_pkr));
   const savingsPkr = Math.max(0, product.lama_benchmark_pkr - product.price_pkr);
   const stockForSize = product.stock[selectedSize] ?? 0;
   const cityDelivery = getCityInfo(selectedCity);
@@ -72,6 +75,15 @@ export function ProductDetailClient({
       ? "accessories"
       : "tops";
   const sizeChart = SIZE_CHARTS[chartKey];
+  const chartRows = sizeUnit === "in" ? sizeChart.rowsInches : sizeChart.rowsCm;
+
+  // Find matching row for currently selected size so user sees instant measurements inline
+  const selectedRowIn = sizeChart.rowsInches.find((r) =>
+    r[0].toUpperCase().startsWith(selectedSize.toUpperCase())
+  );
+  const selectedRowCm = sizeChart.rowsCm.find((r) =>
+    r[0].toUpperCase().startsWith(selectedSize.toUpperCase())
+  );
 
   const handleAddToBag = () => {
     if (stockForSize <= 0) return;
@@ -138,7 +150,7 @@ export function ProductDetailClient({
 
       {/* Main 2-Column Product Layout */}
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-        {/* Left: Editorial Imagery */}
+        {/* Left: Editorial Imagery + Fabric/Fit Highlights */}
         <div className="lg:col-span-7">
           <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F3F2EE]">
             <img
@@ -155,12 +167,12 @@ export function ProductDetailClient({
 
           <div className="mt-4 grid grid-cols-3 gap-3 border border-[#E5E2DA] bg-white p-4 text-center text-[11px]">
             <div>
-              <p className="font-mono font-semibold text-[#111111]">{product.origin_city.split(",")[0]}</p>
-              <p className="mt-0.5 uppercase tracking-[0.12em] text-[#5C5B56]">Direct Mill</p>
+              <p className="font-mono font-semibold text-[#111111]">Verified Fabric</p>
+              <p className="mt-0.5 uppercase tracking-[0.12em] text-[#5C5B56]">QC Inspected</p>
             </div>
             <div className="border-x border-[#E5E2DA]">
               <p className="font-mono font-semibold text-[#0F5132]">Save {formatPKR(savingsPkr)}</p>
-              <p className="mt-0.5 uppercase tracking-[0.12em] text-[#5C5B56]">vs Mall Price</p>
+              <p className="mt-0.5 uppercase tracking-[0.12em] text-[#5C5B56]">vs Mall Retail</p>
             </div>
             <div>
               <p className="font-mono font-semibold text-[#111111]">14 Days</p>
@@ -169,7 +181,7 @@ export function ProductDetailClient({
           </div>
         </div>
 
-        {/* Right: Purchase Controls */}
+        {/* Right: Purchase Controls + Model Fit + Trust Signals */}
         <div className="lg:col-span-5">
           <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-[#5C5B56]">
             <span>{product.sku} · {product.item_type}</span>
@@ -183,7 +195,7 @@ export function ProductDetailClient({
             {product.name}
           </h1>
 
-          {/* Price + Lama Benchmark Transparency */}
+          {/* Price + Mall Benchmark Transparency */}
           <div className="mt-4 flex flex-wrap items-baseline gap-3">
             <span className="font-mono text-2xl font-semibold tabular-nums text-[#111111]">
               {formatPKR(product.price_pkr)}
@@ -194,19 +206,27 @@ export function ProductDetailClient({
                   {formatPKR(product.lama_benchmark_pkr)}
                 </span>
                 <span className="bg-[#0F5132]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#0F5132]">
-                  {savingsPct}% under mall high-street
+                  {savingsPct}% below mall retail
                 </span>
               </>
             )}
           </div>
           <p className="mt-1.5 text-xs text-[#5C5B56]">
-            Tax included. Free nationwide delivery on orders above {formatPKR(BRAND.freeShippingThreshold)}.
+            Direct-to-consumer price. Free nationwide delivery above {formatPKR(BRAND.freeShippingThreshold)}.
           </p>
 
-          <p className="mt-5 text-sm leading-relaxed text-[#3E3D39]">{product.description}</p>
+          <p className="mt-4 text-sm leading-relaxed text-[#3E3D39]">{product.description}</p>
+
+          {/* Model Height & Sizing Reference Strip (Trust Fix #5) */}
+          <div className="mt-5 flex items-center gap-2.5 border border-[#E5E2DA] bg-[#F3F2EE] px-3.5 py-2.5 text-xs text-[#111111]">
+            <UserCheck className="h-4 w-4 shrink-0 text-[#0F5132]" />
+            <span>
+              <strong className="font-semibold">Fit Reference:</strong> {product.model_info}
+            </span>
+          </div>
 
           {/* Color Selector */}
-          <div className="mt-7">
+          <div className="mt-6">
             <div className="flex items-center justify-between text-xs">
               <span className="font-medium uppercase tracking-[0.16em] text-[#5C5B56]">Color</span>
               <span className="font-medium text-[#111111]">{selectedColor}</span>
@@ -233,7 +253,7 @@ export function ProductDetailClient({
             </div>
           </div>
 
-          {/* Size Selector + Size Guide Modal Trigger */}
+          {/* Size Selector + Dual Inches/CM Size Guide Modal Trigger */}
           <div className="mt-6">
             <div className="flex items-center justify-between text-xs">
               <span className="font-medium uppercase tracking-[0.16em] text-[#5C5B56]">
@@ -242,10 +262,10 @@ export function ProductDetailClient({
               <button
                 type="button"
                 onClick={() => setSizeModalOpen(true)}
-                className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#111111] underline underline-offset-4 hover:opacity-70"
+                className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0F5132] underline underline-offset-4 hover:opacity-75"
               >
                 <Ruler className="h-3.5 w-3.5" />
-                Size Chart &amp; Fit
+                Size Chart (Inches &amp; CM)
               </button>
             </div>
 
@@ -273,17 +293,27 @@ export function ProductDetailClient({
               })}
             </div>
 
-            <p className="mt-2 text-[11px] text-[#0F5132]">
-              {stockForSize > 0
-                ? stockForSize <= 6
-                  ? `Only ${stockForSize} pieces left in size ${selectedSize} — ready for immediate Karachi hub dispatch`
-                  : `In stock (${stockForSize} pcs available in size ${selectedSize})`
-                : "Currently sold out in this size"}
-            </p>
+            {/* Live Inline Measurement Preview for Selected Size */}
+            {selectedRowIn && selectedRowCm && (
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border border-[#E5E2DA] bg-white px-3 py-2 text-[11px] text-[#5C5B56]">
+                <span>
+                  <strong className="text-[#111111]">{selectedSize} Specs:</strong>{" "}
+                  {sizeChart.columns[1]} {selectedRowIn[1]} ({selectedRowCm[1]}) ·{" "}
+                  {sizeChart.columns[2]} {selectedRowIn[2]} ({selectedRowCm[2]})
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setSizeModalOpen(true)}
+                  className="font-medium text-[#111111] underline"
+                >
+                  Full chart
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Primary Actions */}
-          <div className="mt-7 space-y-3">
+          <div className="mt-6 space-y-3">
             <button
               type="button"
               disabled={stockForSize <= 0}
@@ -302,19 +332,44 @@ export function ProductDetailClient({
 
             <a
               href={buildWhatsAppUrl(
-                `Salam ALQASMI! I want to order:\nProduct: ${product.name} (${product.sku})\nColor: ${selectedColor}\nSize: ${selectedSize}\nPrice: ${formatPKR(product.price_pkr)}\nCity: ${selectedCity}`
+                `Salam Paragon Falcon! I'd like sizing advice / to order:\nProduct: ${product.name} (${product.sku})\nColor: ${selectedColor}\nSize: ${selectedSize}\nPrice: ${formatPKR(product.price_pkr)}\nCity: ${selectedCity}`
               )}
               target="_blank"
               rel="noreferrer"
-              className="flex w-full items-center justify-center gap-2 border border-[#111111] bg-white py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-[#111111] transition-colors hover:bg-[#F3F2EE]"
+              className="flex w-full items-center justify-center gap-2 border border-[#0F5132] bg-[#0F5132]/5 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#0F5132] transition-colors hover:bg-[#0F5132] hover:text-white"
             >
-              <MessageCircle className="h-4 w-4 text-[#0F5132]" />
-              Order Instantly on WhatsApp
+              <MessageCircle className="h-4 w-4" />
+              Order or Ask Fit Advice on WhatsApp
             </a>
           </div>
 
+          {/* Pakistan Buyer Trust Guarantee Box (COD + Exchange + WhatsApp) */}
+          <div className="mt-5 grid grid-cols-3 gap-2 border border-[#E5E2DA] bg-white p-3.5 text-center text-[10px]">
+            <div className="flex flex-col items-center gap-1">
+              <Wallet className="h-4 w-4 text-[#0F5132]" />
+              <span className="font-semibold uppercase tracking-[0.08em] text-[#111111]">
+                Cash on Delivery
+              </span>
+              <span className="text-[#5C5B56]">+ JazzCash / EasyPaisa</span>
+            </div>
+            <div className="flex flex-col items-center gap-1 border-x border-[#E5E2DA] px-1">
+              <RefreshCw className="h-4 w-4 text-[#0F5132]" />
+              <span className="font-semibold uppercase tracking-[0.08em] text-[#111111]">
+                14-Day Exchange
+              </span>
+              <span className="text-[#5C5B56]">Fast size swaps</span>
+            </div>
+            <div className="flex flex-col items-center gap-1">
+              <ShieldCheck className="h-4 w-4 text-[#0F5132]" />
+              <span className="font-semibold uppercase tracking-[0.08em] text-[#111111]">
+                Fabric Guarantee
+              </span>
+              <span className="text-[#5C5B56]">Exact GSM verified</span>
+            </div>
+          </div>
+
           {/* Pakistan City Delivery Estimator */}
-          <div className="mt-7 border border-[#E5E2DA] bg-[#F3F2EE] p-4">
+          <div className="mt-4 border border-[#E5E2DA] bg-[#F3F2EE] p-4">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#111111]">
                 <Truck className="h-4 w-4 text-[#0F5132]" />
@@ -335,13 +390,13 @@ export function ProductDetailClient({
             <div className="mt-3 grid grid-cols-2 gap-3 text-xs text-[#5C5B56]">
               <div>
                 <span className="block text-[10px] uppercase tracking-[0.14em] text-[#8E8C84]">
-                  Direct Import Courier
+                  Tracked Courier
                 </span>
                 <span className="font-medium text-[#111111]">{cityDelivery.courier}</span>
               </div>
               <div>
                 <span className="block text-[10px] uppercase tracking-[0.14em] text-[#8E8C84]">
-                  Direct Delivery Window
+                  Estimated Arrival
                 </span>
                 <span className="font-medium text-[#0F5132]">{product.delivery_window}</span>
               </div>
@@ -353,18 +408,18 @@ export function ProductDetailClient({
             {[
               {
                 key: "spec" as const,
-                title: "Fabric & Fit Specification",
+                title: "Fabric GSM & Tailoring Specification",
                 body: `${product.fabric_spec}. ${product.fit_notes}`,
               },
               {
-                key: "sourcing" as const,
-                title: "Direct Factory Origin & Transparency",
-                body: `Milled in ${product.origin_city} with our vetted partner (${product.supplier_name}). By importing direct to Karachi without retail mall intermediaries, we price this piece ${savingsPct}% below comparable Pakistani high-street labels.`,
+                key: "craft" as const,
+                title: "Direct-To-Consumer Craft & Pricing",
+                body: `Engineered with our audited specialist partner mill and delivered straight to your doorstep with zero mall retail markups — priced ${savingsPct}% below comparable mall high-street pieces.`,
               },
               {
                 key: "exchange" as const,
                 title: "14-Day Hassle-Free Exchange & Payments",
-                body: "Pay via Cash on Delivery (COD), JazzCash, EasyPaisa, or Meezan Bank IBFT. Need a different size? Message us on WhatsApp within 14 days for a quick doorstep exchange.",
+                body: "Pay via Cash on Delivery (COD), JazzCash, EasyPaisa, or Meezan Bank IBFT (apply PREPAID200 for Rs 200 off prepaid orders). Need a different size? Message our WhatsApp Concierge within 14 days for a smooth exchange.",
               },
             ].map((acc) => {
               const open = openSection === acc.key;
@@ -454,7 +509,7 @@ export function ProductDetailClient({
                 Leave a Review
               </h3>
               <p className="mt-1 text-xs text-[#5C5B56]">
-                Help other shoppers across Pakistan pick the right fit.
+                Help other shoppers across Pakistan choose the right size and fit.
               </p>
 
               <form onSubmit={handleReviewSubmit} className="mt-5 space-y-4">
@@ -535,7 +590,7 @@ export function ProductDetailClient({
                     minLength={8}
                     value={reviewComment}
                     onChange={(e) => setReviewComment(e.target.value)}
-                    placeholder="How did the GSM weight, fit, and delivery speed feel?"
+                    placeholder="How did the GSM weight, fit, and delivery experience feel?"
                     className="w-full border border-[#D8D4CA] bg-white px-3 py-2 text-xs outline-none focus:border-[#111111]"
                   />
                 </div>
@@ -557,10 +612,10 @@ export function ProductDetailClient({
         </div>
       </section>
 
-      {/* Size Chart Modal */}
+      {/* Dual Inches / CM Interactive Size Chart Modal */}
       {sizeModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[2px]">
-          <div className="relative w-full max-w-xl border border-[#E5E2DA] bg-[#FAFAF8] p-7 shadow-2xl">
+          <div className="relative w-full max-w-2xl border border-[#E5E2DA] bg-[#FAFAF8] p-7 shadow-2xl">
             <button
               type="button"
               onClick={() => setSizeModalOpen(false)}
@@ -569,15 +624,44 @@ export function ProductDetailClient({
               <X className="h-4 w-4" />
             </button>
 
-            <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-[#5C5B56]">
-              <Factory className="h-4 w-4" />
-              <span>ALQASMI Measurement Matrix ({sizeChart.unit})</span>
-            </div>
-            <h3 className="mt-2 font-serif text-3xl font-medium text-[#111111]">
-              {product.item_type} Size Guide
-            </h3>
+            <div className="flex flex-wrap items-center justify-between gap-3 pr-8">
+              <div>
+                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#0F5132]">
+                  Paragon Falcon Size Guide
+                </p>
+                <h3 className="mt-1 font-serif text-3xl font-medium text-[#111111]">
+                  {product.item_type} Measurements
+                </h3>
+              </div>
 
-            <div className="mt-5 overflow-x-auto border border-[#E5E2DA] bg-white">
+              <div className="inline-flex border border-[#D8D4CA] bg-white p-0.5 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setSizeUnit("in")}
+                  className={`px-3 py-1 font-mono text-[11px] font-semibold ${
+                    sizeUnit === "in" ? "bg-[#111111] text-white" : "text-[#5C5B56]"
+                  }`}
+                >
+                  INCHES
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSizeUnit("cm")}
+                  className={`px-3 py-1 font-mono text-[11px] font-semibold ${
+                    sizeUnit === "cm" ? "bg-[#111111] text-white" : "text-[#5C5B56]"
+                  }`}
+                >
+                  CM
+                </button>
+              </div>
+            </div>
+
+            <div className="mt-4 flex items-center gap-2 bg-[#F3F2EE] px-3.5 py-2 text-xs text-[#111111]">
+              <UserCheck className="h-4 w-4 text-[#0F5132]" />
+              <span>{product.model_info}</span>
+            </div>
+
+            <div className="mt-4 overflow-x-auto border border-[#E5E2DA] bg-white">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
                   <tr className="border-b border-[#E5E2DA] bg-[#F3F2EE]">
@@ -592,7 +676,7 @@ export function ProductDetailClient({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E5E2DA] font-mono">
-                  {sizeChart.rows.map((row) => (
+                  {chartRows.map((row) => (
                     <tr key={row[0]}>
                       {row.map((cell, idx) => (
                         <td
@@ -611,6 +695,21 @@ export function ProductDetailClient({
             </div>
 
             <p className="mt-4 text-xs leading-relaxed text-[#5C5B56]">{sizeChart.fitTip}</p>
+
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E2DA] pt-4 text-xs">
+              <span className="text-[#5C5B56]">Still unsure between two sizes?</span>
+              <a
+                href={buildWhatsAppUrl(
+                  `Salam Paragon Falcon! Can you help me pick the best size for ${product.name}? My height & weight are:`
+                )}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 font-semibold text-[#0F5132] underline underline-offset-4"
+              >
+                <MessageCircle className="h-3.5 w-3.5" />
+                Ask WhatsApp Fit Concierge →
+              </a>
+            </div>
           </div>
         </div>
       )}

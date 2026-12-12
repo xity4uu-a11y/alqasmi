@@ -9,7 +9,7 @@ import { useCart } from "./CartContext";
 export function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart();
   const [addedSize, setAddedSize] = useState<string | null>(null);
-  const savings = calcSavingsPct(product.price_pkr, product.lama_benchmark_pkr);
+  const savings = Math.min(40, calcSavingsPct(product.price_pkr, product.lama_benchmark_pkr));
   const defaultColor = product.colors[0]?.name || "Default";
   const totalStock = Object.values(product.stock).reduce((a, b) => a + b, 0);
 
@@ -37,11 +37,12 @@ export function ProductCard({ product }: { product: Product }) {
           <img
             src={product.images[0] || "/images/prod-graphic-tee.jpg"}
             alt={product.name}
+            loading="lazy"
             className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
         </Link>
 
-        {/* Top badges */}
+        {/* Clean Customer-Facing Badges Only */}
         <div className="pointer-events-none absolute left-3 top-3 flex flex-col gap-1.5">
           {product.badge && (
             <span className="inline-block bg-[#FAFAF8]/95 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-[#111111]">
@@ -102,10 +103,13 @@ export function ProductCard({ product }: { product: Product }) {
 
         <div className="flex items-center justify-between text-[11px] text-[#5C5B56]">
           <span className="uppercase tracking-[0.12em]">
-            {product.category} · {product.origin_city.split(",")[0]}
+            {product.category} · {product.item_type}
           </span>
           {product.lama_benchmark_pkr > product.price_pkr && (
-            <span className="font-mono text-[11px] text-[#8E8C84] line-through tabular-nums">
+            <span
+              className="font-mono text-[11px] text-[#8E8C84] line-through tabular-nums"
+              title="Comparable mall high-street retail"
+            >
               {formatPKR(product.lama_benchmark_pkr)}
             </span>
           )}

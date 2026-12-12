@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { BrandMark } from "./BrandMark";
 import {
   Calculator,
   ClipboardCheck,
@@ -53,11 +54,8 @@ export function AdminShell({
       <aside className="hidden w-64 shrink-0 flex-col justify-between bg-[#111111] text-[#E5E2DA] lg:flex">
         <div>
           <div className="border-b border-[#252522] px-6 py-6">
-            <Link
-              href="/admin"
-              className="font-serif text-2xl font-semibold tracking-[0.26em] text-white"
-            >
-              ALQASMI
+            <Link href="/admin">
+              <BrandMark variant="light" size="sm" />
             </Link>
             <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-[#8E8C84]">
               Founder Operations Hub

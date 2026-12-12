@@ -26,9 +26,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ALQASMI — Architectural Pakistani Streetwear",
+  title: "PARAGON FALCON — Contemporary Pakistani High-Street",
   description:
-    "Minimalist heavyweight streetwear engineered directly with specialist partner mills and delivered nationwide across Pakistan at 15–24% below mall retail.",
+    "Architectural contemporary high-street silhouettes crafted in heavyweight fabrics and shipped straight to your doorstep across Pakistan — up to 40% below mall retail.",
 };
 
 export default function RootLayout({

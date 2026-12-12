@@ -10,7 +10,7 @@ FX_USD_PKR = 280
 
 PRODUCTS = [
     {
-        "sku": "ALQ-DS-01",
+        "sku": "PF-01",
         "slug": "arch-heavyweight-graphic-tee",
         "name": "Arch 240gsm Heavyweight Graphic Tee",
         "category": "Unisex",
@@ -28,7 +28,7 @@ PRODUCTS = [
         "status": "Published",
     },
     {
-        "sku": "ALQ-DS-02",
+        "sku": "PF-02",
         "slug": "obsidian-450gsm-boxy-hoodie",
         "name": "Obsidian 450gsm Boxy Pullover Hoodie",
         "category": "Unisex",
@@ -46,7 +46,7 @@ PRODUCTS = [
         "status": "Published",
     },
     {
-        "sku": "ALQ-DS-03",
+        "sku": "PF-03",
         "slug": "sage-pigment-oversize-tee",
         "name": "Sage Pigment-Washed Oversize Tee",
         "category": "Men",
@@ -64,7 +64,7 @@ PRODUCTS = [
         "status": "Published",
     },
     {
-        "sku": "ALQ-DS-04",
+        "sku": "PF-04",
         "slug": "espresso-corduroy-shacket",
         "name": "Espresso Wide-Wale Corduroy Shacket",
         "category": "Men",
@@ -82,7 +82,7 @@ PRODUCTS = [
         "status": "Published",
     },
     {
-        "sku": "ALQ-DS-05",
+        "sku": "PF-05",
         "slug": "indigo-cropped-denim-jacket",
         "name": "Indigo Cropped Washed Denim Jacket",
         "category": "Men",
@@ -100,7 +100,7 @@ PRODUCTS = [
         "status": "Published",
     },
     {
-        "sku": "ALQ-DS-06",
+        "sku": "PF-06",
         "slug": "wide-leg-utility-cargo-trousers",
         "name": "Matte Wide-Leg Utility Cargo Trousers",
         "category": "Unisex",
@@ -118,7 +118,7 @@ PRODUCTS = [
         "status": "Published",
     },
     {
-        "sku": "ALQ-DS-07",
+        "sku": "PF-07",
         "slug": "taupe-pleated-wide-trousers",
         "name": "Taupe Double-Pleated Wide Trousers",
         "category": "Women",
@@ -136,7 +136,7 @@ PRODUCTS = [
         "status": "Published",
     },
     {
-        "sku": "ALQ-DS-08",
+        "sku": "PF-08",
         "slug": "ecru-fisherman-knit-sweater",
         "name": "Ecru Fisherman-Rib Knit Sweater",
         "category": "Women",
@@ -154,7 +154,7 @@ PRODUCTS = [
         "status": "Published",
     },
     {
-        "sku": "ALQ-DS-09",
+        "sku": "PF-09",
         "slug": "noir-open-collar-resort-polo",
         "name": "Noir Open-Collar Knit Resort Polo",
         "category": "Men",
@@ -172,7 +172,7 @@ PRODUCTS = [
         "status": "Published",
     },
     {
-        "sku": "ALQ-DS-10",
+        "sku": "PF-10",
         "slug": "obsidian-commuter-tote-bag",
         "name": "Obsidian Pebbled Commuter Tote Bag",
         "category": "Women",
@@ -190,7 +190,7 @@ PRODUCTS = [
         "status": "Published",
     },
     {
-        "sku": "ALQ-DS-11",
+        "sku": "PF-11",
         "slug": "monolith-chunky-penny-loafers",
         "name": "Monolith Chunky Leather Penny Loafers",
         "category": "Unisex",
@@ -208,7 +208,7 @@ PRODUCTS = [
         "status": "Published",
     },
     {
-        "sku": "ALQ-DS-12",
+        "sku": "PF-12",
         "slug": "monolith-brushed-twill-cap",
         "name": "Monolith Washed Twill 6-Panel Cap",
         "category": "Unisex",
@@ -229,13 +229,13 @@ PRODUCTS = [
 
 SAMPLE_ORDERS = [
     {
-        "order_no": "ALQ-2026-1001",
+        "order_no": "PF-2026-1001",
         "date": "2026-12-08",
         "customer": "Hamza Tariq",
         "phone": "+92 300 4192831",
         "address": "House 42-B, Street 9, DHA Phase 6",
         "city": "Karachi",
-        "sku": "ALQ-DS-04",
+        "sku": "PF-04",
         "item": "Espresso Wide-Wale Corduroy Shacket (L)",
         "qty": 1,
         "source_url": PRODUCTS[3]["source_url"],
@@ -247,13 +247,13 @@ SAMPLE_ORDERS = [
         "status": "Delivered",
     },
     {
-        "order_no": "ALQ-2026-1002",
+        "order_no": "PF-2026-1002",
         "date": "2026-12-09",
         "customer": "Areeba Khalid",
         "phone": "+92 321 8891244",
         "address": "18-K, Gulberg III",
         "city": "Lahore",
-        "sku": "ALQ-DS-10",
+        "sku": "PF-10",
         "item": "Obsidian Pebbled Commuter Tote Bag (OS)",
         "qty": 1,
         "source_url": PRODUCTS[9]["source_url"],
@@ -265,13 +265,13 @@ SAMPLE_ORDERS = [
         "status": "Shipped from China",
     },
     {
-        "order_no": "ALQ-2026-1003",
+        "order_no": "PF-2026-1003",
         "date": "2026-12-10",
         "customer": "Bilal Mansoor",
         "phone": "+92 333 5120987",
         "address": "House 11, Street 24, Sector F-7/2",
         "city": "Islamabad",
-        "sku": "ALQ-DS-11",
+        "sku": "PF-11",
         "item": "Monolith Chunky Leather Penny Loafers (EU 43)",
         "qty": 1,
         "source_url": PRODUCTS[10]["source_url"],
@@ -283,13 +283,13 @@ SAMPLE_ORDERS = [
         "status": "Ordered in China",
     },
     {
-        "order_no": "ALQ-2026-1004",
+        "order_no": "PF-2026-1004",
         "date": "2026-12-11",
         "customer": "Danyal Raza",
         "phone": "+92 301 7652390",
         "address": "210-B, Peoples Colony No. 1",
         "city": "Faisalabad",
-        "sku": "ALQ-DS-06",
+        "sku": "PF-06",
         "item": "Matte Wide-Leg Utility Cargo Trousers (M)",
         "qty": 1,
         "source_url": PRODUCTS[5]["source_url"],
@@ -301,13 +301,13 @@ SAMPLE_ORDERS = [
         "status": "Pending China Order",
     },
     {
-        "order_no": "ALQ-2026-1005",
+        "order_no": "PF-2026-1005",
         "date": "2026-12-12",
         "customer": "Zainab Malik",
         "phone": "+92 345 2219833",
         "address": "Flat 502, Creek Vista Tower C, DHA Phase 8",
         "city": "Karachi",
-        "sku": "ALQ-DS-07",
+        "sku": "PF-07",
         "item": "Taupe Double-Pleated Wide Trousers (S)",
         "qty": 1,
         "source_url": PRODUCTS[6]["source_url"],
@@ -325,7 +325,7 @@ def build_workbook(output_dir: str):
     os.makedirs(output_dir, exist_ok=True)
     wb = openpyxl.Workbook()
 
-    # Palette (ALQASMI High-Street Minimalist)
+    # Palette (PARAGON FALCON High-Street Minimalist)
     dark_fill = PatternFill("solid", fgColor="111111")
     sub_fill = PatternFill("solid", fgColor="F3F2EE")
     green_fill = PatternFill("solid", fgColor="E6F4EA")
@@ -354,7 +354,7 @@ def build_workbook(output_dir: str):
     ws1.views.sheetView[0].showGridLines = True
 
     ws1.merge_cells("A1:Q1")
-    ws1["A1"] = "ALQASMI — CHINA DROPSHIPPING MASTER CATALOG & MARGIN SHEET (LAMA RETAIL STYLE)"
+    ws1["A1"] = "PARAGON FALCON — CHINA DROPSHIPPING MASTER CATALOG & MARGIN SHEET (LAMA RETAIL STYLE)"
     ws1["A1"].fill = dark_fill
     ws1["A1"].font = title_font
     ws1["A1"].alignment = Alignment(horizontal="left", vertical="center", indent=1)
@@ -369,7 +369,7 @@ def build_workbook(output_dir: str):
     ws1["B2"].number_format = '#,##0.00'
     ws1.merge_cells("C2:Q2")
     ws1["C2"] = (
-        "Edit cell B2 (FX rate) or Column K (ALQASMI Selling Price PKR) and ALL profit margins & Lama savings auto-recalculate! "
+        "Edit cell B2 (FX rate) or Column K (PARAGON FALCON Selling Price PKR) and ALL profit margins & Lama savings auto-recalculate! "
         "Benchmarks verified live on pk.lamaretail.com; China links verified live on Made-in-China.com."
     )
     ws1["C2"].font = muted_font
@@ -378,7 +378,7 @@ def build_workbook(output_dir: str):
 
     headers1 = [
         "SKU",
-        "ALQASMI Product Name",
+        "PARAGON FALCON Product Name",
         "Category",
         "Lama Retail Style Match",
         "China Supplier & Platform",
@@ -387,7 +387,7 @@ def build_workbook(output_dir: str):
         "China Cost (PKR)",
         "Direct PK Shipping + Customs (PKR)",
         "Total Landed Cost (PKR)",
-        "ALQASMI Website Price (PKR)",
+        "PARAGON FALCON Website Price (PKR)",
         "Our Net Margin (PKR)",
         "Margin %",
         "Lama Retail Price (PKR)",
@@ -509,7 +509,7 @@ def build_workbook(output_dir: str):
     # ═══════════════════════════════════════════════════════════════════════
     ws2 = wb.create_sheet("Dropship_Orders_Queue")
     ws2.merge_cells("A1:P1")
-    ws2["A1"] = "ALQASMI — CUSTOMER ORDERS TO PLACE DIRECTLY IN CHINA (DROPSHIP FULFILLMENT QUEUE)"
+    ws2["A1"] = "PARAGON FALCON — CUSTOMER ORDERS TO PLACE DIRECTLY IN CHINA (DROPSHIP FULFILLMENT QUEUE)"
     ws2["A1"].fill = accent_fill
     ws2["A1"].font = title_font
     ws2["A1"].alignment = Alignment(horizontal="left", vertical="center", indent=1)
@@ -611,7 +611,7 @@ def build_workbook(output_dir: str):
     # ═══════════════════════════════════════════════════════════════════════
     ws3 = wb.create_sheet("Margin_Dashboard_SOP")
     ws3.merge_cells("A1:D1")
-    ws3["A1"] = "ALQASMI — DROPSHIPPING PROFIT SUMMARY & ORDER EXECUTION SOP"
+    ws3["A1"] = "PARAGON FALCON — DROPSHIPPING PROFIT SUMMARY & ORDER EXECUTION SOP"
     ws3["A1"].fill = dark_fill
     ws3["A1"].font = title_font
     ws3["A1"].alignment = Alignment(horizontal="left", vertical="center", indent=1)
@@ -620,7 +620,7 @@ def build_workbook(output_dir: str):
     kpis = [
         ("Total Sourced Lama-Style Products", f"=COUNTA(China_Products_Margins!A{start_row}:A{end_row})", "0"),
         ("Average China Landed Cost (PKR)", f"=AVERAGE(China_Products_Margins!J{start_row}:J{end_row})", '"Rs "#,##0'),
-        ("Average ALQASMI Selling Price (PKR)", f"=AVERAGE(China_Products_Margins!K{start_row}:K{end_row})", '"Rs "#,##0'),
+        ("Average PARAGON FALCON Selling Price (PKR)", f"=AVERAGE(China_Products_Margins!K{start_row}:K{end_row})", '"Rs "#,##0'),
         ("Average Net Profit Per Order (PKR)", f"=AVERAGE(China_Products_Margins!L{start_row}:L{end_row})", '"Rs "#,##0'),
         ("Average Net Profit Margin (%)", f"=AVERAGE(China_Products_Margins!M{start_row}:M{end_row})", "0.0%"),
         ("Average Customer Savings vs Lama Retail", f"=AVERAGE(China_Products_Margins!O{start_row}:O{end_row})", "0.0%"),
@@ -656,7 +656,7 @@ def build_workbook(output_dir: str):
     ws3.row_dimensions[sop_start].height = 26
 
     steps = [
-        ("Step 1 — Order Arrives on ALQASMI Website", "Customer buys on alqasmi.pk using JazzCash, EasyPaisa, Bank Transfer (IBFT), or Verified COD. Order immediately appears in /admin/orders."),
+        ("Step 1 — Order Arrives on PARAGON FALCON Website", "Customer buys on paragonfalcon.pk using JazzCash, EasyPaisa, Bank Transfer (IBFT), or Verified COD. Order immediately appears in /admin/orders."),
         ("Step 2 — Verify Payment / Confirm COD", "For prepaid orders verify TID; for COD orders confirm via WhatsApp (ask Rs 500 advance token or confirm phone to block fake COD before ordering from China)."),
         ("Step 3 — Open China Source Link & Copy Address", "In /admin/orders click 'Copy PK Address' and 'Open China Source Link' (Made-in-China MOQ 1-2 / CJdropshipping Sourcing Request / AliExpress)."),
         ("Step 4 — Place Order Directly to Customer's Pakistan Address", "Paste customer Name, Street Address, City, Postal Code, and +92 mobile number as shipping recipient. Pay China supplier using Sadapay/NayaPay/Payoneer/Wise USD card."),
@@ -682,7 +682,7 @@ def build_workbook(output_dir: str):
     ws3.column_dimensions["C"].width = 36
     ws3.column_dimensions["D"].width = 36
 
-    xlsx_path = os.path.join(output_dir, "ALQASMI-China-Dropshipping-Master-Sheet.xlsx")
+    xlsx_path = os.path.join(output_dir, "PARAGON-FALCON-China-Dropshipping-Master-Sheet.xlsx")
     wb.save(xlsx_path)
 
     # Also write clean UTF-8 CSVs for instant Google Sheets / Excel import
@@ -693,7 +693,7 @@ def build_workbook(output_dir: str):
             "SKU", "Product Name", "Category", "Lama Retail Style Match",
             "China Supplier", "Platform", "MOQ / Dropship Note",
             "China Cost (USD)", "China Cost (PKR @280)", "Direct PK Shipping+Customs (PKR)",
-            "Total Landed Cost (PKR)", "ALQASMI Website Price (PKR)",
+            "Total Landed Cost (PKR)", "PARAGON FALCON Website Price (PKR)",
             "Our Net Margin (PKR)", "Margin %", "Lama Retail Price (PKR)",
             "% Cheaper vs Lama", "China Source URL", "1-Click AliExpress Dropship Search"
         ])

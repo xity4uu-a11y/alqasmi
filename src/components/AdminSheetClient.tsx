@@ -109,7 +109,7 @@ export function AdminSheetClient({ initialProducts }: { initialProducts: Product
             <span>Master China Dropshipping Margin Sheet · 12 Verified Lama-Style SKUs</span>
           </div>
           <p className="mt-1 text-xs text-[#3E3D39]">
-            Edit any China cost, Pakistan shipping, or ALQASMI selling price below — margins recalculate live and publish straight to your website. Export as a 3-tab formula-powered Google Sheets workbook (`.xlsx`) anytime.
+            Edit any China cost, Pakistan shipping, or PARAGON FALCON selling price below — margins recalculate live and publish straight to your website. Export as a 3-tab formula-powered Google Sheets workbook (`.xlsx`) anytime.
           </p>
         </div>
 
@@ -392,7 +392,7 @@ export function AdminSheetClient({ initialProducts }: { initialProducts: Product
           sheets.new
         </a>{" "}
         → <em>File → Import → Upload</em> → drop{" "}
-        <code className="font-mono text-[#111111]">ALQASMI-China-Dropshipping-Master-Sheet.xlsx</code>.
+        <code className="font-mono text-[#111111]">PARAGON FALCON-China-Dropshipping-Master-Sheet.xlsx</code>.
         All 3 tabs, clickable China source links, and live margin formulas (`=K5-J5`, `=L5/K5`) remain 100% live inside Google Sheets!
         (Average USD cost across 12 items: {formatUSD(products.reduce((s, p) => s + p.unit_cost_usd, 0) / Math.max(1, products.length))}.)
       </div>

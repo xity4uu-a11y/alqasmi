@@ -58,6 +58,7 @@ export interface Product {
   moq_note: string;
   lama_style_match: string;
   delivery_window: string;
+  model_info: string;
   description: string;
   fabric_spec: string;
   fit_notes: string;

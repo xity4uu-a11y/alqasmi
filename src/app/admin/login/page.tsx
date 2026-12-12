@@ -52,10 +52,10 @@ export default function AdminLoginPage() {
         </div>
 
         <h1 className="mt-2 font-serif text-4xl font-medium tracking-tight text-[#111111]">
-          ALQASMI Ops Hub
+          Paragon Falcon Ops
         </h1>
         <p className="mt-2 text-xs leading-relaxed text-[#5C5B56]">
-          Manage live Pakistan COD/JazzCash orders, inventory stock, China landed-cost margins, Alibaba/1688 suppliers, and your 90-day launch plan.
+          Private Founder Portal — manage live Pakistan orders, China margin sheet, Meta Ads kit, suppliers, and deployment readiness.
         </p>
 
         <form onSubmit={handleLogin} className="mt-7 space-y-4">

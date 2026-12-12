@@ -15,7 +15,7 @@ export default function ShippingPage() {
           Shipping, COD &amp; 14-Day Exchanges
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#5C5B56]">
-          Slow 6-day mall dispatch is the #1 frustration of online fashion in Pakistan. Every ALQASMI Drop 01 piece sits ready in our Karachi fulfillment hub for immediate PostEx, TCS, and CallCourier dispatch.
+          Every Paragon Falcon Drop 01 order ships tracked straight to your doorstep across Pakistan with Cash on Delivery (COD), JazzCash, EasyPaisa, and 14-day hassle-free WhatsApp exchanges.
         </p>
 
         {/* Key Policy Cards */}
@@ -90,7 +90,7 @@ export default function ShippingPage() {
           </div>
           <div className="flex flex-wrap gap-3">
             <a
-              href={buildWhatsAppUrl("Salam ALQASMI! I have a question regarding shipping or size exchange.")}
+              href={buildWhatsAppUrl("Salam Paragon Falcon! I have a question regarding shipping or size exchange.")}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#111111]"

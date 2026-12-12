@@ -157,7 +157,7 @@ export function AdminOrdersClient({ initialOrders }: { initialOrders: Order[] })
             1-Click China → Pakistan Dropshipping Workflow
           </p>
           <p className="mt-1 text-[#3E3D39]">
-            When a real customer orders on ALQASMI, click <strong>Fulfill in China</strong> → copy their exact Pakistan address → click the China supplier URL → place order directly to the customer&apos;s doorstep → paste the China Order ID &amp; Tracking #.
+            When a real customer orders on PARAGON FALCON, click <strong>Fulfill in China</strong> → copy their exact Pakistan address → click the China supplier URL → place order directly to the customer&apos;s doorstep → paste the China Order ID &amp; Tracking #.
           </p>
         </div>
         <a
@@ -387,7 +387,7 @@ export function AdminOrdersClient({ initialOrders }: { initialOrders: Order[] })
                         </button>
                         <a
                           href={buildWhatsAppUrl(
-                            `Salam ${o.customer_name}! Your ALQASMI order ${o.order_number} status is now *${o.status.replace("_", " ").toUpperCase()}*${
+                            `Salam ${o.customer_name}! Your PARAGON FALCON order ${o.order_number} status is now *${o.status.replace("_", " ").toUpperCase()}*${
                               o.tracking_code ? ` (Tracking: ${o.tracking_code})` : ""
                             }. Track live at alqasmi.pk/track`
                           )}
@@ -620,7 +620,7 @@ export function AdminOrdersClient({ initialOrders }: { initialOrders: Order[] })
           <div className="w-full max-w-md border-2 border-[#111111] bg-white p-6">
             <div className="flex items-center justify-between border-b-2 border-[#111111] pb-3">
               <div>
-                <p className="font-serif text-2xl font-semibold tracking-[0.22em]">ALQASMI</p>
+                <p className="font-serif text-2xl font-semibold tracking-[0.22em]">PARAGON FALCON</p>
                 <p className="font-mono text-[10px] uppercase">Direct Import Dropship Summary</p>
               </div>
               <button type="button" onClick={() => setSlipOrder(null)}>

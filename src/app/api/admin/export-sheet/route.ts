@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
     const filePath = path.join(
       process.cwd(),
       "exports",
-      "ALQASMI-China-Dropshipping-Master-Sheet.xlsx"
+      "PARAGON-FALCON-China-Dropshipping-Master-Sheet.xlsx"
     );
     if (!fs.existsSync(filePath)) {
       return NextResponse.json({ error: "Master XLSX workbook not found." }, { status: 404 });
@@ -38,7 +38,7 @@ export async function GET(req: NextRequest) {
         "Content-Type":
           "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "Content-Disposition":
-          'attachment; filename="ALQASMI-China-Dropshipping-Master-Sheet.xlsx"',
+          'attachment; filename="PARAGON-FALCON-China-Dropshipping-Master-Sheet.xlsx"',
       },
     });
   }
