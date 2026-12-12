@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import { Cormorant_Garamond, DM_Sans, JetBrains_Mono } from "next/font/google";
+import "./globals.css";
+import { CartProvider } from "@/components/CartContext";
+import { MetaPixel } from "@/components/MetaPixel";
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-jetbrains",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "ALQASMI — Architectural Pakistani Streetwear",
+  description:
+    "Minimalist heavyweight streetwear engineered directly with specialist partner mills and delivered nationwide across Pakistan at 15–24% below mall retail.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`${dmSans.variable} ${cormorant.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="min-h-screen bg-[#FAFAF8] text-[#111111] antialiased selection:bg-[#111111] selection:text-[#FAFAF8]">
+        <MetaPixel />
+        <CartProvider>{children}</CartProvider>
+      </body>
+    </html>
+  );
+}
