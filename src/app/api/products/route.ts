@@ -13,8 +13,11 @@ const createProductSchema = z.object({
     "Oversize Tee",
     "Hoodie",
     "Shacket",
+    "Outerwear",
     "Knitwear",
     "Denim Jacket",
+    "Shirt",
+    "Dress",
     "Cargo Pants",
     "Trousers",
     "Polo",
@@ -54,9 +57,7 @@ export async function GET(req: NextRequest) {
     let products = getAllProducts();
 
     if (category && category !== "all") {
-      products = products.filter(
-        (p) => p.category === category || (category !== "unisex" && p.category === "unisex")
-      );
+      products = products.filter((p) => p.category === category);
     }
 
     if (itemType && itemType !== "all") {

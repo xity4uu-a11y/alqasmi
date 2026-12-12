@@ -392,9 +392,9 @@ export function AdminSheetClient({ initialProducts }: { initialProducts: Product
           sheets.new
         </a>{" "}
         → <em>File → Import → Upload</em> → drop{" "}
-        <code className="font-mono text-[#111111]">PARAGON FALCON-China-Dropshipping-Master-Sheet.xlsx</code>.
+        <code className="font-mono text-[#111111]">PARAGON-FALCON-China-Dropshipping-Master-Sheet.xlsx</code>.
         All 3 tabs, clickable China source links, and live margin formulas (`=K5-J5`, `=L5/K5`) remain 100% live inside Google Sheets!
-        (Average USD cost across 12 items: {formatUSD(products.reduce((s, p) => s + p.unit_cost_usd, 0) / Math.max(1, products.length))}.)
+        (Average USD cost across {products.length} items: {formatUSD(products.reduce((s, p) => s + p.unit_cost_usd, 0) / Math.max(1, products.length))}.)
       </div>
     </div>
   );

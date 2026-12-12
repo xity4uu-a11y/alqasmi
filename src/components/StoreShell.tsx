@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { Suspense, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowRight,
   GraduationCap,
@@ -20,6 +20,45 @@ import { BRAND, buildWhatsAppUrl, formatPKR } from "@/lib/constants";
 import { BrandMark } from "./BrandMark";
 import { useCart } from "./CartContext";
 import { StudentPassModal } from "./StudentPassModal";
+
+const NAV_LINKS = [
+  { href: "/shop", label: "Shop All", matchPath: "/shop", matchCategory: "" },
+  { href: "/shop?category=women", label: "Women", matchPath: "/shop", matchCategory: "women" },
+  { href: "/shop?category=men", label: "Men", matchPath: "/shop", matchCategory: "men" },
+  { href: "/shop?category=unisex", label: "Unisex", matchPath: "/shop", matchCategory: "unisex" },
+  { href: "/about", label: "Our Craft", matchPath: "/about", matchCategory: null },
+  { href: "/shipping", label: "Shipping", matchPath: "/shipping", matchCategory: null },
+  { href: "/track", label: "Track Order", matchPath: "/track", matchCategory: null },
+];
+
+function DesktopNavLinks({ pathname }: { pathname: string }) {
+  const searchParams = useSearchParams();
+  const currentCategory = (searchParams.get("category") || "").toLowerCase();
+
+  return (
+    <nav className="hidden items-center gap-6 lg:flex">
+      {NAV_LINKS.map((link) => {
+        const active =
+          link.matchCategory !== null
+            ? pathname === "/shop" && currentCategory === link.matchCategory
+            : pathname === link.matchPath;
+        return (
+          <Link
+            key={link.href}
+            href={link.href}
+            className={`text-[11px] font-medium uppercase tracking-[0.16em] transition-colors ${
+              active
+                ? "text-[#111111] underline underline-offset-8"
+                : "text-[#5C5B56] hover:text-[#111111]"
+            }`}
+          >
+            {link.label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
 
 export function StoreShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -74,15 +113,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const navLinks = [
-    { href: "/shop", label: "Shop All" },
-    { href: "/shop?category=men", label: "Men" },
-    { href: "/shop?category=women", label: "Women" },
-    { href: "/shop?category=unisex", label: "Unisex" },
-    { href: "/about", label: "Our Craft" },
-    { href: "/shipping", label: "Shipping" },
-    { href: "/track", label: "Track Order" },
-  ];
+  const navLinks = NAV_LINKS;
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FAFAF8] text-[#111111]">
@@ -120,24 +151,23 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
               <BrandMark variant="dark" size="md" />
             </Link>
 
-            <nav className="hidden items-center gap-6 lg:flex">
-              {navLinks.map((link) => {
-                const active = pathname === link.href;
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={`text-[11px] font-medium uppercase tracking-[0.16em] transition-colors ${
-                      active
-                        ? "text-[#111111] underline underline-offset-8"
-                        : "text-[#5C5B56] hover:text-[#111111]"
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                );
-              })}
-            </nav>
+            <Suspense
+              fallback={
+                <nav className="hidden items-center gap-6 lg:flex">
+                  {navLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#5C5B56] hover:text-[#111111]"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </nav>
+              }
+            >
+              <DesktopNavLinks pathname={pathname} />
+            </Suspense>
           </div>
 
           {/* Right: Customer Shopping Actions Only */}
@@ -185,7 +215,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
                 autoFocus
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search corduroy shacket, 450gsm hoodie, penny loafers, pleated trousers..."
+                placeholder="Search wool trench, tailored blazer, linen camp shirt, suede bomber, 450gsm hoodie..."
                 className="flex-1 bg-transparent text-sm text-[#111111] outline-none placeholder:text-[#9A9890]"
               />
               <button
@@ -285,10 +315,10 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
               Collections
             </h3>
             <ul className="mt-4 space-y-2.5 text-xs text-[#A3A19A]">
-              <li><Link href="/shop" className="hover:text-white">Drop 01 — All 12 Pieces</Link></li>
-              <li><Link href="/shop?category=men" className="hover:text-white">Men&apos;s Edit</Link></li>
-              <li><Link href="/shop?category=women" className="hover:text-white">Women&apos;s Edit</Link></li>
-              <li><Link href="/shop?category=unisex" className="hover:text-white">Unisex Heavyweights</Link></li>
+              <li><Link href="/shop" className="hover:text-white">Drop 01 — All 21 Pieces</Link></li>
+              <li><Link href="/shop?category=women" className="hover:text-white">Women&apos;s Edit (8)</Link></li>
+              <li><Link href="/shop?category=men" className="hover:text-white">Men&apos;s Edit (8)</Link></li>
+              <li><Link href="/shop?category=unisex" className="hover:text-white">Unisex Heavyweights (5)</Link></li>
               <li>
                 <button
                   type="button"
@@ -413,7 +443,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
                   <ShoppingBag className="h-8 w-8 text-[#B5B2A8]" />
                   <p className="mt-4 font-serif text-2xl text-[#111111]">Your bag is empty</p>
                   <p className="mt-1 text-xs text-[#5C5B56]">
-                    Explore Drop 01 shackets, 450gsm hoodies, wide trousers, and penny loafers.
+                    Explore Drop 01 wool trenches, tailored blazers, linen camp shirts, 450gsm hoodies, and Italian-style loafers.
                   </p>
                   <Link
                     href="/shop"

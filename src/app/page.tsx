@@ -19,7 +19,25 @@ export const dynamic = "force-dynamic";
 
 export default function HomePage() {
   const products = getAllProducts();
-  const featured = products.slice(0, 12);
+  const flagshipSlugs = [
+    "ivory-belted-wool-trench-coat",
+    "slate-wool-tailored-overcoat",
+    "espresso-structured-tailored-blazer",
+    "camel-suede-harrington-bomber",
+    "ecru-vertical-weave-linen-shirt",
+    "champagne-belted-midi-shirt-dress",
+    "espresso-corduroy-shacket",
+    "obsidian-450gsm-boxy-hoodie",
+    "taupe-pleated-wide-trousers",
+    "stone-half-zip-heavy-knit-pullover",
+    "obsidian-commuter-tote-bag",
+    "monolith-chunky-penny-loafers",
+  ];
+  const featured = [
+    ...flagshipSlugs
+      .map((s) => products.find((p) => p.slug === s))
+      .filter((p): p is NonNullable<typeof p> => Boolean(p)),
+  ];
 
   const lookbookReels = [
     {
@@ -84,7 +102,7 @@ export default function HomePage() {
                     href="/shop"
                     className="inline-flex items-center gap-2.5 bg-white px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#111111] transition-opacity hover:opacity-90"
                   >
-                    Shop All 12 Pieces
+                    Shop All 21 Pieces
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                   <Link
@@ -149,7 +167,7 @@ export default function HomePage() {
         <div className="mb-10 flex flex-col items-start justify-between gap-4 border-b border-[#E5E2DA] pb-6 sm:flex-row sm:items-end">
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#5C5B56]">
-              Curated High-Street Edit · 12 Signature Silhouettes
+              Curated Quiet-Luxury Edit · 21 Signature Pieces
             </p>
             <h2 className="mt-2 font-serif text-4xl font-medium tracking-tight text-[#111111]">
               Drop 01 Collection
@@ -188,20 +206,20 @@ export default function HomePage() {
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {[
               {
-                label: "Men's Edit",
-                sub: "Corduroy Shackets · Denim Jackets · Knit Polos",
-                href: "/shop?category=men",
-                image: "/images/prod-corduroy-shacket.jpg",
-              },
-              {
-                label: "Women's Edit",
-                sub: "Pleated Trousers · Fisherman Knits · Structured Totes",
+                label: "Women's Edit (8)",
+                sub: "Wool Trench Coats · Tailored Blazers · Pleated Trousers",
                 href: "/shop?category=women",
-                image: "/images/prod-knit-sweater.jpg",
+                image: "/images/prod-women-trench.jpg",
               },
               {
-                label: "Unisex Heavyweights",
-                sub: "450gsm Hoodies · 240gsm Graphic Tees · Penny Loafers",
+                label: "Men's Edit (8)",
+                sub: "Tailored Overcoats · Suede Bombers · Linen Shirts",
+                href: "/shop?category=men",
+                image: "/images/prod-men-overcoat.jpg",
+              },
+              {
+                label: "Unisex Heavyweights (5)",
+                sub: "450gsm Hoodies · Wide Cargos · Chunky Penny Loafers",
                 href: "/shop?category=unisex",
                 image: "/images/prod-boxy-hoodie.jpg",
               },

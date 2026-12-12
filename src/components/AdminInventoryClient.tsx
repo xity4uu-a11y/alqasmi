@@ -278,15 +278,18 @@ export function AdminInventoryClient({ initialProducts }: { initialProducts: Pro
                     onChange={(e) => setNewType(e.target.value as GarmentType)}
                     className="w-full border border-[#D8D4CA] bg-white px-3 py-2 text-xs outline-none"
                   >
+                    <option value="Outerwear">Outerwear</option>
+                    <option value="Shacket">Shacket</option>
+                    <option value="Denim Jacket">Denim Jacket</option>
+                    <option value="Knitwear">Knitwear</option>
+                    <option value="Hoodie">Hoodie</option>
+                    <option value="Shirt">Shirt</option>
+                    <option value="Polo">Polo</option>
+                    <option value="Dress">Dress</option>
                     <option value="Graphic Tee">Graphic Tee</option>
                     <option value="Oversize Tee">Oversize Tee</option>
-                    <option value="Hoodie">Hoodie</option>
-                    <option value="Shacket">Shacket</option>
-                    <option value="Knitwear">Knitwear</option>
-                    <option value="Denim Jacket">Denim Jacket</option>
-                    <option value="Cargo Pants">Cargo Pants</option>
                     <option value="Trousers">Trousers</option>
-                    <option value="Polo">Polo</option>
+                    <option value="Cargo Pants">Cargo Pants</option>
                     <option value="Bag">Bag</option>
                     <option value="Footwear">Footwear</option>
                     <option value="Cap">Cap</option>

@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import type { Product } from "@/lib/types";
 import { ProductCard } from "./ProductCard";
@@ -13,22 +14,25 @@ interface ShopCatalogClientProps {
 
 const CATEGORIES = [
   { id: "all", label: "All Pieces" },
-  { id: "men", label: "Men" },
   { id: "women", label: "Women" },
+  { id: "men", label: "Men" },
   { id: "unisex", label: "Unisex" },
 ];
 
 const ITEM_TYPES = [
   "All Types",
+  "Outerwear",
+  "Shacket",
+  "Denim Jacket",
+  "Knitwear",
+  "Hoodie",
+  "Shirt",
+  "Polo",
+  "Dress",
   "Graphic Tee",
   "Oversize Tee",
-  "Hoodie",
-  "Shacket",
-  "Knitwear",
-  "Denim Jacket",
-  "Cargo Pants",
   "Trousers",
-  "Polo",
+  "Cargo Pants",
   "Bag",
   "Footwear",
   "Cap",
@@ -39,19 +43,30 @@ export function ShopCatalogClient({
   initialCategory = "all",
   initialQuery = "",
 }: ShopCatalogClientProps) {
+  const router = useRouter();
   const [category, setCategory] = useState(initialCategory);
   const [itemType, setItemType] = useState("All Types");
   const [sizeFilter, setSizeFilter] = useState("ALL");
   const [sort, setSort] = useState("featured");
   const [query, setQuery] = useState(initialQuery);
 
+  // Sync local state whenever user clicks Men / Women / Unisex / Shop All in header nav
+  useEffect(() => {
+    setCategory(initialCategory || "all");
+    setItemType("All Types");
+    setSizeFilter("ALL");
+  }, [initialCategory]);
+
+  useEffect(() => {
+    setQuery(initialQuery || "");
+  }, [initialQuery]);
+
   const filtered = useMemo(() => {
     let list = [...initialProducts];
 
+    // Strict category match so Women ONLY shows dedicated Women's pieces and Men ONLY shows Men's pieces
     if (category !== "all") {
-      list = list.filter(
-        (p) => p.category === category || (category !== "unisex" && p.category === "unisex")
-      );
+      list = list.filter((p) => p.category === category);
     }
 
     if (itemType !== "All Types") {
@@ -69,7 +84,7 @@ export function ShopCatalogClient({
           p.name.toLowerCase().includes(q) ||
           p.item_type.toLowerCase().includes(q) ||
           p.fabric_spec.toLowerCase().includes(q) ||
-          p.origin_city.toLowerCase().includes(q)
+          p.description.toLowerCase().includes(q)
       );
     }
 
@@ -92,6 +107,7 @@ export function ShopCatalogClient({
     setSizeFilter("ALL");
     setQuery("");
     setSort("featured");
+    router.replace("/shop", { scroll: false });
   };
 
   return (
@@ -99,7 +115,7 @@ export function ShopCatalogClient({
       {/* Header */}
       <div className="border-b border-[#E5E2DA] pb-8">
         <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#5C5B56]">
-          PARAGON FALCON · Direct-To-Consumer Catalog
+          PARAGON FALCON · Autumn / Winter Luxury Edit
         </p>
         <div className="mt-2 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <h1 className="font-serif text-4xl font-medium tracking-tight text-[#111111] sm:text-5xl">
@@ -108,31 +124,43 @@ export function ShopCatalogClient({
               : category === "women"
               ? "Women's Collection"
               : category === "unisex"
-              ? "Unisex Heavyweights"
-              : "Drop 01 — All Pieces"}
+              ? "Unisex Essentials"
+              : "Drop 01 — Full Collection"}
           </h1>
           <p className="font-mono text-xs text-[#5C5B56]">
-            {filtered.length} {filtered.length === 1 ? "silhouette" : "silhouettes"}
+            {filtered.length} {filtered.length === 1 ? "piece" : "curated pieces"}
           </p>
         </div>
 
         {/* Category Tabs + Search + Sort */}
         <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-2">
-            {CATEGORIES.map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                onClick={() => setCategory(c.id)}
-                className={`border px-4 py-2 text-[11px] font-medium uppercase tracking-[0.16em] transition-colors ${
-                  category === c.id
-                    ? "border-[#111111] bg-[#111111] text-white"
-                    : "border-[#D8D4CA] bg-white text-[#5C5B56] hover:border-[#111111] hover:text-[#111111]"
-                }`}
-              >
-                {c.label}
-              </button>
-            ))}
+            {CATEGORIES.map((c) => {
+              const count =
+                c.id === "all"
+                  ? initialProducts.length
+                  : initialProducts.filter((p) => p.category === c.id).length;
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => {
+                    setCategory(c.id);
+                    setItemType("All Types");
+                    router.replace(c.id === "all" ? "/shop" : `/shop?category=${c.id}`, {
+                      scroll: false,
+                    });
+                  }}
+                  className={`border px-4 py-2 text-[11px] font-medium uppercase tracking-[0.16em] transition-colors ${
+                    category === c.id
+                      ? "border-[#111111] bg-[#111111] text-white"
+                      : "border-[#D8D4CA] bg-white text-[#5C5B56] hover:border-[#111111] hover:text-[#111111]"
+                  }`}
+                >
+                  {c.label} ({count})
+                </button>
+              );
+            })}
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -142,7 +170,7 @@ export function ShopCatalogClient({
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Filter by fabric, item..."
+                placeholder="Search trench, blazer, hoodie..."
                 className="w-full border border-[#D8D4CA] bg-white py-2 pl-9 pr-8 text-xs text-[#111111] outline-none focus:border-[#111111]"
               />
               {query && (
@@ -166,7 +194,7 @@ export function ShopCatalogClient({
                 <option value="featured">Sort: Featured</option>
                 <option value="price_asc">Price: Low to High</option>
                 <option value="price_desc">Price: High to Low</option>
-                <option value="savings">Biggest Savings vs Mall</option>
+                <option value="savings">Best Value vs Mall</option>
               </select>
             </div>
           </div>
@@ -216,7 +244,7 @@ export function ShopCatalogClient({
         <div className="py-24 text-center">
           <p className="font-serif text-3xl text-[#111111]">No matching silhouettes</p>
           <p className="mt-2 text-xs text-[#5C5B56]">
-            Try clearing one of your active filters to explore Drop 01.
+            Try clearing one of your active filters to explore our full edit.
           </p>
           <button
             type="button"
