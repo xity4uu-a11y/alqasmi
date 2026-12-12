@@ -12,7 +12,7 @@ import {
   Truck,
   X,
 } from "lucide-react";
-import { buildWhatsAppUrl, formatPKR } from "@/lib/constants";
+import { buildCustomerWhatsAppUrl, formatPKR } from "@/lib/constants";
 import type { Order, OrderStatus } from "@/lib/types";
 
 const STATUSES: { id: OrderStatus; label: string }[] = [
@@ -386,10 +386,11 @@ export function AdminOrdersClient({ initialOrders }: { initialOrders: Order[] })
                           <Printer className="h-3.5 w-3.5" />
                         </button>
                         <a
-                          href={buildWhatsAppUrl(
+                          href={buildCustomerWhatsAppUrl(
+                            o.phone,
                             `Salam ${o.customer_name}! Your PARAGON FALCON order ${o.order_number} status is now *${o.status.replace("_", " ").toUpperCase()}*${
                               o.tracking_code ? ` (Tracking: ${o.tracking_code})` : ""
-                            }. Track live at alqasmi.pk/track`
+                            }. Track live at paragon-falcon.vercel.app/track`
                           )}
                           target="_blank"
                           rel="noreferrer"

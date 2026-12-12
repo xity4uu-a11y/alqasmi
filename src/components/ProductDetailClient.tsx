@@ -16,15 +16,14 @@ import {
   X,
 } from "lucide-react";
 import {
-  BRAND,
   PAKISTAN_CITIES,
   SIZE_CHARTS,
-  buildWhatsAppUrl,
   formatPKR,
   getCityInfo,
 } from "@/lib/constants";
 import type { Product, Review } from "@/lib/types";
 import { useCart } from "./CartContext";
+import { openPrivateConcierge } from "./PrivateConciergeChat";
 
 interface ProductDetailClientProps {
   product: Product;
@@ -324,17 +323,18 @@ export function ProductDetailClient({
               )}
             </button>
 
-            <a
-              href={buildWhatsAppUrl(
-                `Salam Paragon Falcon! I'd like sizing advice / to order:\nProduct: ${product.name} (${product.sku})\nColor: ${selectedColor}\nSize: ${selectedSize}\nPrice: ${formatPKR(product.price_pkr)}\nCity: ${selectedCity}`
-              )}
-              target="_blank"
-              rel="noreferrer"
-              className="flex w-full items-center justify-center gap-2 border border-[#0F5132] bg-[#0F5132]/5 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#0F5132] transition-colors hover:bg-[#0F5132] hover:text-white"
+            <button
+              type="button"
+              onClick={() =>
+                openPrivateConcierge(
+                  `Fit & reservation advice for ${product.name} (${selectedColor}, Size ${selectedSize}, ${selectedCity})`
+                )
+              }
+              className="flex w-full items-center justify-center gap-2 border border-[#111111] bg-white py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#111111] transition-colors hover:bg-[#111111] hover:text-white"
             >
-              <MessageCircle className="h-4 w-4" />
-              Order or Ask Fit Advice on WhatsApp
-            </a>
+              <MessageCircle className="h-4 w-4 text-[#9A7B4F]" />
+              Ask Private Fit Concierge
+            </button>
           </div>
 
           {/* Pakistan Buyer Trust Guarantee Box (COD + Exchange + WhatsApp) */}
@@ -692,17 +692,19 @@ export function ProductDetailClient({
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E2DA] pt-4 text-xs">
               <span className="text-[#5C5B56]">Still unsure between two sizes?</span>
-              <a
-                href={buildWhatsAppUrl(
-                  `Salam Paragon Falcon! Can you help me pick the best size for ${product.name}? My height & weight are:`
-                )}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 font-semibold text-[#0F5132] underline underline-offset-4"
+              <button
+                type="button"
+                onClick={() => {
+                  setSizeModalOpen(false);
+                  openPrivateConcierge(
+                    `Help me pick the right size for ${product.name} — my height & weight:`
+                  );
+                }}
+                className="inline-flex items-center gap-1.5 font-semibold text-[#111111] underline underline-offset-4"
               >
-                <MessageCircle className="h-3.5 w-3.5" />
-                Ask WhatsApp Fit Concierge →
-              </a>
+                <MessageCircle className="h-3.5 w-3.5 text-[#9A7B4F]" />
+                Ask Private Fit Concierge →
+              </button>
             </div>
           </div>
         </div>

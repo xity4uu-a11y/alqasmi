@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Cpu, MessageCircle, ShieldCheck } from "lucide-react";
-import { buildWhatsAppUrl } from "@/lib/constants";
+import { openPrivateConcierge } from "./PrivateConciergeChat";
 
 export function HomeStudentBanner() {
   return (
@@ -33,17 +33,18 @@ export function HomeStudentBanner() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <a
-            href={buildWhatsAppUrl(
-              "Salam Paragon Falcon Private Concierge — I would like private sizing and styling assistance for Atelier Collection 01."
-            )}
-            target="_blank"
-            rel="noreferrer"
+          <button
+            type="button"
+            onClick={() =>
+              openPrivateConcierge(
+                "I would like private sizing and styling assistance for Atelier Collection 01."
+              )
+            }
             className="inline-flex shrink-0 items-center gap-2.5 bg-[#F5F3EE] px-7 py-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#111111] transition-opacity hover:opacity-90"
           >
             <MessageCircle className="h-4 w-4" />
             Private Concierge
-          </a>
+          </button>
           <Link
             href="/about"
             className="inline-flex shrink-0 items-center gap-2 border border-white/25 px-6 py-4 text-[11px] font-medium uppercase tracking-[0.18em] text-white transition-colors hover:border-white hover:bg-white hover:text-[#111111]"

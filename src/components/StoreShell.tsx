@@ -16,9 +16,10 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { BRAND, buildWhatsAppUrl, formatPKR } from "@/lib/constants";
+import { BRAND, formatPKR } from "@/lib/constants";
 import { BrandMark } from "./BrandMark";
 import { useCart } from "./CartContext";
+import { PrivateConciergeChat, openPrivateConcierge } from "./PrivateConciergeChat";
 
 const NAV_LINKS = [
   { href: "/shop", label: "Collection", matchPath: "/shop", matchCategory: "" },
@@ -163,17 +164,18 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
 
           {/* Right: Private Concierge + Search + Bag */}
           <div className="flex items-center gap-3 sm:gap-4">
-            <a
-              href={buildWhatsAppUrl(
-                "Salam Paragon Falcon Private Concierge — I would like styling or sizing assistance."
-              )}
-              target="_blank"
-              rel="noreferrer"
+            <button
+              type="button"
+              onClick={() =>
+                openPrivateConcierge(
+                  "I would like private styling or sizing assistance."
+                )
+              }
               className="hidden items-center gap-1.5 border border-[#111111]/20 bg-[#111111]/[0.03] px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#111111] transition-colors hover:bg-[#111111] hover:text-white xl:inline-flex"
             >
               <Sparkles className="h-3 w-3 text-[#9A7B4F]" />
               Private Stylist
-            </a>
+            </button>
 
             <button
               type="button"
@@ -255,16 +257,17 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
                   {link.label}
                 </Link>
               ))}
-              <a
-                href={buildWhatsAppUrl("Salam Paragon Falcon Private Concierge!")}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => setMobileMenuOpen(false)}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  openPrivateConcierge("I would like private sizing or styling assistance.");
+                }}
                 className="mt-2 flex items-center gap-2 text-left text-xs font-medium uppercase tracking-[0.18em] text-[#9A7B4F]"
               >
                 <Sparkles className="h-4 w-4" />
-                Private WhatsApp Stylist
-              </a>
+                Private AI Stylist
+              </button>
             </nav>
           </div>
         </div>
@@ -291,15 +294,14 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
                 <Instagram className="h-4 w-4" />
                 {BRAND.instagramHandle}
               </a>
-              <a
-                href={buildWhatsAppUrl("Salam Paragon Falcon Private Concierge — I have an inquiry.")}
-                target="_blank"
-                rel="noreferrer"
+              <button
+                type="button"
+                onClick={() => openPrivateConcierge("I have an inquiry about Collection 01.")}
                 className="inline-flex items-center gap-1.5 text-xs text-[#C5A879] transition-opacity hover:opacity-80"
               >
                 <MessageCircle className="h-4 w-4" />
                 Private Concierge
-              </a>
+              </button>
             </div>
           </div>
 
@@ -368,19 +370,8 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
         </div>
       </footer>
 
-      {/* Floating Private WhatsApp Concierge Pill */}
-      <a
-        href={buildWhatsAppUrl(
-          "Salam Paragon Falcon Private Concierge — I'd like private sizing or ordering assistance."
-        )}
-        target="_blank"
-        rel="noreferrer"
-        className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2.5 border border-[#C5A879]/40 bg-[#111111] px-4 py-2.5 text-xs font-medium tracking-[0.08em] text-[#F5F3EE] shadow-2xl transition-transform hover:-translate-y-0.5"
-      >
-        <span className="h-2 w-2 rounded-full bg-[#C5A879]" />
-        <MessageCircle className="h-4 w-4" />
-        <span className="hidden sm:inline">Private Concierge</span>
-      </a>
+      {/* On-Site AI Private Concierge Chat Widget (No Third-Party Phone Numbers) */}
+      <PrivateConciergeChat />
 
       {/* Slide-Over Luxury Bag Drawer */}
       {isOpen && (
@@ -515,19 +506,21 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
 
-                <a
-                  href={buildWhatsAppUrl(
-                    `Salam Paragon Falcon Private Concierge! I would like to reserve:\n${items
-                      .map((i) => `- ${i.name} (${i.color}, ${i.size}) x${i.qty} = ${formatPKR(i.pricePkr * i.qty)}`)
-                      .join("\n")}\nTotal: ${formatPKR(subtotal)}`
-                  )}
-                  target="_blank"
-                  rel="noreferrer"
+                <button
+                  type="button"
+                  onClick={() => {
+                    closeCart();
+                    openPrivateConcierge(
+                      `I would like assistance reserving: ${items
+                        .map((i) => `${i.name} (${i.color}, ${i.size}) x${i.qty}`)
+                        .join(", ")} — Total ${formatPKR(subtotal)}`
+                    );
+                  }}
                   className="mt-2.5 flex w-full items-center justify-center gap-2 border border-[#111111] py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-[#111111] transition-colors hover:bg-[#F3F2EE]"
                 >
                   <MessageCircle className="h-3.5 w-3.5 text-[#9A7B4F]" />
-                  Reserve via Private WhatsApp
-                </a>
+                  Ask Private Concierge About Bag
+                </button>
               </div>
             )}
           </aside>

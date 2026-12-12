@@ -9,8 +9,8 @@ export const BRAND = {
   subtitle:
     "Pakistan's first AI-regulated luxury maison — curating double-faced cashmere-wool tailoring, full-grain calfskin loafers & slides, 18K PVD architectural jewelry, and woven leather objects dispatched piece-by-piece with private concierge service.",
   savingsClaim: "Single-Piece Atelier Precision · Complimentary Insured Express",
-  whatsappNumber: "923008241900",
-  whatsappDisplay: "+92 300 8241900",
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "",
+  whatsappDisplay: process.env.NEXT_PUBLIC_WHATSAPP_DISPLAY || "On-Site AI Private Concierge",
   instagramHandle: "@paragonfalcon.pk",
   instagramUrl: "https://instagram.com/paragonfalcon.pk",
   email: "concierge@paragonfalcon.pk",
@@ -21,18 +21,18 @@ export const BRAND = {
   payments: {
     jazzcash: {
       title: "PARAGON FALCON MAISON",
-      number: "0300-8241900",
-      tillId: "00491822",
+      number: process.env.NEXT_PUBLIC_JAZZCASH_NUMBER || "Provided upon Private Concierge confirmation",
+      tillId: "Confirmed at reservation",
     },
     easypaisa: {
       title: "PARAGON FALCON MAISON",
-      number: "0345-8241900",
+      number: process.env.NEXT_PUBLIC_EASYPAISA_NUMBER || "Provided upon Private Concierge confirmation",
     },
     bank: {
       bankName: "Meezan Bank Limited",
       accountTitle: "PARAGON FALCON MAISON",
-      accountNumber: "0214-0108942105",
-      iban: "PK48MEZN0002140108942105",
+      accountNumber: process.env.NEXT_PUBLIC_BANK_ACCOUNT || "Provided upon Private Concierge confirmation",
+      iban: process.env.NEXT_PUBLIC_BANK_IBAN || "Provided securely via order confirmation",
       branch: "Clifton Block 4, Karachi",
     },
   },
@@ -332,7 +332,14 @@ export function calcMarginPct(sellingPkr: number, landedPkr: number): number {
 }
 
 export function buildWhatsAppUrl(message: string): string {
+  if (!BRAND.whatsappNumber) return "";
   return `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+export function buildCustomerWhatsAppUrl(phone: string, message: string): string {
+  const digits = phone.replace(/\D/g, "");
+  const normalized = digits.startsWith("0") ? `92${digits.slice(1)}` : digits;
+  return `https://wa.me/${normalized}?text=${encodeURIComponent(message)}`;
 }
 
 export function getCityInfo(cityName: string): CityInfo {
