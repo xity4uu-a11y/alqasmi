@@ -1,27 +1,27 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Compass, Factory, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, Compass, Factory, ShieldCheck, Truck } from "lucide-react";
 import { StoreShell } from "@/components/StoreShell";
-import { CHINA_HUBS } from "@/lib/constants";
+import { BRAND, CHINA_HUBS, buildWhatsAppUrl } from "@/lib/constants";
 
 export default function AboutPage() {
   return (
     <StoreShell>
-      {/* Editorial Maison Manifesto */}
+      {/* Editorial Brand Manifesto */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#9A7B4F]">
-            Paragon Falcon · The Maison
+            Paragon Falcon · Our Craft
           </p>
           <h1 className="mt-3 font-serif text-5xl font-medium leading-[1.06] tracking-tight text-[#111111] sm:text-6xl">
-            Quiet Luxury. Timeless Craft.
+            Heavyweight Form. Everyday Precision.
           </h1>
           <p className="mt-6 text-base leading-relaxed text-[#5C5B56]">
-            PARAGON FALCON was founded to establish Pakistan&apos;s premier international-grade quiet-luxury house — replacing mass retail cycles with disciplined, single-piece atelier sourcing. Every double-faced cashmere-wool coat, hand-stitched full-grain calfskin slide, suede walk loafer, woven weekender, and 18K PVD architectural necklace is allocated individually with specialist master workshops, inspected to macro standards before air dispatch, and presented to private clients across Karachi, Lahore, and Islamabad.
+            PARAGON FALCON was built to bring international architectural high-street essentials directly to Pakistan at fair, everyday prices. Every 280GSM combed-cotton boxy tee, double-pleated wide-leg trouser, relaxed cargo, open-knit polo, and 440GSM hoodie is cut from high-density fabrics, finished with our custom matte-black woven Paragon Falcon label, and stocked locally in our Karachi hub for fast 2–4 day Cash on Delivery across Pakistan.
           </p>
         </div>
 
-        {/* Real Paragon Falcon Woven Label & Luxury Presentation Gallery */}
+        {/* Real Paragon Falcon Woven Label & Packaging Gallery */}
         <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="overflow-hidden border border-[#E5E2DA] lg:col-span-7">
             <img
@@ -33,22 +33,22 @@ export default function AboutPage() {
           <div className="overflow-hidden border border-[#E5E2DA] lg:col-span-5">
             <img
               src="/images/brand-packaging.jpg"
-              alt="Paragon Falcon Rigid Hangtag, Packaging & Falcon Embroidery Craft"
+              alt="Paragon Falcon Hangtag, Frosted Packaging & Falcon Embroidery"
               className="h-full w-full object-cover"
             />
           </div>
         </div>
       </section>
 
-      {/* The 4 Pillars of Our Maison */}
+      {/* The 4 Pillars */}
       <section className="border-y border-[#E5E2DA] bg-[#111111] py-20 text-[#F5F3EE]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#C5A879]">
-              Our Maison Standard
+              Our Quality Standard
             </p>
             <h2 className="mt-2 font-serif text-4xl font-medium text-white">
-              How Every Paragon Falcon Piece Is Curated
+              How Every Paragon Falcon Drop Is Built
             </h2>
           </div>
 
@@ -57,26 +57,26 @@ export default function AboutPage() {
               {
                 step: "01",
                 icon: Compass,
-                title: "Noble Material Provenance",
-                desc: "Every silhouette begins with noble materials: double-faced wool-cashmere, water-repellent calf suede, vegetable-tanned full-grain calfskin, and waterproof 18K Vacuum PVD gold.",
+                title: "True Heavyweight Fabrics",
+                desc: "No thin 160GSM tees that lose shape after two washes. Our tees start at 280GSM combed cotton, trousers use structured 310GSM twill, and hoodies run 440GSM loopback fleece.",
               },
               {
                 step: "02",
-                icon: Sparkles,
-                title: "Single-Piece Atelier Allocation",
-                desc: "Zero bulk warehouse dumping. Each client reservation triggers a dedicated individual allocation directly with the specialist master workshop.",
+                icon: ShieldCheck,
+                title: "Custom Paragon Falcon Trim",
+                desc: "Every garment is finished with high-density matte-black woven collar labels, tonal falcon embroidery, custom hangtags, and reusable frosted zip bags.",
               },
               {
                 step: "03",
-                icon: ShieldCheck,
-                title: "Macro QC & Visual Proof",
-                desc: "Before sealing in our matte-black presentation box, every stitch, leather grain, sole welt, and metal clasp passes visual inspection with photographic verification.",
+                icon: CheckCircle2,
+                title: "Local Pakistan Inspection",
+                desc: "Before any order leaves our Karachi pick-pack-ship hub, our team verifies exact sizing, seam stitching, and collar structure piece by piece.",
               },
               {
                 step: "04",
-                icon: CheckCircle2,
-                title: "Insured White-Glove Air Courier",
-                desc: "Priority DDP air logistics deliver straight to Clifton/DHA Karachi, Gulberg/DHA Lahore, F-6/E-7 Islamabad, and nationwide in 6–9 working days.",
+                icon: Truck,
+                title: "2–4 Day Nationwide COD",
+                desc: "Same-day 4 PM dispatch via PostEx, Trax & TCS to Karachi, Lahore, Islamabad, Faisalabad, Multan & nationwide — backed by 14-day hassle-free exchanges.",
               },
             ].map((item) => (
               <div
@@ -99,35 +99,34 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Specialist Global Material Hubs */}
+      {/* Mill & Fulfillment Network */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#5C5B56]">
-              Specialist Workshop Network
+              Direct Production &amp; Local Pick-Pack-Ship
             </p>
             <h2 className="mt-2 font-serif text-4xl font-medium text-[#111111]">
-              Audited Partner Ateliers
+              From Audited Mills Straight to Our Karachi Hub
             </h2>
           </div>
           <Link
             href="/shop"
             className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-[#111111] underline underline-offset-8"
           >
-            Explore Collection 01
+            Shop Drop 01
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
           {CHINA_HUBS.map((hub) => (
             <div key={hub.city} className="border border-[#E5E2DA] bg-white p-6">
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 font-serif text-2xl font-medium text-[#111111]">
-                  <Factory className="h-4 w-4 text-[#9A7B4F]" />
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 font-serif text-xl font-medium text-[#111111]">
+                  <Factory className="h-4 w-4 shrink-0 text-[#9A7B4F]" />
                   {hub.city}
                 </span>
-                <span className="font-mono text-[11px] text-[#5C5B56]">{hub.avgLeadDays}</span>
               </div>
               <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-[#8E8C84]">
                 {hub.region}
@@ -136,22 +135,28 @@ export default function AboutPage() {
               <p className="mt-1.5 text-xs leading-relaxed text-[#5C5B56]">{hub.hubRole}</p>
             </div>
           ))}
+        </div>
 
-          <div className="flex flex-col justify-between border border-[#111111] bg-[#111111] p-6 text-white">
-            <div>
-              <ShieldCheck className="h-5 w-5 text-[#C5A879]" />
-              <h3 className="mt-3 font-serif text-2xl font-medium">Signature Falcon Presentation</h3>
-              <p className="mt-2 text-xs leading-relaxed text-[#C9C6BE]">
-                Every piece arrives in our matte-black rigid presentation box with dustbag, signature woven Paragon Falcon collar tag, and serialized authenticity card — backed by 14-day private concierge exchanges.
-              </p>
-            </div>
-            <Link
-              href="/shop"
-              className="mt-6 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C5A879] hover:underline"
-            >
-              Enter Atelier Collection 01 →
-            </Link>
+        <div className="mt-8 flex flex-col items-start justify-between gap-6 border border-[#111111] bg-[#111111] p-8 text-white sm:flex-row sm:items-center">
+          <div>
+            <p className="text-[10px] uppercase tracking-[0.22em] text-[#C5A879]">
+              Direct Brand Support
+            </p>
+            <h3 className="mt-2 font-serif text-3xl font-medium">
+              Questions on Fit, Fabric, or Bulk / Retail Partnerships?
+            </h3>
+            <p className="mt-2 text-xs text-[#C9C6BE]">
+              Reach our founder &amp; fulfillment desk directly on WhatsApp at {BRAND.whatsappDisplay} or email {BRAND.email}.
+            </p>
           </div>
+          <a
+            href={buildWhatsAppUrl("Salam Paragon Falcon! I'd like to connect regarding your Drop 01 collection.")}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex shrink-0 items-center gap-2 bg-[#F5F3EE] px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#111111]"
+          >
+            WhatsApp {BRAND.whatsappDisplay}
+          </a>
         </div>
       </section>
     </StoreShell>

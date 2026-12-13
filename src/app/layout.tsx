@@ -26,9 +26,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PARAGON FALCON — Luxury Maison Pakistan",
+  title: "PARAGON FALCON — Contemporary High-Street Apparel Pakistan",
   description:
-    "Double-faced cashmere-wool tailoring, water-repellent suede loafers, hand-stitched full-grain calfskin slides, brushed cashmere caps, and 18K PVD architectural jewelry — delivered with private concierge across Pakistan.",
+    "Heavyweight 280GSM boxy tees, double-pleated wide trousers, relaxed cargos, knit polos, and everyday architectural layers — in stock in Pakistan with 2–4 day nationwide COD delivery and 14-day exchanges.",
 };
 
 export default function RootLayout({

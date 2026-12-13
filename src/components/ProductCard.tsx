@@ -54,7 +54,7 @@ export function ProductCard({ product }: { product: Product }) {
         <div className="absolute inset-x-0 bottom-0 translate-y-full bg-[#FAFAF8]/96 px-3.5 py-3.5 backdrop-blur-md transition-transform duration-300 ease-out group-hover:translate-y-0">
           <div className="mb-2 flex items-center justify-between text-[9px] uppercase tracking-[0.2em] text-[#5C5B56]">
             <span>Quick Add</span>
-            <span>{totalStock > 0 ? "Atelier Ready" : "Waitlist"}</span>
+            <span>{totalStock > 0 ? "In Stock · Ships Today" : "Restocking"}</span>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
             {product.sizes.map((size) => {

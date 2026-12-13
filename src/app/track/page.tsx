@@ -10,9 +10,8 @@ import type { Order, OrderStatus } from "@/lib/types";
 const STEPS: { key: OrderStatus; label: string }[] = [
   { key: "pending", label: "Order Placed" },
   { key: "confirmed", label: "Confirmed" },
-  { key: "ordered_china", label: "Ordered in China" },
-  { key: "shipped_china", label: "Shipped from China" },
-  { key: "dispatched", label: "In Pakistan Courier" },
+  { key: "packed", label: "Packed at Karachi Hub" },
+  { key: "dispatched", label: "In Courier (PostEx/TCS)" },
   { key: "delivered", label: "Delivered" },
 ];
 
@@ -64,7 +63,7 @@ function TrackContent() {
         Track Your Paragon Falcon Order
       </h1>
       <p className="mt-2 text-sm text-[#5C5B56]">
-        Enter your Order Number (e.g. <span className="font-mono text-[#111111]">PF-2026-1002</span>) or the Pakistani mobile number used at checkout.
+        Enter your Order Number (e.g. <span className="font-mono text-[#111111]">PF-2026-3001</span>) or the Pakistani mobile number used at checkout.
       </p>
 
       <form
@@ -80,7 +79,7 @@ function TrackContent() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="PF-2026-1002 or 0300-4192831"
+            placeholder="PF-2026-3001 or 0300-8421190"
             className="w-full border border-[#D8D4CA] bg-white py-3.5 pl-10 pr-4 font-mono text-sm text-[#111111] outline-none focus:border-[#111111]"
           />
         </div>
@@ -96,7 +95,7 @@ function TrackContent() {
       {/* Live Demo Sample Orders */}
       <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px] text-[#5C5B56]">
         <span>Try live orders:</span>
-        {["PF-2026-1001", "PF-2026-1002", "PF-2026-1003", "PF-2026-1005"].map((sample) => (
+        {["PF-2026-3001", "PF-2026-3002", "PF-2026-3003"].map((sample) => (
           <button
             key={sample}
             type="button"
@@ -144,7 +143,7 @@ function TrackContent() {
               </div>
 
               {/* Progress Stepper */}
-              <div className="mt-7 grid grid-cols-3 gap-3 sm:grid-cols-6">
+              <div className="mt-7 grid grid-cols-3 gap-3 sm:grid-cols-5">
                 {STEPS.map((step, idx) => {
                   const done = currentIdx >= idx && order.status !== "returned";
                   return (

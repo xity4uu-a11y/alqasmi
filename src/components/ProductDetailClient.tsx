@@ -63,15 +63,7 @@ export function ProductDetailClient({
   const chartKey =
     product.item_type === "Cargo Pants" || product.item_type === "Trousers"
       ? "bottoms"
-      : product.item_type === "Leather Slides"
-      ? "slides"
-      : product.item_type === "Footwear"
-      ? "footwear"
-      : product.item_type === "Fine Jewelry"
-      ? "jewelry"
-      : product.item_type === "Bag" || product.item_type === "Leather Goods"
-      ? "bags"
-      : product.item_type === "Cap" || product.item_type === "Cashmere Cap"
+      : product.item_type === "Accessories" || product.item_type === "Cap" || product.item_type === "Cashmere Cap"
       ? "accessories"
       : "tops";
   const sizeChart = SIZE_CHARTS[chartKey];
@@ -167,16 +159,16 @@ export function ProductDetailClient({
 
           <div className="mt-4 grid grid-cols-3 gap-3 border border-[#E5E2DA] bg-white p-4 text-center text-[11px]">
             <div>
-              <p className="font-mono font-semibold text-[#111111]">Master-Verified QC</p>
-              <p className="mt-0.5 uppercase tracking-[0.12em] text-[#5C5B56]">Pre-Dispatch Photo</p>
+              <p className="font-mono font-semibold text-[#111111]">In Stock Locally</p>
+              <p className="mt-0.5 uppercase tracking-[0.12em] text-[#5C5B56]">Karachi Hub</p>
             </div>
             <div className="border-x border-[#E5E2DA]">
-              <p className="font-mono font-semibold text-[#9A7B4F]">Insured Express</p>
-              <p className="mt-0.5 uppercase tracking-[0.12em] text-[#5C5B56]">Complimentary Air</p>
+              <p className="font-mono font-semibold text-[#0F5132]">2–4 Days COD</p>
+              <p className="mt-0.5 uppercase tracking-[0.12em] text-[#5C5B56]">PostEx &amp; TCS</p>
             </div>
             <div>
               <p className="font-mono font-semibold text-[#111111]">14 Days</p>
-              <p className="mt-0.5 uppercase tracking-[0.12em] text-[#5C5B56]">Private Exchange</p>
+              <p className="mt-0.5 uppercase tracking-[0.12em] text-[#5C5B56]">Easy Exchange</p>
             </div>
           </div>
         </div>
@@ -195,17 +187,17 @@ export function ProductDetailClient({
             {product.name}
           </h1>
 
-          {/* Maison Pricing */}
+          {/* Everyday Pricing */}
           <div className="mt-4 flex flex-wrap items-baseline gap-3">
             <span className="font-mono text-2xl font-semibold tabular-nums text-[#111111]">
               {formatPKR(product.price_pkr)}
             </span>
-            <span className="border border-[#C5A879]/40 bg-[#C5A879]/10 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#7A5E35]">
-              Single-Piece Atelier Dispatch
+            <span className="border border-[#0F5132]/30 bg-[#0F5132]/10 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#0F5132]">
+              In Stock · Same-Day Dispatch
             </span>
           </div>
           <p className="mt-1.5 text-xs text-[#5C5B56]">
-            Includes complimentary insured white-glove air courier &amp; matte-black presentation box.
+            Free nationwide delivery above Rs 5,000 · Cash on Delivery, JazzCash, EasyPaisa &amp; Bank IBFT.
           </p>
 
           <p className="mt-4 text-sm leading-relaxed text-[#3E3D39]">{product.description}</p>
@@ -407,13 +399,13 @@ export function ProductDetailClient({
               },
               {
                 key: "craft" as const,
-                title: "Individual Atelier Allocation & Inspection",
-                body: `Individually allocated with our audited ${product.origin_city} specialist workshop upon your reservation. Passes macro stitch, grain, and weight QC with photographic proof before sealing in a rigid matte-black Paragon Falcon box.`,
+                title: "Paragon Falcon Custom Finishing & Local Pick-Pack-Ship",
+                body: `Produced with our audited ${product.origin_city} partner mill to exact GSM specs, finished with our matte-black Paragon Falcon woven collar label and hangtag, steam-checked at our Karachi hub, and packed in reusable frosted zip packaging.`,
               },
               {
                 key: "exchange" as const,
-                title: "White-Glove Delivery, Payments & 14-Day Private Exchange",
-                body: "Complimentary insured air courier to Karachi, Lahore, Islamabad & nationwide. Reserve via Private Bank Transfer (IBFT), JazzCash, EasyPaisa, or White-Glove COD. Message our Private WhatsApp Concierge within 14 days for priority exchanges.",
+                title: "2–4 Day Pakistan COD, Payments & 14-Day Easy Exchange",
+                body: "Ships via PostEx, Trax & TCS across Pakistan in 1–4 working days (Free above Rs 5,000; Rs 250 flat below). Pay via Cash on Delivery, JazzCash, EasyPaisa, or Bank IBFT. Wrong size? Message WhatsApp +92 321 1754734 within 14 days for a quick doorstep exchange.",
               },
             ].map((acc) => {
               const open = openSection === acc.key;

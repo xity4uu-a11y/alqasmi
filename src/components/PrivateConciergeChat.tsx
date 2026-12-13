@@ -27,45 +27,37 @@ function nowTime() {
 function generateConciergeReply(input: string): string {
   const q = input.toLowerCase();
 
-  if (/(size|fit|height|weight|chart|small|medium|large|xl|eu\s?\d|cm|inch)/i.test(q)) {
-    return "Paragon Falcon garments follow relaxed European quiet-luxury proportions. For outerwear & knits, select your true size (e.g. 5'7\"–5'10\" → M, 5'11\"–6'1\" → L). For suede loafers & calfskin slides, choose your true EU size (size up one if between sizes). Share your height, weight, or foot length in cm and I'll recommend your exact size.";
+  if (/(size|fit|height|weight|chart|small|medium|large|xl|waist|cm|inch)/i.test(q)) {
+    return "Our tees, hoodies, and overshirts have a clean relaxed boxy fit (5'6\"–5'10\" → M, 5'11\"–6'1\" → L). Trousers match standard waist sizes: S (28–30), M (31–32), L (33–34), XL (35–36). Share your height and weight or tap WhatsApp below (+92 321 1754734) and we'll confirm your exact size in 2 minutes.";
   }
-  if (/(shoe|loafer|suede|chappal|slide|sandal|leather)/i.test(q)) {
-    return "Our Sand-Taupe Suede Walk Loafers (Rs 26,500) use unlined water-repellent calf suede on a natural latex sole, while our Espresso & Cognac Atelier Slides (Rs 19,500–21,500) are handcrafted in full-grain vegetable-tanned calfskin with stacked leather soles. Every pair ships with cotton dustbags and pre-dispatch macro QC photos.";
+  if (/(tee|shirt|t-shirt|gsm|cotton|trouser|pant|cargo|chino|polo|hoodie|fabric|quality)/i.test(q)) {
+    return "All Paragon Falcon tees are cut in heavyweight 280GSM combed cotton jersey with structured ribbed collars (Rs 2,850–3,250), and our wide-leg pleated & cargo trousers use breathable 310GSM cotton-twill (Rs 4,950–5,850) — finished with our matte-black woven Paragon Falcon label.";
   }
-  if (/(necklace|jewelry|jewellery|gold|chain|onyx|silver|pendant|tarnish|waterproof)/i.test(q)) {
-    return "Our 18K PVD Gold chains (Rs 14,500–15,500) use triple-layer Vacuum PVD 18K gold over 316L surgical titanium — 100% waterproof, perfume-safe, and tarnish-resistant even in Karachi humidity. Our Black Onyx Pendant (Rs 18,500) is cast in solid rhodium-plated 925 sterling silver. Every piece arrives in a velvet-lined rigid box.";
+  if (/(deliver|shipping|days|karachi|lahore|islamabad|cod|pay|payment|bank|ibft|jazzcash|easypaisa|stock)/i.test(q)) {
+    return "All Drop 01 pieces ship directly from our Pakistan fulfillment hub via PostEx & TCS: 1–2 working days in Karachi/Hyderabad and 2–4 working days across Lahore, Islamabad & nationwide. Free Express Delivery on orders above Rs 5,000 (Rs 250 flat below), with Cash on Delivery, JazzCash, EasyPaisa & Bank IBFT.";
   }
-  if (/(cap|cashmere|coat|trench|overcoat|blazer|wool|fabric|quality|material)/i.test(q)) {
-    return "All coats & headwear are sourced individually (single-piece atelier allocation) from specialist cashmere-wool mills in Tongxiang & Inner Mongolia — 620–680gsm double-faced merino wool-cashmere for coats and logo-free brushed cashmere-wool for our Oatmeal Atelier Cap (Rs 13,500).";
-  }
-  if (/(deliver|shipping|days|karachi|lahore|islamabad|cod|pay|payment|bank|ibft|jazzcash|easypaisa)/i.test(q)) {
-    return "Every Paragon Falcon order includes complimentary insured white-glove air delivery (6–9 working days nationwide to Karachi, Lahore, Islamabad & across Pakistan) in our matte-black rigid box. You can reserve directly via Checkout using White-Glove COD, Private Bank IBFT, JazzCash, or EasyPaisa — with 14-day priority exchanges.";
-  }
-  if (/(order|track|reserve|buy|book|whatsapp|number|contact|call)/i.test(q)) {
-    return "You can place your reservation directly through our Checkout page in under 60 seconds, or leave your mobile number / email right here below and our Private Concierge will reach out personally with pre-dispatch QC photos and styling support.";
+  if (/(exchange|return|swap|refund|wrong)/i.test(q)) {
+    return "We offer 14-day hassle-free size exchanges across Pakistan. Just message us on WhatsApp at +92 321 1754734 with your order number and we arrange a doorstep rider swap in major cities.";
   }
 
-  return "Thank you for reaching out to Paragon Falcon Private Concierge. Every piece is individually allocated and hand-inspected before insured air dispatch across Pakistan. You can ask about sizing, cashmere-wool coats, suede loafers, calfskin slides, 18K PVD jewelry, or leave your contact below for a personal callback.";
+  return "Salam! Welcome to Paragon Falcon Care. All Drop 01 heavyweight tees, wide trousers, polos, and hoodies are in stock in Pakistan with 2–4 day COD delivery. Ask about sizing, fabric GSM, or tap below to chat directly on WhatsApp (+92 321 1754734).";
 }
 
 const QUICK_PROMPTS = [
-  "Size & fit recommendation",
-  "Suede loafers & calfskin slides",
-  "18K gold & onyx jewelry specs",
-  "Delivery time & COD / IBFT",
+  "Size & fit guide (S–XL)",
+  "280GSM tees & wide trousers",
+  "2–4 day COD & shipping",
+  "14-day easy exchange",
 ];
 
 export function PrivateConciergeChat() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
-  const [contact, setContact] = useState("");
-  const [contactSaved, setContactSaved] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: "welcome",
       sender: "concierge",
-      text: "Welcome to Paragon Falcon Private Concierge. Ask our Client Advisor about sizing, materials, footwear, 18K PVD jewelry, or insured nationwide delivery.",
+      text: "Salam! Welcome to Paragon Falcon Care. Ask about 280GSM tee & trouser sizing, 2–4 day nationwide COD delivery, or tap WhatsApp below to message us directly.",
       time: "Now",
     },
   ]);
@@ -114,49 +106,25 @@ export function PrivateConciergeChat() {
     sendText(input);
   };
 
-  const handleCallbackSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!contact.trim()) return;
-    const isPhone = /^(\+?92|03)\d/.test(contact.replace(/\s|-/g, ""));
-    try {
-      const res = await fetch("/api/newsletter", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contact: contact.trim(),
-          channel: isPhone ? "whatsapp" : "email",
-        }),
-      });
-      if (res.ok) {
-        setContactSaved("Received. Our Private Concierge will contact you shortly.");
-        setContact("");
-      } else {
-        setContactSaved("Saved — our concierge team has noted your details.");
-      }
-    } catch {
-      setContactSaved("Please try again in a moment.");
-    }
-  };
-
-  const whatsappDirectUrl = BRAND.whatsappNumber
-    ? buildWhatsAppUrl("Salam Paragon Falcon Private Concierge — I would like private assistance.")
-    : "";
+  const whatsappDirectUrl = buildWhatsAppUrl(
+    "Salam Paragon Falcon! I need help with sizing or placing an order."
+  );
 
   return (
     <>
-      {/* Floating Private Concierge Pill */}
+      {/* Floating WhatsApp Concierge Pill */}
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        aria-label="Open Paragon Falcon Private Concierge"
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 border border-[#C5A879]/45 bg-[#111111] px-4 py-2.5 text-xs font-medium tracking-[0.08em] text-[#F5F3EE] shadow-2xl transition-transform hover:-translate-y-0.5"
+        aria-label="Open Paragon Falcon WhatsApp Concierge"
+        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 border border-[#111111] bg-[#111111] px-4 py-2.5 text-xs font-medium tracking-[0.06em] text-[#F5F3EE] shadow-2xl transition-transform hover:-translate-y-0.5"
       >
-        <span className="h-2 w-2 rounded-full bg-[#C5A879]" />
+        <span className="h-2 w-2 rounded-full bg-[#25D366]" />
         <MessageCircle className="h-4 w-4" />
-        <span className="hidden sm:inline">Private Concierge</span>
+        <span className="hidden sm:inline">WhatsApp Concierge</span>
       </button>
 
-      {/* On-Site Private Concierge Drawer */}
+      {/* On-Site Concierge Drawer + Live Direct WhatsApp */}
       {open && (
         <div className="fixed bottom-20 right-4 z-50 flex max-h-[calc(100vh-6rem)] w-[calc(100vw-2rem)] max-w-[390px] flex-col overflow-hidden border border-[#2A2926] bg-[#FAFAF8] shadow-2xl sm:right-5">
           {/* Header */}
@@ -164,12 +132,12 @@ export function PrivateConciergeChat() {
             <div>
               <div className="flex items-center gap-2">
                 <Sparkles className="h-3.5 w-3.5 text-[#C5A879]" />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.22em]">
-                  Private Concierge
+                <span className="text-[11px] font-semibold uppercase tracking-[0.2em]">
+                  Paragon Falcon Care
                 </span>
               </div>
               <p className="mt-0.5 text-[10px] text-[#A8A59D]">
-                Paragon Falcon Client Advisor · Sizing &amp; Atelier Care
+                WhatsApp: {BRAND.whatsappDisplay} · Fast Sizing &amp; COD Help
               </p>
             </div>
             <button
@@ -204,13 +172,13 @@ export function PrivateConciergeChat() {
                   {m.text}
                 </div>
                 <span className="mt-1 text-[9px] uppercase tracking-[0.12em] text-[#8E8C84]">
-                  {m.sender === "client" ? "You" : "Maison Concierge"} · {m.time}
+                  {m.sender === "client" ? "You" : "Paragon Falcon"} · {m.time}
                 </span>
               </div>
             ))}
           </div>
 
-          {/* Quick Luxury Topic Pills */}
+          {/* Quick Prompts */}
           <div className="flex flex-wrap gap-1.5 border-t border-[#E5E2DA] bg-[#FAFAF8] px-3.5 py-2.5">
             {QUICK_PROMPTS.map((prompt) => (
               <button
@@ -233,7 +201,7 @@ export function PrivateConciergeChat() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about size, fabric, slides, 18K gold..."
+              placeholder="Ask about size, 280GSM tees, trousers, COD..."
               className="flex-1 bg-transparent text-xs text-[#111111] outline-none placeholder:text-[#9A9890]"
             />
             <button
@@ -245,43 +213,17 @@ export function PrivateConciergeChat() {
             </button>
           </form>
 
-          {/* Optional Personal Callback Box (or Direct WhatsApp once Founder configures real number) */}
+          {/* Direct WhatsApp Button (+92 321 1754734) */}
           <div className="border-t border-[#E5E2DA] bg-[#F3F2EE] px-4 py-3">
-            {whatsappDirectUrl ? (
-              <a
-                href={whatsappDirectUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="flex w-full items-center justify-center gap-2 bg-[#111111] py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F5F3EE] hover:opacity-90"
-              >
-                <Sparkles className="h-3.5 w-3.5 text-[#C5A879]" />
-                Continue Directly on WhatsApp
-              </a>
-            ) : (
-              <form onSubmit={handleCallbackSubmit} className="space-y-1.5">
-                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#5C5B56]">
-                  Request Personal Founder Callback
-                </p>
-                <div className="flex gap-1.5">
-                  <input
-                    type="text"
-                    value={contact}
-                    onChange={(e) => setContact(e.target.value)}
-                    placeholder="Your 03XX-XXXXXXX or email"
-                    className="flex-1 border border-[#D8D4CA] bg-white px-2.5 py-1.5 text-[11px] text-[#111111] outline-none focus:border-[#111111]"
-                  />
-                  <button
-                    type="submit"
-                    className="bg-[#111111] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white"
-                  >
-                    Send
-                  </button>
-                </div>
-                {contactSaved && (
-                  <p className="text-[10px] font-medium text-[#0F5132]">{contactSaved}</p>
-                )}
-              </form>
-            )}
+            <a
+              href={whatsappDirectUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="flex w-full items-center justify-center gap-2 bg-[#0F5132] py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white transition-opacity hover:opacity-90"
+            >
+              <MessageCircle className="h-3.5 w-3.5" />
+              Chat on WhatsApp ({BRAND.whatsappDisplay})
+            </a>
           </div>
         </div>
       )}

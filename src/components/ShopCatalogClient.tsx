@@ -14,27 +14,22 @@ interface ShopCatalogClientProps {
 
 const CATEGORIES = [
   { id: "all", label: "All Pieces" },
-  { id: "women", label: "Women" },
   { id: "men", label: "Men" },
-  { id: "unisex", label: "Objects & Jewelry" },
+  { id: "women", label: "Women" },
+  { id: "unisex", label: "Essentials" },
 ];
 
 const ITEM_TYPES = [
   "All Types",
-  "Outerwear",
-  "Tailoring",
-  "Knitwear",
-  "Shirt",
-  "Polo",
-  "Dress",
+  "T-Shirt",
   "Trousers",
-  "Footwear",
-  "Leather Slides",
-  "Fine Jewelry",
-  "Cashmere Cap",
-  "Leather Goods",
-  "Shacket",
+  "Polo",
+  "Shirt",
   "Hoodie",
+  "Overshirt",
+  "Knitwear",
+  "Outerwear",
+  "Accessories",
 ];
 
 export function ShopCatalogClient({
@@ -114,17 +109,17 @@ export function ShopCatalogClient({
       {/* Header */}
       <div className="border-b border-[#E5E2DA] pb-8">
           <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#9A7B4F]">
-            PARAGON FALCON · AUTUMN / WINTER MAISON EDIT
+            PARAGON FALCON · DROP 01 · IN STOCK IN PAKISTAN
           </p>
           <div className="mt-2 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <h1 className="font-serif text-4xl font-medium tracking-tight text-[#111111] sm:text-5xl">
               {category === "men"
-                ? "Men's Maison Edit"
+                ? "Men's High-Street Edit"
                 : category === "women"
-                ? "Women's Maison Edit"
+                ? "Women's Minimalist Edit"
                 : category === "unisex"
-                ? "Objects, Leather & Fine Jewelry"
-                : "Atelier Collection 01"}
+                ? "Everyday Essentials"
+                : "Drop 01 — Full Collection"}
             </h1>
           <p className="font-mono text-xs text-[#5C5B56]">
             {filtered.length} {filtered.length === 1 ? "piece" : "curated pieces"}
@@ -169,7 +164,7 @@ export function ShopCatalogClient({
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search trench, loafers, slides, 18K necklace..."
+                placeholder="Search 280GSM tee, pleated trousers, cargo, polo, hoodie..."
                 className="w-full border border-[#D8D4CA] bg-white py-2 pl-9 pr-8 text-xs text-[#111111] outline-none focus:border-[#111111]"
               />
               {query && (
@@ -219,7 +214,7 @@ export function ShopCatalogClient({
 
           <div className="flex items-center gap-1.5 text-[11px]">
             <span className="mr-1 uppercase tracking-[0.14em] text-[#8E8C84]">Size:</span>
-            {["ALL", "S", "M", "L", "XL", "OS", "EU 38", "EU 42", "50 cm"].map((sz) => (
+            {["ALL", "S", "M", "L", "XL", "OS"].map((sz) => (
               <button
                 key={sz}
                 type="button"

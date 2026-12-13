@@ -20,18 +20,18 @@ export const dynamic = "force-dynamic";
 export default function HomePage() {
   const products = getAllProducts();
   const flagshipSlugs = [
-    "ivory-double-faced-wool-trench",
-    "slate-double-faced-wool-overcoat",
-    "sand-suede-walk-loafers",
-    "espresso-calfskin-atelier-slides",
-    "cognac-calfskin-resort-slides",
-    "18k-gold-falcon-medallion-necklace",
-    "18k-gold-herringbone-necklace",
-    "espresso-intrecciato-calfskin-weekender",
-    "oatmeal-cashmere-wool-atelier-cap",
-    "espresso-structured-wool-blazer",
-    "camel-velour-suede-harrington-bomber",
-    "ecru-linen-silk-camp-shirt",
+    "heavyweight-boxy-tee-ivory",
+    "heavyweight-washed-tee-charcoal",
+    "stone-pleated-wide-trousers",
+    "slate-olive-twill-cargo-trousers",
+    "women-heavyweight-boxy-tee-chalk",
+    "women-high-waist-pleated-trousers",
+    "falcon-embroidered-boxy-tee-sage",
+    "midnight-relaxed-everyday-chinos",
+    "open-knit-johnny-polo-black",
+    "vertical-weave-linen-camp-shirt",
+    "women-washed-boxy-hoodie-charcoal",
+    "brushed-corduroy-utility-overshirt",
   ];
   const featured = flagshipSlugs
     .map((s) => products.find((p) => p.slug === s))
@@ -39,32 +39,32 @@ export default function HomePage() {
 
   const lookbookReels = [
     {
-      title: "Water-Repellent Suede Walk Loafers",
-      tag: "@paragonfalcon.pk · Footwear",
-      image: "/images/prod-suede-loafers.jpg",
-      slug: "sand-suede-walk-loafers",
-      caption: "Bench-Made Suede Loafers — Rs 26,500",
+      title: "280GSM Falcon Boxy Tee — Bone Ivory",
+      tag: "@paragonfalcon.pk · Bestseller",
+      image: "/images/prod-tee-ivory.jpg",
+      slug: "heavyweight-boxy-tee-ivory",
+      caption: "280GSM Combed Cotton — Rs 2,950",
     },
     {
-      title: "Hand-Stitched Calfskin Slides",
-      tag: "@paragonfalcon.pk · Atelier Chappal",
-      image: "/images/prod-men-chappal.jpg",
-      slug: "espresso-calfskin-atelier-slides",
-      caption: "Full-Grain Calfskin Slides — Rs 21,500",
+      title: "Double-Pleated Wide Trousers — Stone",
+      tag: "@paragonfalcon.pk · Tailored",
+      image: "/images/prod-men-pleated-trousers.jpg",
+      slug: "stone-pleated-wide-trousers",
+      caption: "310GSM Structured Twill — Rs 5,450",
     },
     {
-      title: "18K PVD Gold Herringbone Chain",
-      tag: "@paragonfalcon.pk · Fine Jewelry",
-      image: "/images/prod-women-necklace.jpg",
-      slug: "18k-gold-herringbone-necklace",
-      caption: "Waterproof 18K PVD Gold — Rs 14,500",
+      title: "Women's 260GSM Cropped Boxy Tee",
+      tag: "@paragonfalcon.pk · Women's Edit",
+      image: "/images/prod-women-tee-chalk.jpg",
+      slug: "women-heavyweight-boxy-tee-chalk",
+      caption: "Clean High-Street Cut — Rs 2,850",
     },
     {
-      title: "Intrecciato Calfskin Weekender",
-      tag: "@paragonfalcon.pk · Leather Goods",
-      image: "/images/prod-woven-weekender.jpg",
-      slug: "espresso-intrecciato-calfskin-weekender",
-      caption: "Hand-Woven Calfskin — Rs 48,500",
+      title: "Relaxed Twill Cargo Trousers — Olive",
+      tag: "@paragonfalcon.pk · Streetwear",
+      image: "/images/prod-men-cargo-olive.jpg",
+      slug: "slate-olive-twill-cargo-trousers",
+      caption: "Architectural Straight Leg — Rs 5,850",
     },
   ];
 
@@ -73,26 +73,26 @@ export default function HomePage() {
       {/* Editorial Campaign Hero — Full Retina 16:9 */}
       <section className="relative overflow-hidden border-b border-[#E5E2DA] bg-[#161513]">
         <div className="relative mx-auto max-w-[1680px]">
-          <div className="relative min-h-[78vh] w-full lg:min-h-[85vh]">
+          <div className="relative min-h-[78vh] w-full lg:min-h-[84vh]">
             <img
-              src="/images/hero-campaign.jpg"
-              alt="Paragon Falcon Atelier Collection 01 Luxury Campaign"
+              src="/images/hero-highstreet.jpg"
+              alt="Paragon Falcon Drop 01 Heavyweight Tees and Pleated Wide Trousers Campaign"
               className="absolute inset-0 h-full w-full object-cover object-[center_20%]"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0D0D0C]/82 via-[#0D0D0C]/40 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0D0D0C]/80 via-[#0D0D0C]/35 to-transparent" />
 
-            <div className="relative z-10 mx-auto flex min-h-[78vh] max-w-7xl flex-col justify-end px-4 pb-16 pt-28 sm:px-6 lg:min-h-[85vh] lg:justify-center lg:pb-0 lg:px-8">
+            <div className="relative z-10 mx-auto flex min-h-[78vh] max-w-7xl flex-col justify-end px-4 pb-16 pt-28 sm:px-6 lg:min-h-[84vh] lg:justify-center lg:pb-0 lg:px-8">
               <div className="max-w-xl text-white">
                 <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#D7C098]">
-                  Paragon Falcon Maison · Collection 01
+                  Drop 01 · In Stock in Pakistan
                 </p>
                 <h1 className="mt-4 font-serif text-5xl font-medium leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-                  Quiet Luxury.
+                  Heavyweight Form.
                   <br />
-                  Timeless Form.
+                  Everyday Precision.
                 </h1>
                 <p className="mt-5 max-w-md text-sm leading-relaxed text-[#E4E1D8]">
-                  Double-faced wool-cashmere tailoring, bench-made suede loafers, hand-stitched full-grain calfskin slides, brushed cashmere caps, and 18K PVD architectural jewelry — curated for Pakistan&apos;s most discerning wardrobes.
+                  280GSM combed-cotton boxy tees, double-pleated wide trousers, relaxed cargos, and everyday knit layers — finished with our matte-black Paragon Falcon label and dispatched across Pakistan in 2–4 days.
                 </p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -100,22 +100,22 @@ export default function HomePage() {
                     href="/shop"
                     className="inline-flex items-center gap-2.5 bg-[#F5F3EE] px-7 py-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#111111] transition-opacity hover:opacity-90"
                   >
-                    Explore All 24 Pieces
+                    Shop All 18 Pieces
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                   <Link
-                    href="/about"
+                    href="/shop?category=men"
                     className="inline-flex items-center gap-2 border border-white/55 bg-black/25 px-6 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-[#111111]"
                   >
-                    Our Maison
+                    Tees &amp; Trousers
                   </Link>
                 </div>
 
                 <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/20 pt-5 text-[10px] uppercase tracking-[0.18em] text-[#DFDCD4]">
-                  <span>Cashmere-Wool Tailoring</span>
-                  <span>Suede Loafers &amp; Calfskin Slides</span>
-                  <span>18K PVD Jewelry</span>
-                  <span>Woven Leather</span>
+                  <span>Tees From Rs 2,850</span>
+                  <span>Trousers From Rs 4,950</span>
+                  <span>Free Delivery Rs 5,000+</span>
+                  <span>2–4 Day COD</span>
                 </div>
               </div>
             </div>
@@ -123,29 +123,29 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Luxury Maison Pillars */}
+      {/* High-Street Brand Pillars */}
       <section className="border-b border-[#E5E2DA] bg-white">
         <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-[#E5E2DA] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
           {[
             {
               icon: ShieldCheck,
-              title: "Master-Verified Quality",
-              desc: "Every garment, shoe, and jewelry piece passes macro stitch, grain, and weight inspection before dispatch.",
+              title: "True 280–440GSM Fabrics",
+              desc: "Heavy combed cotton tees, 310GSM twill trousers, and 440GSM hoodies engineered to hold structure wash after wash.",
             },
             {
               icon: Sparkles,
-              title: "Single-Piece Precision",
-              desc: "Zero mass warehouse dumping — each reservation allocates your individual unit directly from the atelier.",
+              title: "Signature Falcon Branding",
+              desc: "Custom matte-black woven collar labels, tonal falcon embroidery, rigid hangtags, and frosted zip-lock packaging.",
             },
             {
               icon: Truck,
-              title: "Insured White-Glove Air",
-              desc: "Complimentary priority insured air courier in rigid matte-black boxes to Karachi, Lahore & Islamabad.",
+              title: "2–4 Day Pakistan COD",
+              desc: "In stock at our Karachi pick-pack-ship hub. Same-day 4 PM dispatch via PostEx, Trax & TCS nationwide.",
             },
             {
               icon: RefreshCw,
-              title: "Private Concierge Care",
-              desc: "1-on-1 WhatsApp sizing guidance, pre-dispatch QC photo proof, private IBFT / COD & 14-day exchanges.",
+              title: "14-Day Easy Exchange",
+              desc: "Need a different size? Message WhatsApp +92 321 1754734 for a quick doorstep size swap.",
             },
           ].map((item) => (
             <div key={item.title} className="flex items-start gap-3.5 px-6 py-7">
@@ -161,22 +161,22 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Featured Atelier Collection 01 */}
+      {/* Featured Drop 01 Grid */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="mb-10 flex flex-col items-start justify-between gap-4 border-b border-[#E5E2DA] pb-6 sm:flex-row sm:items-end">
           <div>
             <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[#9A7B4F]">
-              Curated Private Client Selection · 24 Numbered Silhouettes
+              Heavyweight Tees · Wide Trousers · Everyday Layers
             </p>
             <h2 className="mt-2 font-serif text-4xl font-medium tracking-tight text-[#111111]">
-              Atelier Collection 01
+              Drop 01 — Bestsellers
             </h2>
           </div>
           <Link
             href="/shop"
             className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-[#111111] underline underline-offset-8 transition-opacity hover:opacity-70"
           >
-            View All 24 Pieces
+            View All 18 Pieces
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -188,16 +188,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Dedicated Editorial Category Campaigns (Unique Non-Duplicated Photography) */}
+      {/* Dedicated Editorial Department Campaigns (Zero Duplication With Products) */}
       <section className="border-t border-[#E5E2DA] bg-[#F3F2EE] py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 flex items-end justify-between">
             <div>
               <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[#9A7B4F]">
-                Explore By Maison Department
+                Shop By Department
               </p>
               <h2 className="mt-2 font-serif text-4xl font-medium tracking-tight text-[#111111]">
-                Tailored For Every Circle
+                Built For Everyday Rotation
               </h2>
             </div>
           </div>
@@ -205,22 +205,22 @@ export default function HomePage() {
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {[
               {
-                label: "Women's Maison (8)",
-                sub: "Cashmere Trench · Tailored Blazer · Calfskin Slides · 18K Jewelry",
-                href: "/shop?category=women",
-                image: "/images/cat-women-edit.jpg",
-              },
-              {
-                label: "Men's Maison (8)",
-                sub: "Wool Overcoat · Suede Loafers · Calfskin Chappal · 18K Medallion",
+                label: "Men's Edit (8)",
+                sub: "280GSM Tees · Pleated Trousers · Cargos · Polos",
                 href: "/shop?category=men",
                 image: "/images/cat-men-edit.jpg",
               },
               {
-                label: "Objects & Jewelry (8)",
-                sub: "Intrecciato Weekender · Cashmere Cap · Onyx Sterling · Penny Loafers",
+                label: "Women's Edit (6)",
+                sub: "Boxy Tees · Wide Trousers · Hoodies · Ribbed Knits",
+                href: "/shop?category=women",
+                image: "/images/cat-women-edit.jpg",
+              },
+              {
+                label: "Essentials (4)",
+                sub: "Falcon Tees · 440GSM Hoodies · Quarter-Zips · Caps",
                 href: "/shop?category=unisex",
-                image: "/images/cat-unisex-edit.jpg",
+                image: "/images/prod-knit-sweater.jpg",
               },
             ].map((cat) => (
               <Link
@@ -249,18 +249,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Craft, Provenance & Signature Woven Finishing */}
+      {/* Custom Branding, Fabric Quality & Local Pick-Pack-Ship Story */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="text-[10px] font-medium uppercase tracking-[0.26em] text-[#9A7B4F]">
-              Our Maison Philosophy
+              Our Label &amp; Standard
             </p>
             <h2 className="mt-3 font-serif text-4xl font-medium leading-tight text-[#111111]">
-              Rare Materials. Individual Craft. Zero Compromise.
+              International-Grade Fits. Stocked Right Here in Pakistan.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#5C5B56]">
-              From Tongxiang cashmere-wool mills to Guangzhou full-grain leather workshops and Shenzhen 18K Vacuum PVD jewelry ateliers, every Paragon Falcon piece is allocated individually, hand-inspected for macro stitch and grain perfection, and dispatched via insured white-glove air courier straight to Pakistan.
+              Every Paragon Falcon tee, trouser, polo, and hoodie is manufactured to exact GSM specifications with our custom matte-black woven collar label, inspected in Karachi, and dispatched locally via PostEx &amp; TCS so you never wait weeks for your parcel.
             </p>
 
             <div className="mt-6 space-y-3 border-t border-[#E5E2DA] pt-6">
@@ -280,7 +280,7 @@ export default function HomePage() {
               href="/about"
               className="mt-8 inline-flex items-center gap-2 border border-[#111111] px-6 py-3.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#111111] transition-colors hover:bg-[#111111] hover:text-white"
             >
-              Discover Our Maison
+              Read Our Fabric Story
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -294,21 +294,21 @@ export default function HomePage() {
               />
               <div className="grid grid-cols-3 divide-x divide-[#E5E2DA] border-t border-[#E5E2DA] bg-white text-center">
                 <div className="px-3 py-5">
-                  <p className="font-mono text-xl font-semibold text-[#111111]">1-of-1</p>
+                  <p className="font-mono text-xl font-semibold text-[#111111]">280–440</p>
                   <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-[#5C5B56]">
-                    Individual Allocation
+                    Verified GSM Weight
                   </p>
                 </div>
                 <div className="px-3 py-5">
-                  <p className="font-mono text-xl font-semibold text-[#9A7B4F]">100% QC</p>
+                  <p className="font-mono text-xl font-semibold text-[#0F5132]">2–4 Days</p>
                   <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-[#5C5B56]">
-                    Pre-Dispatch Photo
+                    Nationwide COD
                   </p>
                 </div>
                 <div className="px-3 py-5">
-                  <p className="font-mono text-xl font-semibold text-[#111111]">6–9 Days</p>
+                  <p className="font-mono text-xl font-semibold text-[#111111]">14 Days</p>
                   <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-[#5C5B56]">
-                    Insured Air Express
+                    Easy Size Exchange
                   </p>
                 </div>
               </div>
@@ -317,19 +317,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Private Salon & Concierge Band */}
+      {/* Local Pick-Pack-Ship & Direct WhatsApp Band */}
       <HomeStudentBanner />
 
-      {/* Private Client Editorial Lookbook */}
+      {/* Street Lookbook Grid */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <div className="inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.22em] text-[#9A7B4F]">
               <Instagram className="h-3.5 w-3.5" />
-              <span>{BRAND.instagramHandle} · Private Lookbook</span>
+              <span>{BRAND.instagramHandle} · Street Lookbook</span>
             </div>
             <h2 className="mt-2 font-serif text-4xl font-medium tracking-tight text-[#111111]">
-              Signature Footwear, Slides &amp; Fine Jewelry
+              Signature Tees &amp; Wide Trousers
             </h2>
           </div>
           <a
@@ -363,7 +363,7 @@ export default function HomePage() {
                 <p className="text-xs font-medium">{reel.title}</p>
                 <p className="mt-0.5 text-[11px] text-[#DFDCD4]">{reel.caption}</p>
                 <span className="mt-2 inline-block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#E8D5B3] underline underline-offset-4">
-                  Reserve This Piece
+                  Shop This Piece
                 </span>
               </div>
             </Link>

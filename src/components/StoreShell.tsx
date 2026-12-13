@@ -12,22 +12,21 @@ import {
   Plus,
   Search,
   ShoppingBag,
-  Sparkles,
   Trash2,
   X,
 } from "lucide-react";
-import { BRAND, formatPKR } from "@/lib/constants";
+import { BRAND, buildWhatsAppUrl, formatPKR } from "@/lib/constants";
 import { BrandMark } from "./BrandMark";
 import { useCart } from "./CartContext";
 import { PrivateConciergeChat, openPrivateConcierge } from "./PrivateConciergeChat";
 
 const NAV_LINKS = [
-  { href: "/shop", label: "Collection", matchPath: "/shop", matchCategory: "" },
-  { href: "/shop?category=women", label: "Women", matchPath: "/shop", matchCategory: "women" },
+  { href: "/shop", label: "Shop All", matchPath: "/shop", matchCategory: "" },
   { href: "/shop?category=men", label: "Men", matchPath: "/shop", matchCategory: "men" },
-  { href: "/shop?category=unisex", label: "Objects & Jewelry", matchPath: "/shop", matchCategory: "unisex" },
-  { href: "/about", label: "Our Maison", matchPath: "/about", matchCategory: null },
-  { href: "/shipping", label: "Concierge", matchPath: "/shipping", matchCategory: null },
+  { href: "/shop?category=women", label: "Women", matchPath: "/shop", matchCategory: "women" },
+  { href: "/shop?category=unisex", label: "Essentials", matchPath: "/shop", matchCategory: "unisex" },
+  { href: "/about", label: "Our Craft", matchPath: "/about", matchCategory: null },
+  { href: "/shipping", label: "Shipping & COD", matchPath: "/shipping", matchCategory: null },
   { href: "/track", label: "Track Order", matchPath: "/track", matchCategory: null },
 ];
 
@@ -46,7 +45,7 @@ function DesktopNavLinks({ pathname }: { pathname: string }) {
           <Link
             key={link.href}
             href={link.href}
-            className={`text-[11px] font-medium uppercase tracking-[0.18em] transition-colors ${
+            className={`whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.18em] transition-colors ${
               active
                 ? "text-[#111111] underline underline-offset-8"
                 : "text-[#5C5B56] hover:text-[#111111]"
@@ -80,6 +79,9 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
   const [newsletterContact, setNewsletterContact] = useState("");
   const [newsletterMsg, setNewsletterMsg] = useState("");
 
+  const freeShippingRemaining = Math.max(0, BRAND.freeShippingThreshold - subtotal);
+  const freeShippingPct = Math.min(100, Math.round((subtotal / BRAND.freeShippingThreshold) * 100));
+
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (!searchQuery.trim()) return;
@@ -104,29 +106,29 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
       const data = await res.json();
       setNewsletterMsg(
         res.ok
-          ? "Registered for Paragon Falcon Private Client Releases."
-          : data.error || "Unable to register right now."
+          ? "Subscribed! You'll get early access to Paragon Falcon drops."
+          : data.error || "Unable to subscribe right now."
       );
       if (res.ok) setNewsletterContact("");
     } catch {
-      setNewsletterMsg("Unable to register right now.");
+      setNewsletterMsg("Unable to subscribe right now.");
     }
   };
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FAFAF8] text-[#111111]">
-      {/* Top Maison Announcement Bar */}
-      <div className="bg-[#111111] px-4 py-2 text-center text-[10px] font-medium uppercase tracking-[0.22em] text-[#E9E6DE]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-1">
-          <span>Paragon Falcon Maison · Collection 01</span>
+      {/* Top Announcement Bar */}
+      <div className="bg-[#111111] px-4 py-2 text-center text-[10px] font-medium uppercase tracking-[0.2em] text-[#E9E6DE]">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-1">
+          <span>Drop 01 · In Stock in Pakistan</span>
           <span className="hidden text-[#5C5952] sm:inline">·</span>
-          <span className="text-[#C5A879]">Complimentary Insured White-Glove Express</span>
+          <span className="text-[#C5A879]">Free Delivery Above Rs 5,000</span>
           <span className="hidden text-[#5C5952] md:inline">·</span>
-          <span className="hidden md:inline">Karachi · Lahore · Islamabad · Nationwide</span>
+          <span className="hidden md:inline">2–4 Day COD · 14-Day Easy Exchange</span>
         </div>
       </div>
 
-      {/* Main Sticky Luxury Header — Zero Internal Admin or Discount Clutter */}
+      {/* Main Sticky Header */}
       <header className="sticky top-0 z-40 border-b border-[#E5E2DA] bg-[#FAFAF8]/95 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-7">
@@ -139,7 +141,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
               <Menu className="h-5 w-5" />
             </button>
 
-            <Link href="/" aria-label="Paragon Falcon Home">
+            <Link href="/" aria-label="Paragon Falcon Home" className="shrink-0">
               <BrandMark variant="dark" size="md" />
             </Link>
 
@@ -150,7 +152,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
                     <Link
                       key={link.href}
                       href={link.href}
-                      className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#5C5B56] hover:text-[#111111]"
+                      className="whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.18em] text-[#5C5B56] hover:text-[#111111]"
                     >
                       {link.label}
                     </Link>
@@ -162,25 +164,22 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
             </Suspense>
           </div>
 
-          {/* Right: Private Concierge + Search + Bag */}
+          {/* Right: WhatsApp Support + Search + Bag */}
           <div className="flex items-center gap-3 sm:gap-4">
-            <button
-              type="button"
-              onClick={() =>
-                openPrivateConcierge(
-                  "I would like private styling or sizing assistance."
-                )
-              }
-              className="hidden items-center gap-1.5 border border-[#111111]/20 bg-[#111111]/[0.03] px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#111111] transition-colors hover:bg-[#111111] hover:text-white xl:inline-flex"
+            <a
+              href={buildWhatsAppUrl("Salam Paragon Falcon! I need quick sizing or order help.")}
+              target="_blank"
+              rel="noreferrer"
+              className="hidden items-center gap-1.5 whitespace-nowrap border border-[#111111]/20 bg-[#111111]/[0.03] px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#111111] transition-colors hover:bg-[#111111] hover:text-white xl:inline-flex"
             >
-              <Sparkles className="h-3 w-3 text-[#9A7B4F]" />
-              Private Stylist
-            </button>
+              <MessageCircle className="h-3 w-3 text-[#0F5132]" />
+              WhatsApp
+            </a>
 
             <button
               type="button"
               onClick={() => setSearchOpen((s) => !s)}
-              aria-label="Search maison catalog"
+              aria-label="Search catalog"
               className="p-1.5 text-[#111111] transition-opacity hover:opacity-65"
             >
               <Search className="h-[18px] w-[18px]" />
@@ -211,7 +210,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
                 autoFocus
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search cashmere trench, suede loafers, calfskin slides, 18K necklace, cashmere cap..."
+                placeholder="Search 280GSM boxy tee, pleated trousers, cargo, knit polo, hoodie..."
                 className="flex-1 bg-transparent text-sm text-[#111111] outline-none placeholder:text-[#9A9890]"
               />
               <button
@@ -257,17 +256,15 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
                   {link.label}
                 </Link>
               ))}
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  openPrivateConcierge("I would like private sizing or styling assistance.");
-                }}
-                className="mt-2 flex items-center gap-2 text-left text-xs font-medium uppercase tracking-[0.18em] text-[#9A7B4F]"
+              <a
+                href={buildWhatsAppUrl("Salam Paragon Falcon! I need help with sizing or ordering.")}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-2 flex items-center gap-2 text-left text-xs font-medium uppercase tracking-[0.18em] text-[#0F5132]"
               >
-                <Sparkles className="h-4 w-4" />
-                Private Client Stylist
-              </button>
+                <MessageCircle className="h-4 w-4" />
+                WhatsApp {BRAND.whatsappDisplay}
+              </a>
             </nav>
           </div>
         </div>
@@ -276,15 +273,15 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
       {/* Main Content */}
       <main className="flex-1">{children}</main>
 
-      {/* Luxury Maison Footer */}
+      {/* Clean High-Street Footer */}
       <footer className="border-t border-[#232220] bg-[#0D0D0C] text-[#E8E6DF]">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
           <div>
             <BrandMark variant="light" size="md" />
             <p className="mt-4 text-xs leading-relaxed text-[#A3A19A]">
-              Pakistan&apos;s premier quiet-luxury maison. Double-faced wool-cashmere tailoring, bench-made calfskin footwear &amp; slides, 18K PVD architectural jewelry, and woven leather objects delivered with white-glove precision.
+              Contemporary Pakistani high-street essentials. Heavyweight 280GSM boxy tees, double-pleated wide trousers, relaxed cargos, and knit layers stocked locally for fast 2–4 day nationwide COD delivery.
             </p>
-            <div className="mt-5 flex items-center gap-4">
+            <div className="mt-5 flex flex-wrap items-center gap-4">
               <a
                 href={BRAND.instagramUrl}
                 target="_blank"
@@ -294,47 +291,48 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
                 <Instagram className="h-4 w-4" />
                 {BRAND.instagramHandle}
               </a>
-              <button
-                type="button"
-                onClick={() => openPrivateConcierge("I have an inquiry about Collection 01.")}
+              <a
+                href={buildWhatsAppUrl("Salam Paragon Falcon! I have a question about Drop 01.")}
+                target="_blank"
+                rel="noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs text-[#C5A879] transition-opacity hover:opacity-80"
               >
                 <MessageCircle className="h-4 w-4" />
-                Private Concierge
-              </button>
+                {BRAND.whatsappDisplay}
+              </a>
             </div>
           </div>
 
           <div>
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white">
-              Maison Collections
+              Drop 01 Collections
             </h3>
             <ul className="mt-4 space-y-2.5 text-xs text-[#A3A19A]">
-              <li><Link href="/shop" className="hover:text-white">Atelier Collection 01 — All 24 Pieces</Link></li>
-              <li><Link href="/shop?category=women" className="hover:text-white">Women&apos;s Maison Edit (8)</Link></li>
-              <li><Link href="/shop?category=men" className="hover:text-white">Men&apos;s Maison Edit (8)</Link></li>
-              <li><Link href="/shop?category=unisex" className="hover:text-white">Leather, Footwear &amp; Jewelry (8)</Link></li>
+              <li><Link href="/shop" className="hover:text-white">Shop All 18 Pieces</Link></li>
+              <li><Link href="/shop?category=men" className="hover:text-white">Men&apos;s Edit — Tees &amp; Trousers (8)</Link></li>
+              <li><Link href="/shop?category=women" className="hover:text-white">Women&apos;s Edit (6)</Link></li>
+              <li><Link href="/shop?category=unisex" className="hover:text-white">Everyday Essentials (4)</Link></li>
             </ul>
           </div>
 
           <div>
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white">
-              Private Client Care
+              Customer Care
             </h3>
             <ul className="mt-4 space-y-2.5 text-xs text-[#A3A19A]">
-              <li><Link href="/track" className="hover:text-white">Live Insured Air Tracking</Link></li>
-              <li><Link href="/shipping" className="hover:text-white">White-Glove Delivery &amp; Exchange</Link></li>
-              <li><Link href="/about" className="hover:text-white">Our Maison &amp; Heritage</Link></li>
-              <li className="pt-1 text-[#7D7B74]">{BRAND.whatsappDisplay} · {BRAND.email}</li>
+              <li><Link href="/track" className="hover:text-white">Track Your Parcel</Link></li>
+              <li><Link href="/shipping" className="hover:text-white">2–4 Day Delivery &amp; 14-Day Exchange</Link></li>
+              <li><Link href="/about" className="hover:text-white">Our Fabric &amp; Craft Standard</Link></li>
+              <li className="pt-1 text-[#7D7B74]">WhatsApp: {BRAND.whatsappDisplay} · {BRAND.email}</li>
             </ul>
           </div>
 
           <div>
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white">
-              Private Client Registry
+              Drop Alerts &amp; Early Access
             </h3>
             <p className="mt-4 text-xs leading-relaxed text-[#A3A19A]">
-              Join our private list via WhatsApp or email for early invitations to numbered cashmere, fine jewelry &amp; bespoke calfskin editions.
+              Join via WhatsApp or email for early access to restocks, limited colorways, and Drop 02 releases.
             </p>
             <form onSubmit={handleNewsletter} className="mt-4 flex">
               <input
@@ -342,14 +340,14 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
                 required
                 value={newsletterContact}
                 onChange={(e) => setNewsletterContact(e.target.value)}
-                placeholder="Email or 0300-XXXXXXX"
+                placeholder="Email or 03XX-XXXXXXX"
                 className="w-full border border-[#323230] bg-[#161614] px-3 py-2.5 text-xs text-white outline-none placeholder:text-[#706E68] focus:border-[#C5A879]"
               />
               <button
                 type="submit"
                 className="bg-[#F5F3EE] px-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#111111] transition-opacity hover:opacity-90"
               >
-                Enroll
+                Join
               </button>
             </form>
             {newsletterMsg && (
@@ -357,30 +355,30 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
             )}
 
             <div className="mt-6 flex flex-wrap gap-1.5 text-[10px] uppercase tracking-[0.12em] text-[#A3A19A]">
-              <span className="border border-[#2C2C2A] px-2 py-1">White-Glove COD</span>
-              <span className="border border-[#2C2C2A] px-2 py-1">Private IBFT</span>
+              <span className="border border-[#2C2C2A] px-2 py-1">Cash on Delivery</span>
               <span className="border border-[#2C2C2A] px-2 py-1">JazzCash</span>
               <span className="border border-[#2C2C2A] px-2 py-1">EasyPaisa</span>
+              <span className="border border-[#2C2C2A] px-2 py-1">Bank IBFT</span>
             </div>
           </div>
         </div>
 
         <div className="border-t border-[#1F1F1D] px-4 py-5 text-center text-[11px] text-[#7D7B74]">
-          © {new Date().getFullYear()} PARAGON FALCON MAISON PAKISTAN. Clifton Karachi · Gulberg Lahore · F-6 Islamabad.
+          © {new Date().getFullYear()} PARAGON FALCON PAKISTAN. Karachi Pick-Pack-Ship Hub · Nationwide PostEx &amp; TCS COD.
         </div>
       </footer>
 
-      {/* On-Site Private Concierge Chat Widget */}
+      {/* On-Site WhatsApp Concierge Chat Widget */}
       <PrivateConciergeChat />
 
-      {/* Slide-Over Luxury Bag Drawer */}
+      {/* Slide-Over Shopping Bag Drawer */}
       {isOpen && (
         <div className="fixed inset-0 z-50 flex justify-end">
           <div className="fixed inset-0 bg-black/50 backdrop-blur-[2px]" onClick={closeCart} />
           <aside className="relative z-10 flex h-full w-full max-w-md flex-col bg-[#FAFAF8] shadow-2xl">
             <div className="flex items-center justify-between border-b border-[#E5E2DA] px-6 py-5">
               <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-[#111111]">
-                Atelier Bag ({itemCount})
+                Shopping Bag ({itemCount})
               </h2>
               <button
                 type="button"
@@ -392,26 +390,40 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
               </button>
             </div>
 
+            {/* Free Delivery Progress Bar (Rs 5,000 threshold) */}
             <div className="border-b border-[#E5E2DA] bg-[#F3F2EE] px-6 py-3">
-              <p className="text-[11px] font-medium text-[#111111]">
-                ✓ Complimentary Insured White-Glove Air Delivery &amp; Rigid Box Included
-              </p>
+              {freeShippingRemaining === 0 ? (
+                <p className="text-[11px] font-medium text-[#0F5132]">
+                  ✓ Unlocked! Free Nationwide Express Delivery across Pakistan
+                </p>
+              ) : (
+                <p className="text-[11px] font-medium text-[#111111]">
+                  Add {formatPKR(freeShippingRemaining)} more to unlock{" "}
+                  <span className="text-[#0F5132]">Free Nationwide Delivery</span>
+                </p>
+              )}
+              <div className="mt-2 h-1 w-full bg-[#DFDCD4]">
+                <div
+                  className="h-full bg-[#111111] transition-all duration-300"
+                  style={{ width: `${freeShippingPct}%` }}
+                />
+              </div>
             </div>
 
             <div className="flex-1 overflow-y-auto px-6 py-5">
               {items.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center text-center">
                   <ShoppingBag className="h-8 w-8 text-[#B5B2A8]" />
-                  <p className="mt-4 font-serif text-2xl text-[#111111]">Your atelier bag is empty</p>
+                  <p className="mt-4 font-serif text-2xl text-[#111111]">Your shopping bag is empty</p>
                   <p className="mt-1 text-xs text-[#5C5B56]">
-                    Discover double-faced cashmere coats, suede walk loafers, hand-stitched calfskin slides, and 18K PVD architectural jewelry.
+                    Explore 280GSM heavyweight boxy tees, double-pleated wide trousers, relaxed cargos, and knit polos.
                   </p>
                   <Link
                     href="/shop"
                     onClick={closeCart}
                     className="mt-6 bg-[#111111] px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-white"
                   >
-                    Explore Collection 01
+                    Shop Drop 01
                   </Link>
                 </div>
               ) : (
@@ -488,13 +500,15 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
             {items.length > 0 && (
               <div className="border-t border-[#E5E2DA] bg-white p-6">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-[#5C5B56]">Total (Insured Express Included)</span>
+                  <span className="text-[#5C5B56]">Subtotal</span>
                   <span className="font-mono font-semibold tabular-nums text-[#111111]">
                     {formatPKR(subtotal)}
                   </span>
                 </div>
                 <p className="mt-1 text-[11px] text-[#7D7B74]">
-                  Pre-dispatch QC photo proof · Rigid presentation box · Private IBFT or COD.
+                  {freeShippingRemaining === 0
+                    ? "Free Express COD Delivery · Ships in 2–4 working days."
+                    : `Flat Rs ${BRAND.standardShippingPkr} shipping · Cash on Delivery & 14-day exchange.`}
                 </p>
 
                 <Link
@@ -502,25 +516,23 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
                   onClick={closeCart}
                   className="mt-4 flex w-full items-center justify-center gap-2 bg-[#111111] py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-white transition-opacity hover:opacity-90"
                 >
-                  Proceed to Private Checkout
+                  Proceed to Checkout (COD / Online)
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    closeCart();
-                    openPrivateConcierge(
-                      `I would like assistance reserving: ${items
-                        .map((i) => `${i.name} (${i.color}, ${i.size}) x${i.qty}`)
-                        .join(", ")} — Total ${formatPKR(subtotal)}`
-                    );
-                  }}
+                <a
+                  href={buildWhatsAppUrl(
+                    `Salam Paragon Falcon! I'd like to order: ${items
+                      .map((i) => `${i.name} (${i.color}, ${i.size}) x${i.qty}`)
+                      .join(", ")} — Subtotal ${formatPKR(subtotal)}`
+                  )}
+                  target="_blank"
+                  rel="noreferrer"
                   className="mt-2.5 flex w-full items-center justify-center gap-2 border border-[#111111] py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-[#111111] transition-colors hover:bg-[#F3F2EE]"
                 >
-                  <MessageCircle className="h-3.5 w-3.5 text-[#9A7B4F]" />
-                  Ask Private Concierge About Bag
-                </button>
+                  <MessageCircle className="h-3.5 w-3.5 text-[#0F5132]" />
+                  Order Directly on WhatsApp
+                </a>
               </div>
             )}
           </aside>
