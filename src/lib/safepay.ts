@@ -33,9 +33,7 @@ export async function createSafepayCheckoutSession(params: {
 }): Promise<{ checkoutUrl: string; tracker: string }> {
   const cfg = getSafepayConfig();
   if (!cfg.enabled) {
-    throw new Error(
-      "Safepay Pakistan is not configured yet. Add SAFEPAY_API_KEY in Vercel Environment Variables."
-    );
+    throw new Error("ONLINE_PAYMENTS_UNAVAILABLE");
   }
 
   const initRes = await fetch(`${cfg.baseUrl}/order/v1/init`, {
@@ -50,14 +48,14 @@ export async function createSafepayCheckoutSession(params: {
   });
 
   if (!initRes.ok) {
-    const text = await initRes.text();
-    throw new Error(`Safepay init failed (${initRes.status}): ${text}`);
+    console.error("Safepay init failed with status:", initRes.status);
+    throw new Error("PAYMENT_INIT_FAILED");
   }
 
   const json = (await initRes.json()) as { data?: { token?: string } };
   const tracker = json.data?.token;
   if (!tracker) {
-    throw new Error("Safepay did not return a payment tracker token.");
+    throw new Error("PAYMENT_INIT_FAILED");
   }
 
   const redirectUrl = `${params.siteUrl}/order/${encodeURIComponent(params.orderNumber)}?paid=safepay`;
@@ -90,5 +88,8 @@ export function verifySafepaySignature(rawBody: string, signatureHeader: string 
     .update(rawBody)
     .digest("hex");
   if (expected.length !== signatureHeader.length) return false;
-  return crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(signatureHeader));
+  return crypto.timingSafeEqual(
+    Buffer.from(expected, "utf8"),
+    Buffer.from(signatureHeader, "utf8")
+  );
 }

@@ -21,12 +21,13 @@ import {
   formatPKR,
   getCityInfo,
 } from "@/lib/constants";
-import type { Product, Review } from "@/lib/types";
+import type { PublicProduct } from "@/lib/sanitize";
+import type { Review } from "@/lib/types";
 import { useCart } from "./CartContext";
 import { openPrivateConcierge } from "./PrivateConciergeChat";
 
 interface ProductDetailClientProps {
-  product: Product;
+  product: PublicProduct;
   initialReviews: Review[];
 }
 

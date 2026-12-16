@@ -1,93 +1,161 @@
+import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { isAdminAuthenticated } from "@/lib/auth";
+import {
+  ORDER_RECEIPT_COOKIE,
+  createOrderReceiptToken,
+  isAdminAuthenticated,
+} from "@/lib/auth";
 import { BRAND, getCityInfo } from "@/lib/constants";
 import {
   getAllOrders,
   getDb,
   getDiscountByCode,
   getOrderByNumber,
-  getOrdersByPhone,
   mapOrderRow,
   mapProductRow,
 } from "@/lib/db";
 import { sendNewOrderNotifications } from "@/lib/notifications";
 import { syncOrderToCloudPostgres } from "@/lib/postgres";
-import type { OrderItem } from "@/lib/types";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import {
+  phonesMatchConstantTime,
+  stripHtmlTags,
+  toPublicOrder,
+} from "@/lib/sanitize";
+import type { OrderItem, Product } from "@/lib/types";
+
+const ORDER_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+function generateSecureOrderNumber(db: ReturnType<typeof getDb>): string {
+  const year = new Date().getFullYear();
+  for (let attempt = 0; attempt < 10; attempt++) {
+    const bytes = crypto.randomBytes(6);
+    let suffix = "";
+    for (let i = 0; i < 6; i++) {
+      suffix += ORDER_ALPHABET[bytes[i] % ORDER_ALPHABET.length];
+    }
+    const candidate = `PF-${year}-${suffix}`;
+    const existing = db
+      .prepare("SELECT 1 FROM orders WHERE order_number = ?")
+      .get(candidate);
+    if (!existing) return candidate;
+  }
+  return `PF-${year}-${crypto.randomBytes(5).toString("hex").toUpperCase()}`;
+}
 
 const createOrderSchema = z.object({
-  customerName: z.string().min(2).max(100),
-  phone: z.string().min(10).max(20),
-  email: z.string().email().optional().or(z.literal("")),
-  city: z.string().min(2).max(60),
-  address: z.string().min(8).max(300),
+  customerName: z.string().trim().min(2).max(100),
+  phone: z.string().trim().min(10).max(20),
+  email: z.string().trim().email().max(120).optional().or(z.literal("")),
+  city: z.string().trim().min(2).max(60),
+  address: z.string().trim().min(8).max(300),
   paymentMethod: z.enum(["cod", "jazzcash", "easypaisa", "bank_transfer"]),
-  paymentReference: z.string().max(80).optional().nullable(),
-  discountCode: z.string().max(32).optional().nullable(),
-  notes: z.string().max(300).optional().nullable(),
+  paymentReference: z.string().trim().max(80).optional().nullable(),
+  discountCode: z.string().trim().max(32).optional().nullable(),
+  notes: z.string().trim().max(300).optional().nullable(),
   items: z
     .array(
       z.object({
         productId: z.number().int().positive(),
-        size: z.string().min(1).max(12),
-        color: z.string().min(1).max(40),
-        qty: z.number().int().min(1).max(20),
+        size: z.string().trim().min(1).max(16),
+        color: z.string().trim().min(1).max(40),
+        qty: z.number().int().min(1).max(10),
       })
     )
-    .min(1),
+    .min(1)
+    .max(25),
 });
 
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
-    const orderNumber = searchParams.get("orderNumber");
-    const phone = searchParams.get("phone");
+    const orderNumber = searchParams.get("orderNumber")?.trim() || "";
+    const phone = searchParams.get("phone")?.trim() || "";
 
-    if (orderNumber) {
+    // Public order tracking: requires BOTH orderNumber AND matching phone (anti-IDOR)
+    if (orderNumber || phone) {
+      const ip = getClientIp(req);
+      const rl = checkRateLimit(`order-track:${ip}`, 15, 10 * 60 * 1000);
+      if (!rl.allowed) {
+        return NextResponse.json(
+          { error: "Too many tracking requests. Please wait a few minutes." },
+          {
+            status: 429,
+            headers: { "Retry-After": String(rl.retryAfterSec) },
+          }
+        );
+      }
+
+      if (!orderNumber || !phone) {
+        return NextResponse.json(
+          {
+            error:
+              "Please enter both your Order Number (PF-2026-XXXXXX) and the mobile number used at checkout.",
+          },
+          { status: 400 }
+        );
+      }
+
       const order = getOrderByNumber(orderNumber);
-      if (!order) {
+      if (!order || !phonesMatchConstantTime(order.phone, phone)) {
         return NextResponse.json(
-          { error: "Order not found. Double-check your PF order number." },
+          {
+            error:
+              "Order not found. Double-check both your order number and checkout mobile number.",
+          },
           { status: 404 }
         );
       }
-      return NextResponse.json({ orders: [order] });
-    }
 
-    if (phone) {
-      const orders = getOrdersByPhone(phone);
-      if (orders.length === 0) {
-        return NextResponse.json(
-          { error: "No orders found for this mobile number." },
-          { status: 404 }
-        );
-      }
-      return NextResponse.json({ orders });
+      return NextResponse.json({
+        orders: [toPublicOrder(order, { includeFullDelivery: false })],
+      });
     }
 
     if (!(await isAdminAuthenticated())) {
-      return NextResponse.json({ error: "Founder authentication required" }, { status: 401 });
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
     return NextResponse.json({ orders: getAllOrders() });
   } catch (err) {
-    console.error("GET /api/orders error:", err);
-    return NextResponse.json({ error: "Failed to fetch orders" }, { status: 500 });
+    console.error("GET /api/orders error:", err instanceof Error ? err.message : "unknown");
+    return NextResponse.json({ error: "Unable to look up orders right now." }, { status: 500 });
   }
 }
 
 export async function POST(req: NextRequest) {
+  const ip = getClientIp(req);
+  const rl = checkRateLimit(`order-create:${ip}`, 8, 15 * 60 * 1000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Too many checkout attempts. Please wait a few minutes and try again." },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rl.retryAfterSec) },
+      }
+    );
+  }
+
   try {
     const body = await req.json();
     const parsed = createOrderSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: "Please complete all required checkout fields.", details: parsed.error.flatten() },
+        { error: "Please complete all required checkout fields accurately." },
         { status: 400 }
       );
     }
 
     const data = parsed.data;
+    const phoneDigits = data.phone.replace(/\D/g, "");
+    if (phoneDigits.length < 10 || phoneDigits.length > 15) {
+      return NextResponse.json(
+        { error: "Please enter a valid Pakistani mobile number (e.g. 03XX-XXXXXXX)." },
+        { status: 400 }
+      );
+    }
+
     if (
       data.paymentMethod !== "cod" &&
       (!data.paymentReference || data.paymentReference.trim().length < 4)
@@ -99,27 +167,64 @@ export async function POST(req: NextRequest) {
     }
 
     const db = getDb();
+    const productCache = new Map<number, Product>();
+    const requestedByProductSize = new Map<string, number>();
+
+    // First pass: load products, validate sizes & colors, aggregate total qty per (productId, size)
+    for (const item of data.items) {
+      let product = productCache.get(item.productId);
+      if (!product) {
+        const row = db.prepare("SELECT * FROM products WHERE id = ?").get(item.productId);
+        if (!row) {
+          return NextResponse.json(
+            { error: "One of the items in your bag is no longer available." },
+            { status: 400 }
+          );
+        }
+        product = mapProductRow(row);
+        productCache.set(item.productId, product);
+      }
+
+      if (!product.sizes.includes(item.size)) {
+        return NextResponse.json(
+          { error: `Invalid size selected for ${product.name}.` },
+          { status: 400 }
+        );
+      }
+
+      const key = `${product.id}::${item.size}`;
+      requestedByProductSize.set(key, (requestedByProductSize.get(key) ?? 0) + item.qty);
+    }
+
+    // Verify aggregated stock before creating order (prevents duplicate-line stock bypass)
+    const updatedStocks = new Map<number, Record<string, number>>();
+    for (const [key, totalQty] of requestedByProductSize.entries()) {
+      const [idStr, size] = key.split("::");
+      const productId = Number(idStr);
+      const product = productCache.get(productId)!;
+      const available = product.stock[size] ?? 0;
+      if (available < totalQty) {
+        return NextResponse.json(
+          { error: `Only ${available} left in size ${size} for ${product.name}.` },
+          { status: 400 }
+        );
+      }
+      const nextStock = updatedStocks.get(productId) ?? { ...product.stock };
+      nextStock[size] = Math.max(0, available - totalQty);
+      updatedStocks.set(productId, nextStock);
+    }
+
+    // Server-authoritative pricing calculation strictly from DB rows
     const resolvedItems: OrderItem[] = [];
     let subtotalPkr = 0;
     let supplierCostPkr = 0;
 
-    const stockUpdates: { productId: number; newStock: Record<string, number> }[] = [];
     for (const item of data.items) {
-      const row = db.prepare("SELECT * FROM products WHERE id = ?").get(item.productId);
-      if (!row) {
-        return NextResponse.json(
-          { error: "One of the items in your bag is no longer available." },
-          { status: 400 }
-        );
-      }
-      const product = mapProductRow(row);
-      const available = product.stock[item.size] ?? 0;
-      if (available < item.qty) {
-        return NextResponse.json(
-          { error: `Only ${available} left in size ${item.size} for ${product.name}.` },
-          { status: 400 }
-        );
-      }
+      const product = productCache.get(item.productId)!;
+      const matchedColor =
+        product.colors.find((c) => c.name.toLowerCase() === item.color.toLowerCase())?.name ??
+        product.colors[0]?.name ??
+        "Default";
 
       resolvedItems.push({
         productId: product.id,
@@ -128,7 +233,7 @@ export async function POST(req: NextRequest) {
         name: product.name,
         image: product.images[0] || "/images/prod-graphic-tee.jpg",
         size: item.size,
-        color: item.color,
+        color: matchedColor,
         qty: item.qty,
         unitPricePkr: product.price_pkr,
         landedCostPkr: product.landed_cost_pkr,
@@ -139,10 +244,6 @@ export async function POST(req: NextRequest) {
 
       subtotalPkr += product.price_pkr * item.qty;
       supplierCostPkr += product.landed_cost_pkr * item.qty;
-      stockUpdates.push({
-        productId: product.id,
-        newStock: { ...product.stock, [item.size]: Math.max(0, available - item.qty) },
-      });
     }
 
     let appliedCode: string | null = null;
@@ -154,8 +255,8 @@ export async function POST(req: NextRequest) {
           appliedCode = discount.code;
           discountPkr =
             discount.type === "percent"
-              ? Math.round((subtotalPkr * discount.value) / 100)
-              : Math.min(subtotalPkr, discount.value);
+              ? Math.round((subtotalPkr * Math.min(50, Math.max(0, discount.value))) / 100)
+              : Math.min(subtotalPkr, Math.max(0, discount.value));
         }
       }
     }
@@ -167,16 +268,20 @@ export async function POST(req: NextRequest) {
     const netProfitPkr = totalPkr - supplierCostPkr;
 
     const cityInfo = getCityInfo(data.city);
-    const orderCountRow = db.prepare("SELECT COUNT(*) as c FROM orders").get();
-    const nextSeq = 1001 + Number(orderCountRow?.c ?? 0);
-    const orderNumber = `PF-2026-${nextSeq}`;
+    const orderNumber = generateSecureOrderNumber(db);
+
+    const safeName = stripHtmlTags(data.customerName);
+    const safeAddress = stripHtmlTags(data.address);
+    const safeCity = stripHtmlTags(data.city);
+    const safeNotes = data.notes ? stripHtmlTags(data.notes) : null;
+    const safeRef = data.paymentReference ? stripHtmlTags(data.paymentReference) : null;
 
     db.exec("BEGIN");
     try {
-      for (const upd of stockUpdates) {
+      for (const [productId, newStock] of updatedStocks.entries()) {
         db.prepare("UPDATE products SET stock_json = ? WHERE id = ?").run(
-          JSON.stringify(upd.newStock),
-          upd.productId
+          JSON.stringify(newStock),
+          productId
         );
       }
 
@@ -197,13 +302,13 @@ export async function POST(req: NextRequest) {
         )
         .run(
           orderNumber,
-          data.customerName.trim(),
+          safeName,
           data.phone.trim(),
           (data.email || "").trim(),
-          data.city.trim(),
-          data.address.trim(),
+          safeCity,
+          safeAddress,
           data.paymentMethod,
-          data.paymentReference ? data.paymentReference.trim() : null,
+          safeRef,
           subtotalPkr,
           appliedCode,
           discountPkr,
@@ -213,7 +318,7 @@ export async function POST(req: NextRequest) {
           netProfitPkr,
           cityInfo.courier,
           JSON.stringify(resolvedItems),
-          data.notes ? data.notes.trim() : null
+          safeNotes
         );
 
       db.exec("COMMIT");
@@ -225,13 +330,28 @@ export async function POST(req: NextRequest) {
         syncOrderToCloudPostgres(orderObj),
         sendNewOrderNotifications(orderObj),
       ]);
-      return NextResponse.json({ order: orderObj }, { status: 201 });
+
+      const res = NextResponse.json(
+        { order: toPublicOrder(orderObj, { includeFullDelivery: true }) },
+        { status: 201 }
+      );
+      const receiptToken = createOrderReceiptToken(orderObj.order_number);
+      if (receiptToken) {
+        res.cookies.set(ORDER_RECEIPT_COOKIE, receiptToken, {
+          httpOnly: true,
+          sameSite: "lax",
+          secure: process.env.NODE_ENV === "production",
+          path: "/",
+          maxAge: 60 * 60 * 2, // 2 hours
+        });
+      }
+      return res;
     } catch (txErr) {
       db.exec("ROLLBACK");
       throw txErr;
     }
   } catch (err) {
-    console.error("POST /api/orders error:", err);
+    console.error("POST /api/orders error:", err instanceof Error ? err.message : "unknown");
     return NextResponse.json({ error: "Failed to place order. Please try again." }, { status: 500 });
   }
 }

@@ -486,9 +486,9 @@ export default function CheckoutPage() {
                     </button>
                   </div>
 
-                  {/* Quick Clickable Demo Codes */}
+                  {/* Quick Clickable Promo Codes */}
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {["FALCON10", "STUDENT15", "WINTER15", "PREPAID200"].map((c) => (
+                    {["FALCON10", "BUNDLE500", "PREPAID200"].map((c) => (
                       <button
                         key={c}
                         type="button"

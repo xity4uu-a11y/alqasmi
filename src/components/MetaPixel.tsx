@@ -15,11 +15,12 @@ export function trackMetaEvent(eventName: string, params?: Record<string, unknow
 }
 
 export function MetaPixel() {
-  const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
-  if (!pixelId) return null;
+  const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim();
+  // Strict numeric allowlist prevents script injection if env var is malformed
+  if (!pixelId || !/^\d{5,20}$/.test(pixelId)) return null;
 
   return (
-    <Script id="alqasmi-meta-pixel" strategy="afterInteractive">
+    <Script id="pf-meta-pixel" strategy="afterInteractive">
       {`
         !function(f,b,e,v,n,t,s)
         {if(f.fbq)return;n=f.fbq=function(){n.callMethod?

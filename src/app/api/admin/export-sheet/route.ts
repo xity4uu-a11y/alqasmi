@@ -6,7 +6,11 @@ import { USD_TO_PKR, calcMarginPct, calcSavingsPct } from "@/lib/constants";
 import { getAllOrders, getAllProducts } from "@/lib/db";
 
 function csvEscape(val: unknown): string {
-  const s = String(val ?? "");
+  let s = String(val ?? "");
+  // Prevent CSV / Excel Formula Injection (DDE / formula execution)
+  if (/^[=+\-@\t\r]/.test(s)) {
+    s = `'${s}`;
+  }
   if (/[",\n\r]/.test(s)) {
     return `"${s.replace(/"/g, '""')}"`;
   }

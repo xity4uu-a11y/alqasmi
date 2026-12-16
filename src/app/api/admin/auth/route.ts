@@ -2,9 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import {
   ADMIN_COOKIE_NAME,
   createSessionToken,
-  getExpectedPasscode,
   isAdminAuthenticated,
+  isSameOriginRequest,
+  verifyPasscode,
 } from "@/lib/auth";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 export async function GET() {
   const authenticated = await isAdminAuthenticated();
@@ -12,13 +14,29 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  try {
-    const body = (await req.json()) as { passcode?: string };
-    const passcode = (body.passcode || "").trim();
+  if (!isSameOriginRequest(req)) {
+    return NextResponse.json({ error: "Invalid request origin" }, { status: 403 });
+  }
 
-    if (passcode !== getExpectedPasscode()) {
+  const ip = getClientIp(req);
+  const rl = checkRateLimit(`admin-auth:${ip}`, 5, 15 * 60 * 1000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Too many sign-in attempts. Please wait and try again." },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rl.retryAfterSec) },
+      }
+    );
+  }
+
+  try {
+    const body = (await req.json()) as { passcode?: unknown };
+    const passcode = typeof body.passcode === "string" ? body.passcode.trim() : "";
+
+    if (!passcode || passcode.length > 128 || !verifyPasscode(passcode)) {
       return NextResponse.json(
-        { error: "Invalid founder passcode. Default local passcode: ALQASMI2026" },
+        { error: "Invalid passcode." },
         { status: 401 }
       );
     }
@@ -33,16 +51,21 @@ export async function POST(req: NextRequest) {
       maxAge: 60 * 60 * 24 * 7,
     });
     return res;
-  } catch {
-    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+  } catch (err) {
+    console.error("POST /api/admin/auth error:", err instanceof Error ? err.message : "unknown");
+    return NextResponse.json({ error: "Unable to sign in right now." }, { status: 400 });
   }
 }
 
-export async function DELETE() {
+export async function DELETE(req: NextRequest) {
+  if (!isSameOriginRequest(req)) {
+    return NextResponse.json({ error: "Invalid request origin" }, { status: 403 });
+  }
   const res = NextResponse.json({ authenticated: false });
   res.cookies.set(ADMIN_COOKIE_NAME, "", {
     httpOnly: true,
     sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
     path: "/",
     maxAge: 0,
   });

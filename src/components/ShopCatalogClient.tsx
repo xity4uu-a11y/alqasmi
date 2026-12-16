@@ -3,11 +3,11 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import type { Product } from "@/lib/types";
+import type { PublicProduct } from "@/lib/sanitize";
 import { ProductCard } from "./ProductCard";
 
 interface ShopCatalogClientProps {
-  initialProducts: Product[];
+  initialProducts: PublicProduct[];
   initialCategory?: string;
   initialQuery?: string;
 }
@@ -84,13 +84,6 @@ export function ShopCatalogClient({
 
     if (sort === "price_asc") list.sort((a, b) => a.price_pkr - b.price_pkr);
     if (sort === "price_desc") list.sort((a, b) => b.price_pkr - a.price_pkr);
-    if (sort === "savings") {
-      list.sort(
-        (a, b) =>
-          (b.lama_benchmark_pkr - b.price_pkr) / b.lama_benchmark_pkr -
-          (a.lama_benchmark_pkr - a.price_pkr) / a.lama_benchmark_pkr
-      );
-    }
 
     return list;
   }, [initialProducts, category, itemType, sizeFilter, sort, query]);

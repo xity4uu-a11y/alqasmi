@@ -3,10 +3,10 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { formatPKR } from "@/lib/constants";
-import type { Product } from "@/lib/types";
+import type { PublicProduct } from "@/lib/sanitize";
 import { useCart } from "./CartContext";
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product }: { product: PublicProduct }) {
   const { addItem } = useCart();
   const [addedSize, setAddedSize] = useState<string | null>(null);
   const defaultColor = product.colors[0]?.name || "Default";

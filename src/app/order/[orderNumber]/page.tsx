@@ -1,10 +1,11 @@
 import React from "react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { CheckCircle2, MessageCircle, Package, Truck } from "lucide-react";
+import { CheckCircle2, Lock, MessageCircle, Package, Truck } from "lucide-react";
 import { StoreShell } from "@/components/StoreShell";
+import { hasOrderReceiptAccess, isAdminAuthenticated } from "@/lib/auth";
 import { buildWhatsAppUrl, formatPKR } from "@/lib/constants";
 import { getOrderByNumber } from "@/lib/db";
+import { toPublicOrder } from "@/lib/sanitize";
 
 export const dynamic = "force-dynamic";
 
@@ -14,8 +15,51 @@ export default async function OrderConfirmationPage({
   params: Promise<{ orderNumber: string }>;
 }) {
   const { orderNumber } = await params;
-  const order = getOrderByNumber(decodeURIComponent(orderNumber));
-  if (!order) notFound();
+  const decodedOrderNumber = decodeURIComponent(orderNumber).trim();
+  const [adminAuth, receiptAuth] = await Promise.all([
+    isAdminAuthenticated(),
+    hasOrderReceiptAccess(decodedOrderNumber),
+  ]);
+
+  const rawOrder = adminAuth || receiptAuth ? getOrderByNumber(decodedOrderNumber) : null;
+
+  // Anti-IDOR: Never expose order existence or customer PII without valid signed receipt cookie or admin session
+  if (!rawOrder) {
+    return (
+      <StoreShell>
+        <div className="mx-auto max-w-xl px-4 py-20 sm:px-6 lg:px-8">
+          <div className="border border-[#E5E2DA] bg-white p-8 text-center sm:p-10">
+            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#F3F2EE] text-[#111111]">
+              <Lock className="h-5 w-5" />
+            </div>
+            <h1 className="mt-4 font-serif text-3xl font-medium text-[#111111]">
+              Verify Your Order to View Details
+            </h1>
+            <p className="mt-2 text-xs leading-relaxed text-[#5C5B56]">
+              For customer privacy, order receipts are only visible in the browser session that placed the order. To check status anytime, verify using your Order Number and checkout mobile number.
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <Link
+                href={`/track?q=${encodeURIComponent(decodedOrderNumber)}`}
+                className="inline-flex items-center gap-2 bg-[#111111] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-white hover:opacity-90"
+              >
+                <Truck className="h-4 w-4" />
+                Track With Mobile Number
+              </Link>
+              <Link
+                href="/shop"
+                className="inline-flex items-center gap-2 border border-[#111111] bg-white px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#111111] hover:bg-[#F3F2EE]"
+              >
+                Back to Shop
+              </Link>
+            </div>
+          </div>
+        </div>
+      </StoreShell>
+    );
+  }
+
+  const order = toPublicOrder(rawOrder, { includeFullDelivery: true });
 
   const paymentLabel =
     order.payment_method === "cod"
@@ -103,12 +147,12 @@ export default async function OrderConfirmationPage({
                 Shipping Address
               </p>
               <p className="mt-2 text-[#3E3D39]">{order.customer_name}</p>
-              <p className="text-[#5C5B56]">{order.address}</p>
+              {order.address && <p className="text-[#5C5B56]">{order.address}</p>}
               <p className="font-medium text-[#111111]">{order.city}, Pakistan</p>
               <p className="mt-1 font-mono text-[#5C5B56]">{order.phone}</p>
             </div>
 
-            <div className="border border-[#E5E2DA] p-4 text-xs space-y-2">
+            <div className="space-y-2 border border-[#E5E2DA] p-4 text-xs">
               <p className="font-semibold uppercase tracking-[0.15em] text-[#111111]">
                 Payment Summary
               </p>

@@ -14,6 +14,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { HomeStudentBanner } from "@/components/HomeStudentBanner";
 import { BRAND } from "@/lib/constants";
 import { getAllProducts } from "@/lib/db";
+import { toPublicProduct } from "@/lib/sanitize";
 
 export const dynamic = "force-dynamic";
 
@@ -54,7 +55,8 @@ export default function HomePage() {
   ];
   const featured = flagshipSlugs
     .map((s) => products.find((p) => p.slug === s))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+    .filter((p): p is NonNullable<typeof p> => Boolean(p))
+    .map(toPublicProduct);
 
   const lookbookReels = [
     {

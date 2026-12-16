@@ -2,7 +2,8 @@
 
 import React, { useMemo, useState } from "react";
 import { Calculator, Save, Trash2 } from "lucide-react";
-import { HS_CUSTOMS_PRESETS, calcSavingsPct, formatPKR } from "@/lib/constants";
+import { calcSavingsPct, formatPKR } from "@/lib/constants";
+import { HS_CUSTOMS_PRESETS } from "@/lib/admin-constants";
 import type { LandedCostScenario } from "@/lib/types";
 
 export function AdminCalculatorClient({

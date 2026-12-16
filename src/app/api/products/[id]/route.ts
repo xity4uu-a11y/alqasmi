@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { isAdminAuthenticated } from "@/lib/auth";
+import { isAdminAuthenticated, isSameOriginRequest } from "@/lib/auth";
 import { getDb, getReviewsForProduct, mapProductRow } from "@/lib/db";
 import { syncProductToCloudPostgres } from "@/lib/postgres";
+import { toPublicProduct } from "@/lib/sanitize";
 
 const patchProductSchema = z.object({
   price_pkr: z.number().int().positive().optional(),
@@ -17,7 +18,7 @@ const patchProductSchema = z.object({
 });
 
 export async function GET(
-  _req: NextRequest,
+  req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
   try {
@@ -33,9 +34,15 @@ export async function GET(
 
     const product = mapProductRow(row);
     const reviews = getReviewsForProduct(product.id);
-    return NextResponse.json({ product, reviews });
+    const { searchParams } = new URL(req.url);
+    const adminScope = searchParams.get("scope") === "admin" && (await isAdminAuthenticated());
+
+    return NextResponse.json({
+      product: adminScope ? product : toPublicProduct(product),
+      reviews,
+    });
   } catch (err) {
-    console.error("GET /api/products/[id] error:", err);
+    console.error("GET /api/products/[id] error:", err instanceof Error ? err.message : "unknown");
     return NextResponse.json({ error: "Failed to fetch product" }, { status: 500 });
   }
 }
@@ -44,12 +51,20 @@ export async function PATCH(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  if (!isSameOriginRequest(req)) {
+    return NextResponse.json({ error: "Invalid request origin" }, { status: 403 });
+  }
   if (!(await isAdminAuthenticated())) {
-    return NextResponse.json({ error: "Founder authentication required" }, { status: 401 });
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   try {
     const { id } = await context.params;
+    if (!/^\d+$/.test(id)) {
+      return NextResponse.json({ error: "Invalid product ID" }, { status: 400 });
+    }
+    const productId = Number(id);
+
     const body = await req.json();
     const parsed = patchProductSchema.safeParse(body);
     if (!parsed.success) {
@@ -57,7 +72,7 @@ export async function PATCH(
     }
 
     const db = getDb();
-    const existing = db.prepare("SELECT * FROM products WHERE id = ?").get(Number(id));
+    const existing = db.prepare("SELECT * FROM products WHERE id = ?").get(productId);
     if (!existing) {
       return NextResponse.json({ error: "Product not found" }, { status: 404 });
     }
@@ -89,7 +104,7 @@ export async function PATCH(
     void syncProductToCloudPostgres(mapped);
     return NextResponse.json({ product: mapped });
   } catch (err) {
-    console.error("PATCH /api/products/[id] error:", err);
+    console.error("PATCH /api/products/[id] error:", err instanceof Error ? err.message : "unknown");
     return NextResponse.json({ error: "Failed to update product" }, { status: 500 });
   }
 }

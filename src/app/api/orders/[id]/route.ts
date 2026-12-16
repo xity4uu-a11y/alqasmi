@@ -1,6 +1,7 @@
+import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { isAdminAuthenticated } from "@/lib/auth";
+import { isAdminAuthenticated, isSameOriginRequest } from "@/lib/auth";
 import { getDb, mapOrderRow } from "@/lib/db";
 import { syncOrderToCloudPostgres } from "@/lib/postgres";
 
@@ -27,12 +28,20 @@ export async function PATCH(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  if (!isSameOriginRequest(req)) {
+    return NextResponse.json({ error: "Invalid request origin" }, { status: 403 });
+  }
   if (!(await isAdminAuthenticated())) {
-    return NextResponse.json({ error: "Founder authentication required" }, { status: 401 });
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   try {
     const { id } = await context.params;
+    if (!/^\d+$/.test(id)) {
+      return NextResponse.json({ error: "Invalid order ID" }, { status: 400 });
+    }
+    const orderId = Number(id);
+
     const body = await req.json();
     const parsed = patchOrderSchema.safeParse(body);
     if (!parsed.success) {
@@ -40,7 +49,7 @@ export async function PATCH(
     }
 
     const db = getDb();
-    const existingRow = db.prepare("SELECT * FROM orders WHERE id = ?").get(Number(id));
+    const existingRow = db.prepare("SELECT * FROM orders WHERE id = ?").get(orderId);
     if (!existingRow) {
       return NextResponse.json({ error: "Order not found" }, { status: 404 });
     }
@@ -51,7 +60,7 @@ export async function PATCH(
     let trackingCode =
       data.tracking_code !== undefined ? data.tracking_code : current.tracking_code;
     if ((data.status === "shipped_china" || data.status === "dispatched") && !trackingCode) {
-      trackingCode = `SPEEDAF-PK${Math.floor(100000 + Math.random() * 900000)}`;
+      trackingCode = `PEX-PK${crypto.randomInt(100000, 999999)}`;
     }
 
     const chinaOrderId =
@@ -75,7 +84,7 @@ export async function PATCH(
     void syncOrderToCloudPostgres(mapped);
     return NextResponse.json({ order: mapped });
   } catch (err) {
-    console.error("PATCH /api/orders/[id] error:", err);
+    console.error("PATCH /api/orders/[id] error:", err instanceof Error ? err.message : "unknown");
     return NextResponse.json({ error: "Failed to update order" }, { status: 500 });
   }
 }

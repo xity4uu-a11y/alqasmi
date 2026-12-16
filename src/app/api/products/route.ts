@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { isAdminAuthenticated } from "@/lib/auth";
+import { isAdminAuthenticated, isSameOriginRequest } from "@/lib/auth";
 import { USD_TO_PKR } from "@/lib/constants";
 import { getAllProducts, getDb, mapProductRow } from "@/lib/db";
+import { toPublicProduct } from "@/lib/sanitize";
 
 const createProductSchema = z.object({
   name: z.string().min(3),
@@ -74,9 +75,8 @@ export async function GET(req: NextRequest) {
         (p) =>
           p.name.toLowerCase().includes(q) ||
           p.item_type.toLowerCase().includes(q) ||
-          p.description.toLowerCase().includes(q) ||
-          p.origin_city.toLowerCase().includes(q) ||
-          p.lama_style_match.toLowerCase().includes(q)
+          p.fabric_spec.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q)
       );
     }
 
@@ -88,16 +88,22 @@ export async function GET(req: NextRequest) {
       products.sort((a, b) => b.rating - a.rating);
     }
 
-    return NextResponse.json({ products });
+    const adminScope = searchParams.get("scope") === "admin" && (await isAdminAuthenticated());
+    return NextResponse.json({
+      products: adminScope ? products : products.map(toPublicProduct),
+    });
   } catch (err) {
-    console.error("GET /api/products error:", err);
+    console.error("GET /api/products error:", err instanceof Error ? err.message : "unknown");
     return NextResponse.json({ error: "Failed to load products" }, { status: 500 });
   }
 }
 
 export async function POST(req: NextRequest) {
+  if (!isSameOriginRequest(req)) {
+    return NextResponse.json({ error: "Invalid request origin" }, { status: 403 });
+  }
   if (!(await isAdminAuthenticated())) {
-    return NextResponse.json({ error: "Founder authentication required" }, { status: 401 });
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   try {

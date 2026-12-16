@@ -2,10 +2,11 @@
 
 import React, { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { CheckCircle2, MessageCircle, Package, Search, Truck } from "lucide-react";
+import { CheckCircle2, MessageCircle, Package, Phone, Search, Truck } from "lucide-react";
 import { StoreShell } from "@/components/StoreShell";
 import { buildWhatsAppUrl, formatPKR } from "@/lib/constants";
-import type { Order, OrderStatus } from "@/lib/types";
+import type { PublicOrder } from "@/lib/sanitize";
+import type { OrderStatus } from "@/lib/types";
 
 const STEPS: { key: OrderStatus; label: string }[] = [
   { key: "pending", label: "Order Placed" },
@@ -17,22 +18,36 @@ const STEPS: { key: OrderStatus; label: string }[] = [
 
 function TrackContent() {
   const searchParams = useSearchParams();
-  const [query, setQuery] = useState(searchParams.get("q") || "");
-  const [orders, setOrders] = useState<Order[]>([]);
+  const [orderNumber, setOrderNumber] = useState(searchParams.get("q") || "");
+  const [phone, setPhone] = useState("");
+  const [orders, setOrders] = useState<PublicOrder[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const runLookup = async (val: string) => {
-    const clean = val.trim();
-    if (!clean) return;
+  useEffect(() => {
+    const initial = searchParams.get("q");
+    if (initial) {
+      setOrderNumber(initial);
+    }
+  }, [searchParams]);
+
+  const runLookup = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleanOrder = orderNumber.trim();
+    const cleanPhone = phone.trim();
+    if (!cleanOrder || !cleanPhone) {
+      setError("Please enter both your Order Number and the mobile number used at checkout.");
+      return;
+    }
     setLoading(true);
     setError("");
     setOrders([]);
     try {
-      const param = clean.toUpperCase().startsWith("PF") || clean.toUpperCase().startsWith("ALQ")
-        ? `orderNumber=${encodeURIComponent(clean)}`
-        : `phone=${encodeURIComponent(clean)}`;
-      const res = await fetch(`/api/orders?${param}`);
+      const qs = new URLSearchParams({
+        orderNumber: cleanOrder,
+        phone: cleanPhone,
+      });
+      const res = await fetch(`/api/orders?${qs.toString()}`);
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || "Order not found.");
@@ -46,14 +61,6 @@ function TrackContent() {
     }
   };
 
-  useEffect(() => {
-    const initial = searchParams.get("q");
-    if (initial) {
-      setQuery(initial);
-      void runLookup(initial);
-    }
-  }, [searchParams]);
-
   return (
     <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
       <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#5C5B56]">
@@ -63,30 +70,36 @@ function TrackContent() {
         Track Your Paragon Falcon Order
       </h1>
       <p className="mt-2 text-sm text-[#5C5B56]">
-        Enter your Order Number (e.g. <span className="font-mono text-[#111111]">PF-2026-XXXX</span>) or the mobile number used at checkout.
+        Enter your Order Number (e.g. <span className="font-mono text-[#111111]">PF-2026-XXXXXX</span>) and the mobile number used at checkout to verify your parcel status.
       </p>
 
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          void runLookup(query);
-        }}
-        className="mt-7 flex flex-col gap-3 sm:flex-row"
-      >
-        <div className="relative flex-1">
+      <form onSubmit={runLookup} className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-12">
+        <div className="relative sm:col-span-5">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8E8C84]" />
           <input
             type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Order number or 03XX-XXXXXXX"
+            required
+            value={orderNumber}
+            onChange={(e) => setOrderNumber(e.target.value.toUpperCase())}
+            placeholder="Order Number (PF-2026-XXXXXX)"
+            className="w-full border border-[#D8D4CA] bg-white py-3.5 pl-10 pr-4 font-mono text-sm text-[#111111] outline-none focus:border-[#111111]"
+          />
+        </div>
+        <div className="relative sm:col-span-4">
+          <Phone className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8E8C84]" />
+          <input
+            type="tel"
+            required
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            placeholder="Mobile (03XX-XXXXXXX)"
             className="w-full border border-[#D8D4CA] bg-white py-3.5 pl-10 pr-4 font-mono text-sm text-[#111111] outline-none focus:border-[#111111]"
           />
         </div>
         <button
           type="submit"
           disabled={loading}
-          className="bg-[#111111] px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+          className="bg-[#111111] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-opacity hover:opacity-90 disabled:opacity-50 sm:col-span-3"
         >
           {loading ? "Locating..." : "Track Order"}
         </button>

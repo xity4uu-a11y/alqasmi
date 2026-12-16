@@ -18,7 +18,7 @@ async function getPgPool(): Promise<import("pg").Pool | null> {
           process.env.DATABASE_URL?.includes("localhost") ||
           process.env.DATABASE_URL?.includes("127.0.0.1")
             ? false
-            : { rejectUnauthorized: false },
+            : { rejectUnauthorized: process.env.PG_ALLOW_SELF_SIGNED !== "1" },
       });
       return pool;
     })();

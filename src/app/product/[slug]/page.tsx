@@ -4,6 +4,7 @@ import { StoreShell } from "@/components/StoreShell";
 import { ProductDetailClient } from "@/components/ProductDetailClient";
 import { ProductCard } from "@/components/ProductCard";
 import { getAllProducts, getProductBySlug, getReviewsForProduct } from "@/lib/db";
+import { toPublicProduct } from "@/lib/sanitize";
 
 export const dynamic = "force-dynamic";
 
@@ -13,14 +14,15 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
-  if (!product) notFound();
+  const rawProduct = getProductBySlug(slug);
+  if (!rawProduct) notFound();
 
+  const product = toPublicProduct(rawProduct);
   const reviews = getReviewsForProduct(product.id);
   const all = getAllProducts().filter((p) => p.id !== product.id);
   const sameCategory = all.filter((p) => p.category === product.category);
   const others = all.filter((p) => p.category !== product.category);
-  const related = [...sameCategory, ...others].slice(0, 4);
+  const related = [...sameCategory, ...others].slice(0, 4).map(toPublicProduct);
 
   return (
     <StoreShell>

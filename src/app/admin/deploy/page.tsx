@@ -15,9 +15,7 @@ export default async function AdminDeployPage() {
   }
 
   const safepay = getSafepayConfig();
-  const customPasscode =
-    Boolean(process.env.ALQASMI_ADMIN_PASSCODE) &&
-    process.env.ALQASMI_ADMIN_PASSCODE !== "ALQASMI2026";
+  const customPasscode = Boolean(process.env.ALQASMI_ADMIN_PASSCODE?.trim());
 
   const checks: DeployCheck[] = [
     {
@@ -38,7 +36,7 @@ export default async function AdminDeployPage() {
       envVar: "ALQASMI_ADMIN_PASSCODE, ALQASMI_SESSION_SECRET",
       requiredForLive: true,
       description:
-        "Replaces the default local passcode (ALQASMI2026) before publishing your public URL.",
+        "Required in production so the Founder Operations Portal uses your private passcode and HMAC session key.",
       signupUrl: "https://vercel.com/dashboard",
       signupLabel: "Set in Vercel Env Vars →",
     },

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { isAdminAuthenticated } from "@/lib/auth";
+import { isAdminAuthenticated, isSameOriginRequest } from "@/lib/auth";
 import { getAllScenarios, getDb, mapScenarioRow } from "@/lib/db";
 
 const createSchema = z.object({
@@ -25,6 +25,9 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  if (!isSameOriginRequest(req)) {
+    return NextResponse.json({ error: "Invalid request origin" }, { status: 403 });
+  }
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -67,12 +70,16 @@ export async function POST(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
+  if (!isSameOriginRequest(req)) {
+    return NextResponse.json({ error: "Invalid request origin" }, { status: 403 });
+  }
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   const { searchParams } = new URL(req.url);
-  const id = Number(searchParams.get("id"));
-  if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 });
+  const rawId = searchParams.get("id") || "";
+  if (!/^\d+$/.test(rawId)) return NextResponse.json({ error: "Invalid id" }, { status: 400 });
+  const id = Number(rawId);
   const db = getDb();
   db.prepare("DELETE FROM landed_cost_scenarios WHERE id = ?").run(id);
   return NextResponse.json({ deleted: true });

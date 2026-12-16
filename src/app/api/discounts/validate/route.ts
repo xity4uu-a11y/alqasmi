@@ -1,14 +1,27 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getDiscountByCode } from "@/lib/db";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 const schema = z.object({
-  code: z.string().min(2).max(32),
-  subtotal: z.number().min(0),
+  code: z.string().trim().min(2).max(32),
+  subtotal: z.number().min(0).max(10_000_000),
   paymentMethod: z.enum(["cod", "jazzcash", "easypaisa", "bank_transfer"]).optional(),
 });
 
 export async function POST(req: NextRequest) {
+  const ip = getClientIp(req);
+  const rl = checkRateLimit(`discount-validate:${ip}`, 20, 10 * 60 * 1000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Too many promo checks. Please wait a moment." },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rl.retryAfterSec) },
+      }
+    );
+  }
+
   try {
     const body = await req.json();
     const parsed = schema.safeParse(body);
@@ -40,8 +53,8 @@ export async function POST(req: NextRequest) {
 
     const discountPkr =
       discount.type === "percent"
-        ? Math.round((subtotal * discount.value) / 100)
-        : Math.min(subtotal, discount.value);
+        ? Math.round((subtotal * Math.min(50, Math.max(0, discount.value))) / 100)
+        : Math.min(subtotal, Math.max(0, discount.value));
 
     return NextResponse.json({
       valid: true,
@@ -50,7 +63,7 @@ export async function POST(req: NextRequest) {
       description: discount.description,
     });
   } catch (err) {
-    console.error("POST /api/discounts/validate error:", err);
+    console.error("POST /api/discounts/validate error:", err instanceof Error ? err.message : "unknown");
     return NextResponse.json({ error: "Unable to validate code" }, { status: 500 });
   }
 }
