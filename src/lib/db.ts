@@ -224,11 +224,13 @@ function s1688Url(q: string): string {
 }
 
 function seedDatabaseIfEmpty(db: SQLiteDatabase) {
-  // Auto-upgrade if older luxury catalog is still present
-  const hasHighStreetHero = db
-    .prepare("SELECT id FROM products WHERE slug = 'heavyweight-boxy-tee-ivory'")
+  // Auto-upgrade if older catalog or pre-seeded reviews exist
+  const hasCleanCatalog = db
+    .prepare(
+      "SELECT id FROM products WHERE slug = 'slate-olive-twill-cargo-trousers' AND name = 'Relaxed Cotton-Twill Cargo Trousers, Olive'"
+    )
     .get();
-  if (hasHighStreetHero) return;
+  if (hasCleanCatalog) return;
 
   db.exec(`
     DELETE FROM reviews;
@@ -259,7 +261,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
     [
       "heavyweight-boxy-tee-ivory",
       "PF-01",
-      "Heavyweight 280GSM Falcon Boxy Tee — Bone Ivory",
+      "Heavyweight 280 GSM Falcon Boxy Tee, Bone Ivory",
       "men",
       "T-Shirt",
       2950,
@@ -275,9 +277,9 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       "High-Street Heavyweight Boxy Tee (Rs 3,950 retail tier)",
       "2-4 Working Days (Karachi Hub COD)",
       'Model is 6\'0" (183 cm) · wearing Size L',
-      "Our flagship everyday tee cut from dense 280GSM combed cotton jersey with a crisp 2.8cm ribbed mock crew collar, dropped shoulders, and a subtle matte-black Falcon silhouette embroidered at the left chest. Holds an architectural boxy drape all day.",
-      "280GSM 100% Combed Ring-Spun Cotton · Pre-Shrunk Enzyme Wash",
-      "Relaxed boxy high-street fit. Choose your true size for the signature drape, or size down for a closer fit.",
+      "Cut from heavy 280 GSM 100% combed cotton jersey with a thick 2.8cm ribbed crew collar that does not sag after washing. Slightly dropped shoulders and a small matte-black Falcon embroidered on the left chest.",
+      "280 GSM 100% Combed Ring-Spun Cotton · Pre-Shrunk Enzyme Wash",
+      "Relaxed boxy fit. Pick your regular size for a roomy cut, or size down one for a closer fit.",
       "Guangzhou, China",
       "Guangzhou Panyu Heavyweight Knitwear OEM",
       JSON.stringify([
@@ -295,7 +297,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
     [
       "heavyweight-washed-tee-charcoal",
       "PF-02",
-      "Heavyweight 280GSM Washed Boxy Tee — Charcoal",
+      "Heavyweight 280 GSM Washed Boxy Tee, Charcoal",
       "men",
       "T-Shirt",
       3150,
@@ -311,9 +313,9 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       "Garment-Dyed Heavyweight Oversized Tee (Rs 4,250 retail tier)",
       "2-4 Working Days (Karachi Hub COD)",
       'Model is 6\'1" (185 cm) · wearing Size L',
-      "Garment-dyed and stone-washed for a rich vintage charcoal patina right out of the bag. Built on our signature 280GSM drop-shoulder block with reinforced double-needle hems that resist collar bacon and shrinkage.",
-      "280GSM Pigment-Dyed Combed Cotton · Bio-Polished Finish",
-      "Slightly oversized street fit. Pairs effortlessly with stone-sand pleated trousers or relaxed chinos.",
+      "Pigment-dyed and enzyme-washed for a worn-in charcoal shade right out of the bag. Built on our 280 GSM drop-shoulder block with double-needle hems to prevent collar twisting and shrinkage.",
+      "280 GSM Pigment-Dyed Combed Cotton · Bio-Polished Finish",
+      "Slightly oversized boxy fit. Pairs cleanly with stone-sand pleated trousers or black chinos.",
       "Guangzhou, China",
       "Guangzhou Panyu Heavyweight Knitwear OEM",
       JSON.stringify([
@@ -331,7 +333,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
     [
       "stone-pleated-wide-trousers",
       "PF-03",
-      "Double-Pleated Relaxed Wide Trousers — Stone Sand",
+      "Double-Pleated Wide Trousers, Stone Sand",
       "men",
       "Trousers",
       5450,
@@ -367,7 +369,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
     [
       "slate-olive-twill-cargo-trousers",
       "PF-04",
-      "Architectural Relaxed Twill Cargo Trousers — Olive",
+      "Relaxed Cotton-Twill Cargo Trousers, Olive",
       "men",
       "Trousers",
       5850,
@@ -380,12 +382,12 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       alibabaBulkUrl("men minimalist relaxed straight wide leg cotton twill cargo pants olive flat pockets"),
       s1688Url("minimalist straight cotton twill cargo trousers olive"),
       "Bulk OEM 120 pcs/color · Custom Paragon Falcon label + matte metal buttons",
-      "Clean Architectural Twill Cargo (Rs 7,450 retail tier)",
+      "Clean Twill Cargo Trousers (Rs 7,450 retail tier)",
       "2-4 Working Days (Karachi Hub COD)",
       'Model is 5\'11" (180 cm) · wearing Size M (32)',
-      "A refined high-street take on utility trousers — crafted in brushed 320GSM cotton twill with flat, low-profile bellows side pockets and a straight relaxed leg that avoids sloppy bulk. Finished with reinforced tonal stitching.",
-      "320GSM Brushed Peached Cotton Twill · Matte Horn-Tone Button",
-      "Relaxed straight silhouette from thigh to hem. True to standard waist sizing.",
+      "Cut from brushed 320 GSM cotton twill with flat side cargo pockets and a straight relaxed leg that sits cleanly without extra bulk. Reinforced stitching at pocket stress points.",
+      "320 GSM Brushed Cotton Twill · Matte Horn-Tone Button",
+      "Relaxed straight cut from thigh to hem. True to standard waist sizing.",
       "Ningbo, China",
       "Ningbo Architectural Trousers Mill",
       JSON.stringify([
@@ -403,7 +405,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
     [
       "midnight-relaxed-everyday-chinos",
       "PF-05",
-      "Relaxed Straight-Fit Everyday Chino Trousers — Black",
+      "Relaxed Straight Everyday Chinos, Black",
       "men",
       "Trousers",
       4950,
@@ -419,7 +421,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       "Everyday Relaxed Straight Chino (Rs 6,450 retail tier)",
       "2-4 Working Days (Karachi Hub COD)",
       'Model is 6\'0" (183 cm) · wearing Size M (32)',
-      "Your daily anchor trouser — cut in breathable 295GSM compact cotton twill with 2% comfort stretch, clean slash pockets, and a modern straight leg that pairs equally well with boxy tees, knit polos, or linen shirts.",
+      "Daily straight-fit cotton chino made in breathable 295 GSM compact cotton twill with 2% elastane for movement. Clean front slash pockets that pair well with tees, polos, or overshirts.",
       "295GSM Compact Cotton Twill (98% Cotton, 2% Elastane)",
       "Clean straight leg with comfortable thigh room. True to waist size.",
       "Ningbo, China",
@@ -439,7 +441,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
     [
       "open-knit-johnny-polo-black",
       "PF-06",
-      "Textured Open-Knit Johnny Collar Polo — Noir",
+      "Textured Open-Knit Johnny Polo, Black",
       "men",
       "Polo",
       4450,
@@ -455,9 +457,9 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       "Textured Buttonless Knit Polo (Rs 5,950 retail tier)",
       "2-4 Working Days (Karachi Hub COD)",
       'Model is 6\'0" (183 cm) · wearing Size L',
-      "Elevated buttonless Johnny-collar polo flat-knitted in breathable waffle-textured cotton yarn. Features ribbed sleeve cuffs and a softly structured hem that sits cleanly without needing to be tucked in.",
+      "Buttonless open-collar knit polo made from breathable waffle-textured cotton yarn with ribbed cuffs and a structured waist hem that sits cleanly untucked.",
       "12-Gauge Breathable Combed Cotton Waffle Knit",
-      "Clean smart-relaxed drape. True to size for an effortless evening or cafe look.",
+      "Smart relaxed fit. True to size.",
       "Dongguan, China",
       "Dongguan Dalang Knitwear Mill",
       JSON.stringify([
@@ -585,7 +587,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
     [
       "women-high-waist-pleated-trousers",
       "PF-10",
-      "Women's High-Waist Pleated Wide Trousers — Taupe",
+      "Women's High-Waist Pleated Trousers, Taupe",
       "women",
       "Trousers",
       5250,
@@ -601,7 +603,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       "Women's High-Waist Tailored Wide Trousers (Rs 6,950 retail tier)",
       "2-4 Working Days (Karachi Hub COD)",
       'Model is 5\'7" (170 cm) · wearing Size S',
-      "Elongating high-waist wide-leg trousers tailored with twin front pleats, clean side pockets, and a fluid suiting drape that moves seamlessly from university and office hours to evening dinners.",
+      "High-waist wide-leg trousers tailored with twin front pleats, deep side pockets, and breathable 290 GSM twill suitable for university, work, and evenings.",
       "290GSM Fluid Suiting Twill · Crease-Resistant Finish",
       "High-rise tailored waist with relaxed full-length wide leg.",
       "Ningbo, China",
@@ -693,7 +695,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
     [
       "women-belted-linen-shirt-dress",
       "PF-13",
-      "Women's Belted Linen-Blend Midi Shirt Dress — Sand",
+      "Women's Belted Linen Midi Shirt Dress, Sand",
       "women",
       "Shirt",
       5950,
@@ -709,7 +711,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       "Minimalist Belted Linen Shirt Dress (Rs 7,950 retail tier)",
       "2-4 Working Days (Karachi Hub COD)",
       'Model is 5\'8" (173 cm) · wearing Size S',
-      "Effortless warm-weather shirt dress cut in airy sand linen-cotton with a concealed placket, removable waist tie belt, and clean midi hem. Designed for smart daytime wear across Karachi, Lahore, and Islamabad.",
+      "Breathable warm-weather shirt dress cut in airy sand linen-cotton with a concealed button placket, removable waist tie belt, and clean midi length.",
       "190GSM Breathable Linen-Cotton Weave · Concealed Placket",
       "Relaxed tailored fit with adjustable waist tie.",
       "Shaoxing, China",
@@ -729,7 +731,7 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
     [
       "women-relaxed-tailored-blazer",
       "PF-14",
-      "Women's Relaxed Everyday Tailored Blazer — Espresso",
+      "Women's Relaxed Tailored Blazer, Espresso",
       "women",
       "Outerwear",
       8450,
@@ -742,10 +744,10 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
       alibabaBulkUrl("women relaxed single breasted tailored blazer espresso brown minimalist"),
       s1688Url("women relaxed tailored single breasted blazer brown"),
       "Bulk OEM 80 pcs/color · Custom Paragon Falcon woven label + satin half-lining",
-      "Relaxed Architectural Blazer (Rs 11,950 retail tier)",
+      "Relaxed Everyday Blazer (Rs 11,950 retail tier)",
       "2-4 Working Days (Karachi Hub COD)",
       'Model is 5\'7" (170 cm) · wearing Size S',
-      "Single-breasted relaxed blazer cut in smooth espresso suiting with clean structured shoulders, breathable lining, and tonal horn-style buttons. Instantly elevates our Chalk Boxy Tee and Taupe Wide Trousers.",
+      "Single-breasted relaxed blazer cut in smooth espresso suiting with light shoulder structure, breathable half-lining, and horn-tone buttons.",
       "340GSM Structured Poly-Viscose Suiting · Breathable Lining",
       "Modern slightly relaxed tailoring; select true size.",
       "Ningbo, China",
@@ -914,28 +916,8 @@ function seedDatabaseIfEmpty(db: SQLiteDatabase) {
     insertProduct.run(...p);
   }
 
-  // Seed Authentic High-Street Customer Reviews
-  const insertReview = db.prepare(`
-    INSERT INTO reviews (product_id, customer_name, city, rating, verified_size, comment)
-    VALUES (?, ?, ?, ?, ?, ?)
-  `);
-
-  const seedReviews = [
-    [1, "Hamza Siddiqui", "Karachi", 5, "L", "Finally a Pakistani brand doing real 280GSM boxy tees under 3k. The collar sits flat and doesn't go loose after washing, and delivery in DHA Karachi took less than 24 hours."],
-    [1, "Bilal Tariq", "Lahore", 5, "M", "The Bone Ivory color + tiny black Falcon embroidery looks super clean. Same heavy drape you see at international high-street stores, packed neatly in a frosted zip bag."],
-    [2, "Usman Farooq", "Islamabad", 5, "L", "Washed charcoal color looks even better in person. Zero shrinkage after first wash."],
-    [3, "Zainab & Saad", "Lahore", 5, "M", "Ordered the Stone Sand pleated trousers for my brother — the crease and wide-leg fall over loafers is spot on. Already ordering the Olive Cargos next."],
-    [4, "Daniyal Raza", "Karachi", 5, "L", "Best cargo silhouette in Pakistan right now — flat pockets so they don't look bulky, super comfortable twill fabric."],
-    [6, "Taimoor Khan", "Islamabad", 5, "M", "Wore the black open-knit Johnny polo to dinner in F-6. Breathable knit and looks easily twice the price."],
-    [9, "Ayesha Malik", "Karachi", 5, "S", "Love that the Chalk White tee is completely non-sheer and hits right at the waist of my wide-leg trousers. Got it in 2 days on COD."],
-    [10, "Hina Javed", "Lahore", 5, "M", "The Warm Taupe high-waist trousers fit like tailored Zara pants. Super flattering drape and arrived neatly steam-pressed."],
-    [11, "Sara Qureshi", "Islamabad", 5, "M", "Proper heavy 440GSM fabric — hood actually stands up cleanly on its own. Worth every rupee."],
-    [15, "Omar Sheikh", "Faisalabad", 5, "L", "Ordered the Stone Sage Falcon Tee + Black Chinos to hit free delivery. Both fit accurately to the size chart!"],
-  ];
-
-  for (const r of seedReviews) {
-    insertReview.run(...r);
-  }
+  // Pre-launch integrity: zero fake pre-seeded customer reviews.
+  // Genuine verified buyer reviews are submitted via POST /api/reviews.
 
   // Seed Realistic Local Pakistan Pick-Pack-Ship Sample Orders (PostEx / TCS COD)
   const insertOrder = db.prepare(`

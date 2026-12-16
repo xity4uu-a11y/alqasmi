@@ -177,10 +177,16 @@ export function ProductDetailClient({
         <div className="lg:col-span-5">
           <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-[#5C5B56]">
             <span>{product.sku} · {product.item_type}</span>
-            <span className="inline-flex items-center gap-1 font-mono text-[#111111]">
-              <Star className="h-3.5 w-3.5 fill-[#111111] text-[#111111]" />
-              {product.rating.toFixed(1)} ({reviews.length})
-            </span>
+            {reviews.length > 0 ? (
+              <span className="inline-flex items-center gap-1 font-mono text-[#111111]">
+                <Star className="h-3.5 w-3.5 fill-[#111111] text-[#111111]" />
+                {product.rating.toFixed(1)} ({reviews.length})
+              </span>
+            ) : (
+              <span className="font-mono text-[10px] text-[#0F5132]">
+                Drop 01 · GSM Verified
+              </span>
+            )}
           </div>
 
           <h1 className="mt-3 font-serif text-4xl font-medium tracking-tight text-[#111111]">
@@ -324,8 +330,8 @@ export function ProductDetailClient({
               }
               className="flex w-full items-center justify-center gap-2 border border-[#111111] bg-white py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#111111] transition-colors hover:bg-[#111111] hover:text-white"
             >
-              <MessageCircle className="h-4 w-4 text-[#9A7B4F]" />
-              Ask Private Fit Concierge
+              <MessageCircle className="h-4 w-4 text-[#0F5132]" />
+              Ask About Sizing on WhatsApp
             </button>
           </div>
 
@@ -394,18 +400,18 @@ export function ProductDetailClient({
             {[
               {
                 key: "spec" as const,
-                title: "Material Provenance & Fit Specification",
-                body: `${product.fabric_spec}. ${product.fit_notes}`,
+                title: "Fabric Weight, Fit & Wash Care",
+                body: `${product.fabric_spec}. ${product.fit_notes} Care: Machine wash cold inside-out with mild detergent, do not bleach or tumble dry, dry flat in shade.`,
               },
               {
                 key: "craft" as const,
-                title: "Paragon Falcon Custom Finishing & Local Pick-Pack-Ship",
-                body: `Produced with our audited ${product.origin_city} partner mill to exact GSM specs, finished with our matte-black Paragon Falcon woven collar label and hangtag, steam-checked at our Karachi hub, and packed in reusable frosted zip packaging.`,
+                title: "Paragon Falcon Finishing & Quality Check",
+                body: "Finished with our matte-black woven Paragon Falcon neck/waist label and hangtag. Every piece is inspected for exact size measurements and seam quality before packing in a reusable frosted zip bag.",
               },
               {
                 key: "exchange" as const,
-                title: "2–4 Day Pakistan COD, Payments & 14-Day Easy Exchange",
-                body: "Ships via PostEx, Trax & TCS across Pakistan in 1–4 working days (Free above Rs 5,000; Rs 250 flat below). Pay via Cash on Delivery, JazzCash, EasyPaisa, or Bank IBFT. Wrong size? Message WhatsApp +92 321 1754734 within 14 days for a quick doorstep exchange.",
+                title: "2-4 Day Pakistan COD & 14-Day Size Exchange",
+                body: "Ships via PostEx, Trax, and TCS across Pakistan in 1-4 working days (Free above Rs 5,000; Rs 250 flat below). Pay via Cash on Delivery, JazzCash, EasyPaisa, or Bank IBFT. Wrong size? Message WhatsApp +92 321 1754734 within 14 days for a quick exchange.",
               },
             ].map((acc) => {
               const open = openSection === acc.key;
@@ -444,9 +450,14 @@ export function ProductDetailClient({
 
             <div className="mt-6 space-y-5">
               {reviews.length === 0 ? (
-                <p className="text-sm text-[#5C5B56]">
-                  Be the first to review {product.name}.
-                </p>
+                <div className="border border-[#E5E2DA] bg-white p-6">
+                  <p className="text-sm font-medium text-[#111111]">
+                    Drop 01 Launch Piece — Verified Buyer Reviews Open
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#5C5B56]">
+                    We only publish genuine feedback from customers who have worn {product.name}. Ordered from Drop 01? Share your fit and fabric review using the form on the right.
+                  </p>
+                </div>
               ) : (
                 reviews.map((rev) => (
                   <div

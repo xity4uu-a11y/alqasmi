@@ -63,7 +63,7 @@ function TrackContent() {
         Track Your Paragon Falcon Order
       </h1>
       <p className="mt-2 text-sm text-[#5C5B56]">
-        Enter your Order Number (e.g. <span className="font-mono text-[#111111]">PF-2026-3001</span>) or the Pakistani mobile number used at checkout.
+        Enter your Order Number (e.g. <span className="font-mono text-[#111111]">PF-2026-XXXX</span>) or the mobile number used at checkout.
       </p>
 
       <form
@@ -79,7 +79,7 @@ function TrackContent() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="PF-2026-3001 or 0300-8421190"
+            placeholder="Order number or 03XX-XXXXXXX"
             className="w-full border border-[#D8D4CA] bg-white py-3.5 pl-10 pr-4 font-mono text-sm text-[#111111] outline-none focus:border-[#111111]"
           />
         </div>
@@ -92,23 +92,18 @@ function TrackContent() {
         </button>
       </form>
 
-      {/* Live Demo Sample Orders */}
-      <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px] text-[#5C5B56]">
-        <span>Try live orders:</span>
-        {["PF-2026-3001", "PF-2026-3002", "PF-2026-3003"].map((sample) => (
-          <button
-            key={sample}
-            type="button"
-            onClick={() => {
-              setQuery(sample);
-              void runLookup(sample);
-            }}
-            className="border border-[#E5E2DA] bg-white px-2.5 py-1 font-mono text-[11px] text-[#111111] hover:border-[#111111]"
-          >
-            {sample}
-          </button>
-        ))}
-      </div>
+      <p className="mt-3 text-xs text-[#6E6C64]">
+        Lost your order number? Message us on{" "}
+        <a
+          href={buildWhatsAppUrl("Salam Paragon Falcon! Can you help me check my order status?")}
+          target="_blank"
+          rel="noreferrer"
+          className="font-medium text-[#111111] underline underline-offset-4"
+        >
+          WhatsApp (+92 321 1754734)
+        </a>{" "}
+        with your name and phone number.
+      </p>
 
       {error && (
         <div className="mt-8 border border-red-200 bg-red-50 px-5 py-4 text-xs text-red-800">

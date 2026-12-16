@@ -114,15 +114,15 @@ export function ShopCatalogClient({
           <div className="mt-2 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <h1 className="font-serif text-4xl font-medium tracking-tight text-[#111111] sm:text-5xl">
               {category === "men"
-                ? "Men's High-Street Edit"
+                ? "Men's Collection"
                 : category === "women"
-                ? "Women's Minimalist Edit"
+                ? "Women's Collection"
                 : category === "unisex"
                 ? "Everyday Essentials"
-                : "Drop 01 — Full Collection"}
+                : "Drop 01 Collection"}
             </h1>
           <p className="font-mono text-xs text-[#5C5B56]">
-            {filtered.length} {filtered.length === 1 ? "piece" : "curated pieces"}
+            {filtered.length} {filtered.length === 1 ? "item" : "items"}
           </p>
         </div>
 
@@ -235,9 +235,9 @@ export function ShopCatalogClient({
       {/* Results Grid */}
       {filtered.length === 0 ? (
         <div className="py-24 text-center">
-          <p className="font-serif text-3xl text-[#111111]">No matching silhouettes</p>
+          <p className="font-serif text-3xl text-[#111111]">No matching products found</p>
           <p className="mt-2 text-xs text-[#5C5B56]">
-            Try clearing one of your active filters to explore our full edit.
+            Try clearing a filter to browse the rest of Drop 01.
           </p>
           <button
             type="button"

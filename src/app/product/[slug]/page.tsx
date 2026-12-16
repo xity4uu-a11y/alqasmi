@@ -17,9 +17,10 @@ export default async function ProductPage({
   if (!product) notFound();
 
   const reviews = getReviewsForProduct(product.id);
-  const related = getAllProducts()
-    .filter((p) => p.id !== product.id)
-    .slice(0, 4);
+  const all = getAllProducts().filter((p) => p.id !== product.id);
+  const sameCategory = all.filter((p) => p.category === product.category);
+  const others = all.filter((p) => p.category !== product.category);
+  const related = [...sameCategory, ...others].slice(0, 4);
 
   return (
     <StoreShell>
@@ -28,10 +29,10 @@ export default async function ProductPage({
       <section className="border-t border-[#E5E2DA] bg-[#F3F2EE] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#5C5B56]">
-            Complete The Silhouette
+            Drop 01
           </p>
           <h2 className="mt-2 font-serif text-3xl font-medium text-[#111111]">
-            Pairs Cleanly With
+            You May Also Like
           </h2>
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {related.map((p) => (

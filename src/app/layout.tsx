@@ -26,9 +26,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PARAGON FALCON — Contemporary High-Street Apparel Pakistan",
+  title: "PARAGON FALCON | Heavyweight Everyday Apparel Pakistan",
   description:
-    "Heavyweight 280GSM boxy tees, double-pleated wide trousers, relaxed cargos, knit polos, and everyday architectural layers — in stock in Pakistan with 2–4 day nationwide COD delivery and 14-day exchanges.",
+    "280 GSM combed cotton boxy tees, pleated wide trousers, relaxed twill cargos, and 440 GSM hoodies. Stocked locally in Pakistan with 2-4 day Cash on Delivery and 14-day size exchanges.",
 };
 
 export default function RootLayout({

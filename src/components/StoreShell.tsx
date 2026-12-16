@@ -321,9 +321,10 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
             </h3>
             <ul className="mt-4 space-y-2.5 text-xs text-[#A3A19A]">
               <li><Link href="/track" className="hover:text-white">Track Your Parcel</Link></li>
-              <li><Link href="/shipping" className="hover:text-white">2–4 Day Delivery &amp; 14-Day Exchange</Link></li>
-              <li><Link href="/about" className="hover:text-white">Our Fabric &amp; Craft Standard</Link></li>
-              <li className="pt-1 text-[#7D7B74]">WhatsApp: {BRAND.whatsappDisplay} · {BRAND.email}</li>
+              <li><Link href="/shipping" className="hover:text-white">2-4 Day Delivery &amp; COD</Link></li>
+              <li><Link href="/policies" className="hover:text-white">Returns, Privacy &amp; Terms</Link></li>
+              <li><Link href="/about" className="hover:text-white">About Paragon Falcon</Link></li>
+              <li className="pt-1 text-[#7D7B74]">Mon-Sat 10 AM - 8 PM · {BRAND.whatsappDisplay}</li>
             </ul>
           </div>
 

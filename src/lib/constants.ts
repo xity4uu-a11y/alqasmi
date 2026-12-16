@@ -5,10 +5,10 @@ export const USD_TO_PKR = 280;
 export const BRAND = {
   name: "PARAGON FALCON",
   shortName: "Paragon Falcon",
-  tagline: "Heavyweight Form. Everyday Precision.",
+  tagline: "Heavyweight Basics. Built for Daily Wear.",
   subtitle:
-    "Contemporary Pakistani high-street apparel — 280GSM boxy tees, double-pleated wide trousers, structured knit polos, and heavyweight hoodies finished with signature Paragon Falcon woven labels and dispatched nationwide in 2–4 days.",
-  savingsClaim: "In Stock in Pakistan · 2–4 Day COD · 14-Day Easy Exchange",
+    "280 GSM combed cotton boxy tees, pleated wide trousers, relaxed twill cargos, and 440 GSM hoodies. Stocked locally in Pakistan with 2-4 day Cash on Delivery.",
+  savingsClaim: "In Stock in Pakistan · 2-4 Day COD · 14-Day Easy Exchange",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "923211754734",
   whatsappDisplay: process.env.NEXT_PUBLIC_WHATSAPP_DISPLAY || "+92 321 1754734",
   instagramHandle: "@paragonfalcon.pk",
@@ -194,7 +194,7 @@ export const SIZE_CHARTS: Record<string, SizeChartSpec> = {
       ["XL", "124.5 cm", "76.0 cm", "58.5 cm", "186–193 cm · 89–100 kg"],
     ],
     fitTip:
-      "Paragon Falcon tees, polos, and hoodies feature a modern relaxed boxy drape. Take your usual size for the signature clean drop-shoulder silhouette, or size down one for a closer regular fit.",
+      "Paragon Falcon tees, polos, and hoodies are cut relaxed with dropped shoulders. Pick your regular size for a boxy fit, or size down one for a closer regular fit.",
   },
   bottoms: {
     columns: ["Size", "Waist", "Hip", "Outseam Length", "Leg Opening"],
